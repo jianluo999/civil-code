@@ -376,5 +376,3 @@ export class LitigationApi {
   }
 }
 
-export { UserApi, LitigationApi }
-export default { UserApi, LitigationApi }

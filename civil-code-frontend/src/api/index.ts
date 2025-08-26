@@ -114,6 +114,9 @@ declare module 'axios' {
 
 export default api
 
+// 导出 apiClient 别名以保持兼容性
+export const apiClient = api
+
 // 通用请求方法
 export const request = {
   get<T = any>(url: string, params?: any, config?: AxiosRequestConfig): Promise<T> {
