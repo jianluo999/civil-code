@@ -1,0 +1,44 @@
+.analysis-progress {
+  padding: 24px;
+  background-color: var(--el-bg-color);
+  border-radius: 8px;
+  margin-bottom: 24px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+
+  .el-steps {
+    --el-step-description-font-size: 14px;
+  }
+
+  .el-step__title {
+    font-weight: 600;
+  }
+
+  .el-step__description {
+    max-width: 200px;
+    margin: 0 auto;
+  }
+
+  .el-step__icon {
+    .el-step__icon-inner {
+      font-weight: bold;
+    }
+  }
+}
+
+// 暗色主题适配
+html.dark {
+  .analysis-progress {
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
+
+    .el-step__title,
+    .el-step__description {
+      color: var(--el-text-color-primary);
+    }
+
+    .el-step__head.is-finish {
+      .el-step__icon {
+        background-color: var(--el-color-success-light-3);
+      }
+    }
+  }
+}

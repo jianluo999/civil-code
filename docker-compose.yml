@@ -1,0 +1,239 @@
+version: '3.8'
+
+# 民法典生活游戏 - 开发环境配置
+# 如法律体系般井然有序的服务编排
+
+services:
+  # MySQL数据库 - 存储核心业务数据
+  mysql:
+    image: mysql:8.0
+    container_name: civil-code-mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: civilcode123
+      MYSQL_DATABASE: civil_code_game
+      MYSQL_USER: civilcode
+      MYSQL_PASSWORD: civilcode123
+      TZ: Asia/Shanghai
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./docker/mysql/init:/docker-entrypoint-initdb.d
+      - ./docker/mysql/conf:/etc/mysql/conf.d
+    command: --default-authentication-plugin=mysql_native_password
+    networks:
+      - civil-code-network
+
+  # MongoDB - 存储文档和非结构化数据
+  mongodb:
+    image: mongo:6.0
+    container_name: civil-code-mongodb
+    restart: always
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: civilcode
+      MONGO_INITDB_ROOT_PASSWORD: civilcode123
+      MONGO_INITDB_DATABASE: civil_code_scenarios
+      TZ: Asia/Shanghai
+    ports:
+      - "27018:27017"
+    volumes:
+      - mongodb_data:/data/db
+      - ./docker/mongodb/init:/docker-entrypoint-initdb.d
+    networks:
+      - civil-code-network
+
+  # Redis - 缓存和会话存储
+  redis:
+    image: redis:7.0-alpine
+    container_name: civil-code-redis
+    restart: always
+    command: redis-server --requirepass civilcode123 --appendonly yes
+    ports:
+      - "6380:6379"
+    volumes:
+      - redis_data:/data
+      - ./docker/redis/redis.conf:/etc/redis/redis.conf
+    networks:
+      - civil-code-network
+
+  # Elasticsearch - 全文搜索引擎
+  elasticsearch:
+    image: elasticsearch:8.11.0
+    container_name: civil-code-elasticsearch
+    restart: always
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+      - "ES_JAVA_OPTS=-Xms512m -Xmx512m"
+      - TZ=Asia/Shanghai
+    ports:
+      - "9201:9200"
+      - "9301:9300"
+    volumes:
+      - elasticsearch_data:/usr/share/elasticsearch/data
+    networks:
+      - civil-code-network
+
+  # Kibana - Elasticsearch可视化界面
+  kibana:
+    image: kibana:8.11.0
+    container_name: civil-code-kibana
+    restart: always
+    environment:
+      ELASTICSEARCH_HOSTS: http://elasticsearch:9200
+      TZ: Asia/Shanghai
+    ports:
+      - "5602:5601"
+    depends_on:
+      - elasticsearch
+    networks:
+      - civil-code-network
+
+  # Neo4j - 知识图谱数据库
+  neo4j:
+    image: neo4j:5.13
+    container_name: civil-code-neo4j
+    restart: always
+    environment:
+      NEO4J_AUTH: neo4j/civilcode123
+      NEO4J_PLUGINS: '["apoc"]'
+      NEO4J_dbms_security_procedures_unrestricted: apoc.*
+      TZ: Asia/Shanghai
+    ports:
+      - "7475:7474"
+      - "7688:7687"
+    volumes:
+      - neo4j_data:/data
+      - neo4j_logs:/logs
+    networks:
+      - civil-code-network
+
+  # MinIO - 对象存储服务
+  minio:
+    image: minio/minio:latest
+    container_name: civil-code-minio
+    restart: always
+    environment:
+      MINIO_ROOT_USER: civilcode
+      MINIO_ROOT_PASSWORD: civilcode123
+      TZ: Asia/Shanghai
+    ports:
+      - "9002:9000"
+      - "9003:9001"
+    volumes:
+      - minio_data:/data
+    command: server /data --console-address ":9001"
+    networks:
+      - civil-code-network
+
+  # RabbitMQ - 消息队列
+  rabbitmq:
+    image: rabbitmq:3.12-management
+    container_name: civil-code-rabbitmq
+    restart: always
+    environment:
+      RABBITMQ_DEFAULT_USER: civilcode
+      RABBITMQ_DEFAULT_PASS: civilcode123
+      TZ: Asia/Shanghai
+    ports:
+      - "5673:5672"
+      - "15673:15672"
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    networks:
+      - civil-code-network
+
+  # Nacos - 服务注册与配置中心
+  nacos:
+    image: nacos/nacos-server:v2.3.0
+    container_name: civil-code-nacos
+    restart: always
+    environment:
+      - MODE=standalone
+      - NACOS_AUTH_ENABLE=false
+      - PREFER_HOST_MODE=hostname
+      - JVM_XMS=512m
+      - JVM_XMX=512m
+      - JVM_XMN=256m
+    ports:
+      - "8848:8848"
+      - "9848:9848"
+      - "9849:9849"
+    volumes:
+      - nacos_data:/home/nacos/data
+      - nacos_logs:/home/nacos/logs
+    networks:
+      - civil-code-network
+
+  # Prometheus - 监控数据收集
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: civil-code-prometheus
+    restart: always
+    ports:
+      - "9091:9090"
+    volumes:
+      - ./docker/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
+      - prometheus_data:/prometheus
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+      - '--web.console.libraries=/etc/prometheus/console_libraries'
+      - '--web.console.templates=/etc/prometheus/consoles'
+    networks:
+      - civil-code-network
+
+  # Grafana - 监控数据可视化
+  grafana:
+    image: grafana/grafana:latest
+    container_name: civil-code-grafana
+    restart: always
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: civilcode123
+      TZ: Asia/Shanghai
+    ports:
+      - "3001:3000"
+    volumes:
+      - grafana_data:/var/lib/grafana
+    depends_on:
+      - prometheus
+    networks:
+      - civil-code-network
+
+# 数据卷定义
+volumes:
+  mysql_data:
+    driver: local
+  mongodb_data:
+    driver: local
+  redis_data:
+    driver: local
+  elasticsearch_data:
+    driver: local
+  neo4j_data:
+    driver: local
+  neo4j_logs:
+    driver: local
+  minio_data:
+    driver: local
+  rabbitmq_data:
+    driver: local
+  nacos_data:
+    driver: local
+  nacos_logs:
+    driver: local
+  nacos_conf:
+    driver: local
+  prometheus_data:
+    driver: local
+  grafana_data:
+    driver: local
+
+# 网络定义
+networks:
+  civil-code-network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/16

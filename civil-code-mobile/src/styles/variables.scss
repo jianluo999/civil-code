@@ -1,0 +1,294 @@
+// 民法典生活游戏移动端 - 设计变量
+// 如法律条文般精确定义每一个移动端设计元素
+
+// ==================== 移动端法律美学色彩系统 ====================
+
+// 继承PC端色彩系统，针对移动端优化
+:root {
+  // 正义系列 - 移动端优化
+  --justice-primary: #1e3a8a;
+  --justice-light: #3b82f6;
+  --justice-glow: #60a5fa;
+  --justice-pale: #dbeafe;
+  
+  // 温情系列 - 移动端优化
+  --warmth-family: #f59e0b;
+  --warmth-care: #fbbf24;
+  --warmth-protection: #fcd34d;
+  --warmth-pale: #fef3c7;
+  
+  // 庄严系列 - 移动端优化
+  --solemnity-court: #374151;
+  --solemnity-law: #4b5563;
+  --solemnity-judgment: #6b7280;
+  --solemnity-pale: #f3f4f6;
+  
+  // 和谐系列 - 移动端优化
+  --harmony-nature: #059669;
+  --harmony-peace: #10b981;
+  --harmony-balance: #34d399;
+  --harmony-pale: #d1fae5;
+  
+  // 警示系列 - 移动端优化
+  --warning-danger: #dc2626;
+  --warning-alert: #ef4444;
+  --warning-notice: #f87171;
+  --warning-pale: #fee2e2;
+}
+
+// ==================== 移动端字体系统 ====================
+
+// 移动端字体族 - 优化移动设备显示
+:root {
+  --mobile-font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Segoe UI, Arial, Roboto, 'PingFang SC', 'miui', 'Hiragino Sans GB', 'Microsoft Yahei', sans-serif;
+  --mobile-font-family-number: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+// 移动端字体大小 - 适配触摸操作
+:root {
+  --mobile-font-size-xs: 10px;     // 极小文字
+  --mobile-font-size-sm: 12px;     // 辅助文字
+  --mobile-font-size-base: 14px;   // 正文文字
+  --mobile-font-size-lg: 16px;     // 重要文字
+  --mobile-font-size-xl: 18px;     // 小标题
+  --mobile-font-size-2xl: 20px;    // 中标题
+  --mobile-font-size-3xl: 24px;    // 大标题
+  --mobile-font-size-4xl: 28px;    // 主标题
+}
+
+// ==================== 移动端间距系统 ====================
+
+// 移动端间距 - 适配手指触摸
+:root {
+  --mobile-spacing-xs: 4px;
+  --mobile-spacing-sm: 8px;
+  --mobile-spacing-base: 12px;
+  --mobile-spacing-lg: 16px;
+  --mobile-spacing-xl: 20px;
+  --mobile-spacing-2xl: 24px;
+  --mobile-spacing-3xl: 32px;
+  --mobile-spacing-4xl: 48px;
+}
+
+// 触摸目标最小尺寸
+:root {
+  --mobile-touch-target-min: 44px;  // iOS推荐最小触摸目标
+  --mobile-touch-target-comfortable: 48px; // 舒适触摸目标
+}
+
+// ==================== 移动端圆角系统 ====================
+
+:root {
+  --mobile-border-radius-sm: 4px;
+  --mobile-border-radius-base: 6px;
+  --mobile-border-radius-lg: 8px;
+  --mobile-border-radius-xl: 12px;
+  --mobile-border-radius-2xl: 16px;
+  --mobile-border-radius-full: 50%;
+}
+
+// ==================== 移动端阴影系统 ====================
+
+:root {
+  --mobile-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --mobile-shadow-base: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+  --mobile-shadow-md: 0 2px 4px 0 rgba(0, 0, 0, 0.1);
+  --mobile-shadow-lg: 0 4px 8px 0 rgba(0, 0, 0, 0.1);
+  --mobile-shadow-xl: 0 8px 16px 0 rgba(0, 0, 0, 0.1);
+}
+
+// 移动端特殊阴影
+:root {
+  --mobile-shadow-card: 0 2px 8px rgba(0, 0, 0, 0.1);
+  --mobile-shadow-floating: 0 4px 12px rgba(0, 0, 0, 0.15);
+  --mobile-shadow-modal: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+// ==================== 移动端动画系统 ====================
+
+// 移动端动画时长 - 更快的响应
+:root {
+  --mobile-duration-fast: 0.1s;
+  --mobile-duration-base: 0.2s;
+  --mobile-duration-slow: 0.3s;
+  --mobile-duration-slower: 0.4s;
+}
+
+// 移动端缓动函数
+:root {
+  --mobile-ease-out: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --mobile-ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --mobile-ease-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+// ==================== 移动端层级系统 ====================
+
+:root {
+  --mobile-z-index-normal: 1;
+  --mobile-z-index-nav: 100;
+  --mobile-z-index-dropdown: 200;
+  --mobile-z-index-sticky: 300;
+  --mobile-z-index-fixed: 400;
+  --mobile-z-index-modal: 500;
+  --mobile-z-index-toast: 600;
+  --mobile-z-index-loading: 700;
+}
+
+// ==================== 移动端断点系统 ====================
+
+// 移动端断点
+$mobile-breakpoints: (
+  xs: 320px,   // 小屏手机
+  sm: 375px,   // 标准手机
+  md: 414px,   // 大屏手机
+  lg: 768px,   // 平板竖屏
+  xl: 1024px   // 平板横屏
+);
+
+// ==================== 移动端组件变量 ====================
+
+// 移动端按钮
+:root {
+  --mobile-button-height-sm: 32px;
+  --mobile-button-height-base: 40px;
+  --mobile-button-height-lg: 48px;
+  --mobile-button-padding-x: 16px;
+  --mobile-button-font-size: 16px;
+}
+
+// 移动端输入框
+:root {
+  --mobile-input-height: 44px;
+  --mobile-input-padding-x: 12px;
+  --mobile-input-font-size: 16px; // 防止iOS缩放
+  --mobile-input-border-width: 1px;
+}
+
+// 移动端卡片
+:root {
+  --mobile-card-padding: 16px;
+  --mobile-card-margin: 12px;
+  --mobile-card-border-radius: 8px;
+}
+
+// 移动端导航栏
+:root {
+  --mobile-navbar-height: 44px;
+  --mobile-navbar-padding-x: 16px;
+  --mobile-navbar-title-font-size: 18px;
+}
+
+// 移动端标签栏
+:root {
+  --mobile-tabbar-height: 50px;
+  --mobile-tabbar-item-font-size: 10px;
+  --mobile-tabbar-icon-size: 22px;
+}
+
+// ==================== 移动端法律美学特效 ====================
+
+// 移动端正义天平效果
+:root {
+  --mobile-justice-scale-size: 32px;
+  --mobile-justice-scale-color: #ffd700;
+  --mobile-justice-scale-glow: 0 0 12px rgba(255, 215, 0, 0.6);
+}
+
+// 移动端法条高亮效果
+:root {
+  --mobile-legal-highlight-bg: rgba(245, 158, 11, 0.1);
+  --mobile-legal-highlight-border: 2px solid var(--warmth-care);
+  --mobile-legal-highlight-padding: 8px;
+}
+
+// 移动端触摸反馈
+:root {
+  --mobile-touch-feedback-bg: rgba(30, 58, 138, 0.1);
+  --mobile-touch-feedback-duration: 0.15s;
+}
+
+// ==================== 移动端安全区域适配 ====================
+
+// iPhone X 系列安全区域
+:root {
+  --mobile-safe-area-top: env(safe-area-inset-top);
+  --mobile-safe-area-bottom: env(safe-area-inset-bottom);
+  --mobile-safe-area-left: env(safe-area-inset-left);
+  --mobile-safe-area-right: env(safe-area-inset-right);
+}
+
+// ==================== 移动端手势动画 ====================
+
+@keyframes mobile-slide-in-right {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes mobile-slide-in-left {
+  from {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes mobile-slide-in-up {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes mobile-fade-in {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes mobile-bounce-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+  70% {
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+// 移动端法律美学脉动效果
+@keyframes mobile-legal-pulse {
+  0%, 100% { 
+    box-shadow: 0 0 8px rgba(30, 58, 138, 0.3);
+    transform: scale(1);
+  }
+  50% { 
+    box-shadow: 0 0 16px rgba(30, 58, 138, 0.5);
+    transform: scale(1.02);
+  }
+}

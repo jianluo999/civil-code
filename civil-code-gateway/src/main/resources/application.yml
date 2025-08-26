@@ -1,0 +1,252 @@
+# API网关配置文件
+# 如法律条文般精确定义路由规则
+
+server:
+  port: 8080
+
+spring:
+  application:
+    name: civil-code-gateway
+  
+  # Redis配置
+  redis:
+    host: localhost
+    port: 6379
+    password: civilcode123
+    database: 1
+    timeout: 5000ms
+    lettuce:
+      pool:
+        max-active: 20
+        max-idle: 10
+        min-idle: 5
+        max-wait: 2000ms
+  
+  # Nacos配置
+  cloud:
+    nacos:
+      discovery:
+        server-addr: localhost:8848
+        namespace: civil-code-dev
+        group: DEFAULT_GROUP
+      config:
+        server-addr: localhost:8848
+        namespace: civil-code-dev
+        group: DEFAULT_GROUP
+        file-extension: yml
+    
+    # Gateway配置
+    gateway:
+      # 全局CORS配置
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowed-origins: "*"
+            allowed-methods: "*"
+            allowed-headers: "*"
+            allow-credentials: true
+      
+      # 路由配置
+      routes:
+        # 用户服务路由 - 如民事主体的权利通道
+        - id: user-service
+          uri: lb://civil-code-user-service
+          predicates:
+            - Path=/api/user/**
+          filters:
+            - StripPrefix=2
+            - name: CircuitBreaker
+              args:
+                name: user-service-cb
+                fallbackUri: forward:/fallback/user
+            - name: RequestRateLimiter
+              args:
+                redis-rate-limiter.replenishRate: 10
+                redis-rate-limiter.burstCapacity: 20
+                key-resolver: "#{@ipKeyResolver}"
+        
+        # 场景服务路由 - 如生活场景的法律通道
+        - id: scenario-service
+          uri: lb://civil-code-scenario-service
+          predicates:
+            - Path=/api/scenario/**
+          filters:
+            - StripPrefix=2
+            - name: CircuitBreaker
+              args:
+                name: scenario-service-cb
+                fallbackUri: forward:/fallback/scenario
+            - name: RequestRateLimiter
+              args:
+                redis-rate-limiter.replenishRate: 20
+                redis-rate-limiter.burstCapacity: 40
+                key-resolver: "#{@ipKeyResolver}"
+        
+        # 案例服务路由 - 如判例的智慧通道
+        - id: case-service
+          uri: lb://civil-code-case-service
+          predicates:
+            - Path=/api/case/**
+          filters:
+            - StripPrefix=2
+            - name: CircuitBreaker
+              args:
+                name: case-service-cb
+                fallbackUri: forward:/fallback/case
+            - name: RequestRateLimiter
+              args:
+                redis-rate-limiter.replenishRate: 15
+                redis-rate-limiter.burstCapacity: 30
+                key-resolver: "#{@ipKeyResolver}"
+        
+        # 学习服务路由 - 如知识传承的通道
+        - id: learning-service
+          uri: lb://civil-code-learning-service
+          predicates:
+            - Path=/api/learning/**
+          filters:
+            - StripPrefix=2
+            - name: CircuitBreaker
+              args:
+                name: learning-service-cb
+                fallbackUri: forward:/fallback/learning
+            - name: RequestRateLimiter
+              args:
+                redis-rate-limiter.replenishRate: 25
+                redis-rate-limiter.burstCapacity: 50
+                key-resolver: "#{@ipKeyResolver}"
+        
+        # 社区服务路由 - 如社会交往的通道
+        - id: community-service
+          uri: lb://civil-code-community-service
+          predicates:
+            - Path=/api/community/**
+          filters:
+            - StripPrefix=2
+            - name: CircuitBreaker
+              args:
+                name: community-service-cb
+                fallbackUri: forward:/fallback/community
+            - name: RequestRateLimiter
+              args:
+                redis-rate-limiter.replenishRate: 30
+                redis-rate-limiter.burstCapacity: 60
+                key-resolver: "#{@ipKeyResolver}"
+        
+        # 法律服务路由 - 如法理的权威通道
+        - id: legal-service
+          uri: lb://civil-code-legal-service
+          predicates:
+            - Path=/api/legal/**
+          filters:
+            - StripPrefix=2
+            - name: CircuitBreaker
+              args:
+                name: legal-service-cb
+                fallbackUri: forward:/fallback/legal
+            - name: RequestRateLimiter
+              args:
+                redis-rate-limiter.replenishRate: 10
+                redis-rate-limiter.burstCapacity: 20
+                key-resolver: "#{@ipKeyResolver}"
+        
+        # AI服务路由 - 如智慧的未来通道
+        - id: ai-service
+          uri: lb://civil-code-ai-service
+          predicates:
+            - Path=/api/ai/**
+          filters:
+            - StripPrefix=2
+            - name: CircuitBreaker
+              args:
+                name: ai-service-cb
+                fallbackUri: forward:/fallback/ai
+            - name: RequestRateLimiter
+              args:
+                redis-rate-limiter.replenishRate: 5
+                redis-rate-limiter.burstCapacity: 10
+                key-resolver: "#{@ipKeyResolver}"
+      
+      # 默认过滤器
+      default-filters:
+        - name: GlobalAuthFilter
+        - name: GlobalLogFilter
+        - name: AddResponseHeader
+          args:
+            name: X-Response-Server
+            value: Civil-Code-Gateway
+
+# JWT配置
+jwt:
+  secret: civilCodeGameSecretKey2024ForGatewayAuthentication
+  expiration: 86400
+  header: Authorization
+  prefix: "Bearer "
+
+# 限流配置
+rate-limit:
+  # 默认限流规则
+  default:
+    replenish-rate: 10
+    burst-capacity: 20
+  # 白名单IP（不限流）
+  whitelist:
+    - 127.0.0.1
+    - localhost
+  # 黑名单IP（直接拒绝）
+  blacklist: []
+
+# 熔断器配置
+resilience4j:
+  circuitbreaker:
+    configs:
+      default:
+        sliding-window-size: 10
+        minimum-number-of-calls: 5
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 30s
+        permitted-number-of-calls-in-half-open-state: 3
+        automatic-transition-from-open-to-half-open-enabled: true
+    instances:
+      user-service-cb:
+        base-config: default
+      scenario-service-cb:
+        base-config: default
+      case-service-cb:
+        base-config: default
+      learning-service-cb:
+        base-config: default
+      community-service-cb:
+        base-config: default
+      legal-service-cb:
+        base-config: default
+      ai-service-cb:
+        base-config: default
+
+# 日志配置
+logging:
+  level:
+    com.civilcode.gateway: DEBUG
+    org.springframework.cloud.gateway: DEBUG
+    reactor.netty: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+  file:
+    name: logs/gateway.log
+
+# 监控配置
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus,gateway
+  endpoint:
+    health:
+      show-details: always
+    gateway:
+      enabled: true
+  metrics:
+    export:
+      prometheus:
+        enabled: true

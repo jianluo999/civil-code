@@ -1,0 +1,29 @@
+.error-message {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-100%);
+  z-index: 9999;
+  transition: transform 0.3s ease;
+  max-width: 90%;
+  width: 500px;
+
+  &.is-visible {
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .el-alert {
+    width: 100%;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+}
+
+// 暗色主题适配
+html.dark {
+  .error-message {
+    .el-alert {
+      background-color: var(--el-color-error-light-3);
+      color: var(--el-color-error-light-9);
+    }
+  }
+}

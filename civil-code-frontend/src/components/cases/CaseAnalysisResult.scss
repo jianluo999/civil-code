@@ -1,0 +1,144 @@
+.case-analysis-result {
+  padding: 20px;
+
+  .analysis-tabs {
+    .analysis-card {
+      margin-bottom: 20px;
+    }
+  }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+
+    h3 {
+      margin: 0;
+    }
+  }
+
+  .parties-info {
+    .party-group {
+      margin-bottom: 15px;
+
+      h4 {
+        margin-bottom: 10px;
+      }
+
+      .el-tag {
+        margin-right: 8px;
+        margin-bottom: 8px;
+      }
+    }
+  }
+
+  .claims-list,
+  .facts-list {
+    list-style: none;
+    padding: 0;
+
+    li {
+      margin-bottom: 10px;
+      padding: 10px;
+      background-color: #f5f7fa;
+      border-radius: 4px;
+    }
+  }
+
+  .legal-analysis {
+    .legal-provisions {
+      margin-bottom: 30px;
+
+      .provisions-list {
+        list-style: none;
+        padding: 0;
+
+        li {
+          margin-bottom: 15px;
+
+          .provision-context {
+            margin-top: 8px;
+            color: #606266;
+            font-size: 14px;
+          }
+        }
+      }
+    }
+
+    .application-analysis {
+      .analysis-scores {
+        .score-item {
+          margin-bottom: 15px;
+
+          span {
+            display: inline-block;
+            width: 100px;
+            margin-right: 10px;
+          }
+        }
+      }
+    }
+  }
+
+  .reasoning-analysis {
+    .reasoning-structure {
+      margin-bottom: 30px;
+
+      .el-collapse-item {
+        .el-collapse-item__content {
+          padding: 15px;
+          background-color: #f5f7fa;
+          border-radius: 4px;
+        }
+      }
+    }
+
+    .reasoning-quality {
+      margin-bottom: 30px;
+
+      .quality-scores {
+        .score-item {
+          margin-bottom: 15px;
+
+          span {
+            display: inline-block;
+            width: 100px;
+            margin-right: 10px;
+          }
+        }
+      }
+    }
+
+    .improvement-suggestions {
+      .suggestions-list {
+        list-style: none;
+        padding: 0;
+
+        li {
+          margin-bottom: 10px;
+
+          .el-tag {
+            display: inline-block;
+            padding: 8px 12px;
+          }
+        }
+      }
+    }
+  }
+}
+
+// 暗色主题适配
+html.dark {
+  .case-analysis-result {
+    .claims-list li,
+    .facts-list li,
+    .reasoning-structure .el-collapse-item__content {
+      background-color: #1d1e1f;
+    }
+
+    .legal-analysis .legal-provisions .provisions-list li .provision-context {
+      color: #a8abb2;
+    }
+  }
+}

@@ -1,0 +1,116 @@
+# 用户服务配置文件
+# 如法律条文般精确而完整
+
+server:
+  port: 8081
+  servlet:
+    context-path: /user
+
+spring:
+  application:
+    name: civil-code-user-service
+  
+  # 数据源配置
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/civil_code_game?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai
+    username: civilcode
+    password: civilcode123
+    hikari:
+      minimum-idle: 5
+      maximum-pool-size: 20
+      idle-timeout: 300000
+      connection-timeout: 20000
+      max-lifetime: 1200000
+  
+  # JPA配置
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQL8Dialect
+        format_sql: true
+  
+  # Redis配置
+  redis:
+    host: localhost
+    port: 6379
+    password: civilcode123
+    database: 0
+    timeout: 5000ms
+    lettuce:
+      pool:
+        max-active: 20
+        max-idle: 10
+        min-idle: 5
+        max-wait: 2000ms
+  
+  # Nacos配置
+  cloud:
+    nacos:
+      discovery:
+        server-addr: localhost:8848
+        namespace: civil-code-dev
+        group: DEFAULT_GROUP
+      config:
+        server-addr: localhost:8848
+        namespace: civil-code-dev
+        group: DEFAULT_GROUP
+        file-extension: yml
+
+# 日志配置
+logging:
+  level:
+    com.civilcode.user: DEBUG
+    org.springframework.security: DEBUG
+    org.hibernate.SQL: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+  file:
+    name: logs/user-service.log
+
+# JWT配置
+jwt:
+  secret: civilCodeGameSecretKey2024ForUserAuthentication
+  expiration: 86400 # 24小时
+  header: Authorization
+  prefix: "Bearer "
+
+# 用户服务特定配置
+user:
+  # 密码策略
+  password:
+    min-length: 8
+    require-uppercase: true
+    require-lowercase: true
+    require-digit: true
+    require-special-char: false
+  
+  # 登录策略
+  login:
+    max-attempts: 5
+    lock-duration: 300 # 5分钟
+    session-timeout: 7200 # 2小时
+  
+  # 注册策略
+  register:
+    email-verification: true
+    phone-verification: false
+    default-role: CITIZEN
+
+# 监控配置
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: always
+  metrics:
+    export:
+      prometheus:
+        enabled: true

@@ -1,0 +1,221 @@
+// 民法典生活游戏 - 设计变量
+// 如法律条文般精确定义每一个设计元素
+
+// ==================== 法律美学色彩系统 ====================
+
+// 正义系列 - 如天空般深邃的蓝色
+:root {
+  --justice-primary: #1e3a8a;    // 深邃的正义蓝
+  --justice-light: #3b82f6;      // 希望的天空蓝  
+  --justice-glow: #60a5fa;       // 智慧的光芒蓝
+  --justice-pale: #dbeafe;       // 温和的浅蓝
+}
+
+// 温情系列 - 如阳光般温暖的金色
+:root {
+  --warmth-family: #f59e0b;      // 家庭的温暖金
+  --warmth-care: #fbbf24;        // 关爱的柔和黄
+  --warmth-protection: #fcd34d;  // 保护的守护光
+  --warmth-pale: #fef3c7;        // 温柔的浅黄
+}
+
+// 庄严系列 - 如法庭般威严的灰色
+:root {
+  --solemnity-court: #374151;    // 法庭的庄严灰
+  --solemnity-law: #4b5563;      // 法律的威严色
+  --solemnity-judgment: #6b7280; // 判决的公正灰
+  --solemnity-pale: #f3f4f6;     // 淡雅的浅灰
+}
+
+// 和谐系列 - 如自然般平衡的绿色
+:root {
+  --harmony-nature: #059669;     // 自然的和谐绿
+  --harmony-peace: #10b981;      // 和平的宁静绿
+  --harmony-balance: #34d399;    // 平衡的生命绿
+  --harmony-pale: #d1fae5;       // 清新的浅绿
+}
+
+// 警示系列 - 如警钟般醒目的红色
+:root {
+  --warning-danger: #dc2626;     // 危险的警示红
+  --warning-alert: #ef4444;      // 警告的提醒红
+  --warning-notice: #f87171;     // 注意的温和红
+  --warning-pale: #fee2e2;       // 柔和的浅红
+}
+
+// ==================== 字体系统 ====================
+
+// 字体族
+:root {
+  --font-family-primary: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', '微软雅黑', 'Arial', sans-serif;
+  --font-family-code: 'Fira Code', 'Monaco', 'Consolas', monospace;
+  --font-family-serif: 'Times New Roman', '宋体', serif;
+}
+
+// 字体大小 - 如法律条文的层次
+:root {
+  --font-size-xs: 12px;          // 注释文字
+  --font-size-sm: 14px;          // 辅助文字
+  --font-size-base: 16px;        // 正文文字
+  --font-size-lg: 18px;          // 重要文字
+  --font-size-xl: 20px;          // 小标题
+  --font-size-2xl: 24px;         // 中标题
+  --font-size-3xl: 30px;         // 大标题
+  --font-size-4xl: 36px;         // 主标题
+}
+
+// 字体粗细
+:root {
+  --font-weight-light: 300;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+}
+
+// ==================== 间距系统 ====================
+
+// 基础间距单位 - 如法律条文的段落间距
+:root {
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-base: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-2xl: 48px;
+  --spacing-3xl: 64px;
+  --spacing-4xl: 96px;
+}
+
+// ==================== 圆角系统 ====================
+
+:root {
+  --border-radius-sm: 4px;
+  --border-radius-base: 8px;
+  --border-radius-lg: 12px;
+  --border-radius-xl: 16px;
+  --border-radius-2xl: 24px;
+  --border-radius-full: 50%;
+}
+
+// ==================== 阴影系统 ====================
+
+:root {
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-base: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+// 法律美学特殊阴影
+:root {
+  --shadow-justice: 0 4px 20px rgba(30, 58, 138, 0.15);
+  --shadow-warmth: 0 4px 20px rgba(245, 158, 11, 0.15);
+  --shadow-harmony: 0 4px 20px rgba(5, 150, 105, 0.15);
+}
+
+// ==================== 动画系统 ====================
+
+// 动画时长
+:root {
+  --duration-fast: 0.15s;
+  --duration-base: 0.3s;
+  --duration-slow: 0.5s;
+  --duration-slower: 0.8s;
+}
+
+// 动画缓动函数
+:root {
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-justice: cubic-bezier(0.25, 0.46, 0.45, 0.94);  // 正义的节奏
+}
+
+// ==================== 层级系统 ====================
+
+:root {
+  --z-index-dropdown: 1000;
+  --z-index-sticky: 1020;
+  --z-index-fixed: 1030;
+  --z-index-modal-backdrop: 1040;
+  --z-index-modal: 1050;
+  --z-index-popover: 1060;
+  --z-index-tooltip: 1070;
+  --z-index-toast: 1080;
+}
+
+// ==================== 断点系统 ====================
+
+// 响应式断点
+$breakpoints: (
+  xs: 0,
+  sm: 576px,
+  md: 768px,
+  lg: 992px,
+  xl: 1200px,
+  xxl: 1400px
+);
+
+// ==================== 组件特定变量 ====================
+
+// 按钮
+:root {
+  --button-height-sm: 32px;
+  --button-height-base: 40px;
+  --button-height-lg: 48px;
+  --button-padding-x: 16px;
+  --button-padding-x-sm: 12px;
+  --button-padding-x-lg: 20px;
+}
+
+// 输入框
+:root {
+  --input-height-sm: 32px;
+  --input-height-base: 40px;
+  --input-height-lg: 48px;
+  --input-padding-x: 12px;
+  --input-border-width: 1px;
+}
+
+// 卡片
+:root {
+  --card-padding: 24px;
+  --card-padding-sm: 16px;
+  --card-padding-lg: 32px;
+  --card-border-width: 1px;
+}
+
+// ==================== 法律美学特效 ====================
+
+// 正义天平效果
+:root {
+  --justice-scale-color: #ffd700;
+  --justice-scale-glow: 0 0 20px rgba(255, 215, 0, 0.6);
+}
+
+// 法条高亮效果
+:root {
+  --legal-highlight-bg: rgba(245, 158, 11, 0.1);
+  --legal-highlight-border: 2px solid var(--warmth-care);
+  --legal-highlight-glow: 0 0 10px rgba(245, 158, 11, 0.3);
+}
+
+// 权利保护光环
+:root {
+  --rights-protection-glow: 0 0 30px rgba(5, 150, 105, 0.4);
+  --rights-protection-pulse: rights-pulse 2s ease-in-out infinite;
+}
+
+@keyframes rights-pulse {
+  0%, 100% { 
+    box-shadow: var(--rights-protection-glow);
+    transform: scale(1);
+  }
+  50% { 
+    box-shadow: 0 0 40px rgba(5, 150, 105, 0.6);
+    transform: scale(1.02);
+  }
+}
