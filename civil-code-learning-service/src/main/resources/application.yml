@@ -6,9 +6,6 @@ server:
 spring:
   application:
     name: civil-code-learning-service
-  config:
-  config:
-    import: "optional:nacos:civil-code-learning-service.yml"
   
   # 数据源配置
   datasource:
@@ -16,15 +13,6 @@ spring:
     url: jdbc:mysql://localhost:3307/civil_code_game?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
     username: civilcode
     password: civilcode123
-    hikari:
-      minimum-idle: 5
-      maximum-pool-size: 20
-      auto-commit: true
-      idle-timeout: 30000
-      pool-name: CivilCodeLearningHikariCP
-      max-lifetime: 1800000
-      connection-timeout: 30000
-      connection-test-query: SELECT 1
   
   # JPA配置
   jpa:
@@ -36,8 +24,6 @@ spring:
     properties:
       hibernate:
         dialect: org.hibernate.dialect.MySQLDialect
-        format_sql: true
-        use_sql_comments: true
   
   # 服务发现配置
   cloud:
@@ -46,32 +32,23 @@ spring:
         server-addr: localhost:8848
         namespace: civil-code-dev
         group: DEFAULT_GROUP
-        metadata:
-          version: 1.0.0
-          description: 民法典学习服务
       config:
-        server-addr: localhost:8848
-        namespace: civil-code-dev
-        group: DEFAULT_GROUP
-        file-extension: yml
         import-check:
           enabled: false
 
 # 日志配置
 logging:
   level:
-    com.civilcode.learning: DEBUG
-    org.springframework.security: DEBUG
-    org.hibernate.SQL: DEBUG
-  pattern:
-    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level [%logger{50}] - %msg%n"
+    com.civilcode.learning: INFO
+    org.springframework: WARN
+    org.hibernate: WARN
 
 # 管理端点配置
 management:
   endpoints:
     web:
       exposure:
-        include: health,info,metrics
+        include: health,info
   endpoint:
     health:
       show-details: always
