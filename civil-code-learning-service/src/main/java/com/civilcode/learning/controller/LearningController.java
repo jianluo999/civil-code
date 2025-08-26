@@ -380,7 +380,7 @@ public class LearningController {
         
         byte[] reportData = learningService.exportLearningReport(userId, startDate, endDate);
         
-        return Result.success(reportData, "学习报告导出成功");
+        return Result.success("学习报告导出成功", reportData);
     }
     
     /**
@@ -395,7 +395,7 @@ public class LearningController {
         
         List<LearningRecordDto> importedRecords = learningService.batchImportRecords(records);
         
-        return Result.success(importedRecords, "学习记录批量导入成功");
+        return Result.success("学习记录批量导入成功", importedRecords);
     }
     
     /**
@@ -410,7 +410,7 @@ public class LearningController {
         
         learningService.deleteLearningRecord(recordId);
         
-        return Result.success(null, "学习记录删除成功");
+        return Result.success("学习记录删除成功", null);
     }
     
     /**

@@ -76,11 +76,11 @@ public class LitigationSimulationServiceImpl implements LitigationSimulationServ
         log.info("推进诉讼流程，ID: {}, 下一阶段: {}", litigationId, nextStage);
         
         LitigationProcess litigation = litigationRepository.findById(litigationId)
-            .orElseThrow(() -> new BusinessException("诉讼流程不存在"));
+            .orElseThrow(() -> new BusinessException("LITIGATION_ERROR", "诉讼流程不存在"));
         
         // 验证阶段转换的合法性
         if (!isValidStageTransition(litigation.getCurrentStage(), nextStage)) {
-            throw new BusinessException("无效的阶段转换");
+            throw new BusinessException("LITIGATION_ERROR", "无效的阶段转换");
         }
         
         // 更新当前阶段
@@ -111,7 +111,7 @@ public class LitigationSimulationServiceImpl implements LitigationSimulationServ
     @Override
     public Map<String, Object> getCurrentStageGuidance(Long litigationId) {
         LitigationProcess litigation = litigationRepository.findById(litigationId)
-            .orElseThrow(() -> new BusinessException("诉讼流程不存在"));
+            .orElseThrow(() -> new BusinessException("LITIGATION_ERROR", "诉讼流程不存在"));
         
         Map<String, Object> guidance = new HashMap<>();
         LitigationProcess.LitigationStage currentStage = litigation.getCurrentStage();
@@ -135,7 +135,7 @@ public class LitigationSimulationServiceImpl implements LitigationSimulationServ
         log.info("提交阶段任务，诉讼ID: {}, 任务类型: {}", litigationId, taskType);
         
         LitigationProcess litigation = litigationRepository.findById(litigationId)
-            .orElseThrow(() -> new BusinessException("诉讼流程不存在"));
+            .orElseThrow(() -> new BusinessException("LITIGATION_ERROR", "诉讼流程不存在"));
         
         Map<String, Object> result = new HashMap<>();
         
@@ -155,7 +155,7 @@ public class LitigationSimulationServiceImpl implements LitigationSimulationServ
                     result = handleAppealSubmission(litigation, taskData);
                     break;
                 default:
-                    throw new BusinessException("未知的任务类型: " + taskType);
+                    throw new BusinessException("LITIGATION_TASK_ERROR", "未知的任务类型: " + taskType);
             }
             
             result.put("success", true);
@@ -178,7 +178,7 @@ public class LitigationSimulationServiceImpl implements LitigationSimulationServ
         log.info("生成法律文书，诉讼ID: {}, 文书类型: {}", litigationId, documentType);
         
         LitigationProcess litigation = litigationRepository.findById(litigationId)
-            .orElseThrow(() -> new BusinessException("诉讼流程不存在"));
+            .orElseThrow(() -> new BusinessException("LITIGATION_ERROR", "诉讼流程不存在"));
         
         // 获取文书模板
         String template = getDocumentTemplate(documentType, litigation.getCaseType());
@@ -206,7 +206,7 @@ public class LitigationSimulationServiceImpl implements LitigationSimulationServ
     @Transactional
     public boolean reviewLegalDocument(Long documentId, boolean approved, String comments) {
         LegalDocument document = documentRepository.findById(documentId)
-            .orElseThrow(() -> new BusinessException("法律文书不存在"));
+            .orElseThrow(() -> new BusinessException("LEGAL_DOCUMENT_ERROR", "法律文书不存在"));
         
         document.setStatus(approved ? 
             LegalDocument.DocumentStatus.APPROVED : LegalDocument.DocumentStatus.REJECTED);
@@ -222,7 +222,7 @@ public class LitigationSimulationServiceImpl implements LitigationSimulationServ
     @Override
     public Map<String, Object> calculateLitigationFees(Long litigationId) {
         LitigationProcess litigation = litigationRepository.findById(litigationId)
-            .orElseThrow(() -> new BusinessException("诉讼流程不存在"));
+            .orElseThrow(() -> new BusinessException("LITIGATION_ERROR", "诉讼流程不存在"));
         
         Map<String, Object> feeCalculation = new HashMap<>();
         
@@ -250,7 +250,7 @@ public class LitigationSimulationServiceImpl implements LitigationSimulationServ
         log.info("模拟庭审过程，诉讼ID: {}", litigationId);
         
         LitigationProcess litigation = litigationRepository.findById(litigationId)
-            .orElseThrow(() -> new BusinessException("诉讼流程不存在"));
+            .orElseThrow(() -> new BusinessException("LITIGATION_ERROR", "诉讼流程不存在"));
         
         Map<String, Object> hearingResult = new HashMap<>();
         
@@ -274,7 +274,7 @@ public class LitigationSimulationServiceImpl implements LitigationSimulationServ
         log.info("生成判决结果，诉讼ID: {}", litigationId);
         
         LitigationProcess litigation = litigationRepository.findById(litigationId)
-            .orElseThrow(() -> new BusinessException("诉讼流程不存在"));
+            .orElseThrow(() -> new BusinessException("LITIGATION_ERROR", "诉讼流程不存在"));
         
         Map<String, Object> judgment = new HashMap<>();
         
@@ -310,7 +310,7 @@ public class LitigationSimulationServiceImpl implements LitigationSimulationServ
         log.info("执行判决，诉讼ID: {}", litigationId);
         
         LitigationProcess litigation = litigationRepository.findById(litigationId)
-            .orElseThrow(() -> new BusinessException("诉讼流程不存在"));
+            .orElseThrow(() -> new BusinessException("LITIGATION_ERROR", "诉讼流程不存在"));
         
         Map<String, Object> executionResult = new HashMap<>();
         
@@ -335,7 +335,7 @@ public class LitigationSimulationServiceImpl implements LitigationSimulationServ
     @Override
     public LitigationProcess getLitigationDetails(Long litigationId) {
         return litigationRepository.findById(litigationId)
-            .orElseThrow(() -> new BusinessException("诉讼流程不存在"));
+            .orElseThrow(() -> new BusinessException("LITIGATION_ERROR", "诉讼流程不存在"));
     }
     
     @Override
@@ -346,7 +346,7 @@ public class LitigationSimulationServiceImpl implements LitigationSimulationServ
     @Override
     public Map<String, Object> evaluateUserPerformance(Long litigationId) {
         LitigationProcess litigation = litigationRepository.findById(litigationId)
-            .orElseThrow(() -> new BusinessException("诉讼流程不存在"));
+            .orElseThrow(() -> new BusinessException("LITIGATION_ERROR", "诉讼流程不存在"));
         
         Map<String, Object> evaluation = new HashMap<>();
         

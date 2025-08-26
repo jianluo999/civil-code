@@ -126,13 +126,13 @@ public interface LearningRecordRepository extends JpaRepository<LearningRecord, 
      * 查找热门学习内容
      */
     @Query("SELECT lr.contentId, lr.contentTitle, COUNT(lr), AVG(lr.score) FROM LearningRecord lr WHERE lr.contentType = :contentType GROUP BY lr.contentId, lr.contentTitle ORDER BY COUNT(lr) DESC")
-    List<Object[]> findPopularContentByType(@Param("contentType") String contentType, Pageable pageable);
+    List<Object[]> findPopularContentByType(@Param("contentType") String contentType, int limit);
     
     /**
      * 获取学习排行榜
      */
     @Query("SELECT lr.userId, SUM(lr.studyDuration), COUNT(lr), AVG(lr.score) FROM LearningRecord lr WHERE lr.createdAt >= :startDate GROUP BY lr.userId ORDER BY SUM(lr.studyDuration) DESC")
-    List<Object[]> getLearningLeaderboard(@Param("startDate") LocalDateTime startDate, Pageable pageable);
+    List<Object[]> getLearningLeaderboard(@Param("startDate") LocalDateTime startDate, int limit);
     
     /**
      * 根据关键词搜索学习记录
