@@ -2,7 +2,7 @@
 # 如戏剧剧本般精心设计每一个细节
 
 server:
-  port: 8082
+  port: 8084  # 修改端口为8084，避免与用户服务冲突
   servlet:
     context-path: /scenario
 
@@ -17,7 +17,7 @@ spring:
   # MongoDB配置
   data:
     mongodb:
-      uri: mongodb://civilcode:civilcode123@localhost:27017/civil_code_scenarios?authSource=admin
+      uri: mongodb://civilcode:civilcode123@localhost:27018/civil_code_scenarios?authSource=admin  # 修改端口为27018
       auto-index-creation: true
   
   # Redis配置

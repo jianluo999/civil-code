@@ -2,7 +2,7 @@
 # 如法律条文般精确而完整
 
 server:
-  port: 8081
+  port: 8083  # 修改端口为8083，避免与已占用的8082冲突
   servlet:
     context-path: /user
 

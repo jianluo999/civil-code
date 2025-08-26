@@ -78,11 +78,11 @@ public interface LegalCaseRepository extends JpaRepository<LegalCase, Long> {
     @Query("SELECT c FROM LegalCase c WHERE " +
            "(:title IS NULL OR c.title LIKE %:title%) " +
            "AND (:caseType IS NULL OR c.caseType = :caseType) " +
-           "AND (:caseCategory IS NULL OR c.caseCategory = :caseCategory) " +
+           "AND (:caseCategory IS NULL OR c.category = :caseCategory) " +
            "AND (:status IS NULL OR c.status = :status) " +
            "AND (:difficultyLevel IS NULL OR c.difficultyLevel = :difficultyLevel) " +
            "AND (:courtName IS NULL OR c.courtName LIKE %:courtName%) " +
-           "ORDER BY c.isPinned DESC, c.isRecommended DESC, c.judgmentDate DESC")
+           "ORDER BY c.judgmentDate DESC")
     Page<LegalCase> findCasesWithFilters(@Param("title") String title,
                                         @Param("caseType") LegalCase.CaseType caseType,
                                         @Param("caseCategory") LegalCase.CaseCategory caseCategory,

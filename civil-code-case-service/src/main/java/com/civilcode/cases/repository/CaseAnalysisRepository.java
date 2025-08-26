@@ -18,12 +18,12 @@ public interface CaseAnalysisRepository extends JpaRepository<CaseAnalysis, Long
     /**
      * 查找案例的最新分析结果
      */
-    Optional<CaseAnalysis> findFirstByCaseIdAndIsLatestTrue(Long caseId);
+    Optional<CaseAnalysis> findFirstByLegalCaseIdAndIsLatestTrue(Long caseId);
 
     /**
      * 查找案例的所有分析历史，按时间倒序排列
      */
-    List<CaseAnalysis> findByCaseIdOrderByAnalysisTimeDesc(Long caseId);
+    List<CaseAnalysis> findByLegalCaseIdOrderByAnalysisTimeDesc(Long caseId);
 
     /**
      * 更新案例分析结果的最新状态
