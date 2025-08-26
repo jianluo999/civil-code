@@ -20,7 +20,7 @@ public class ScenarioDto {
     /**
      * 场景ID
      */
-    private Long id;
+    private String id;
     
     /**
      * 场景编码
