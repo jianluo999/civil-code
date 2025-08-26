@@ -79,7 +79,7 @@ spring:
         - id: scenario-service
           uri: lb://civil-code-scenario-service
           predicates:
-            - Path=/api/scenario/**
+            - Path=/api/scenarios/**
           filters:
             - StripPrefix=2
             - name: CircuitBreaker

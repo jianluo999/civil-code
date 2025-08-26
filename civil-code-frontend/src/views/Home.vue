@@ -21,6 +21,10 @@
               <span class="btn-icon">🎨</span>
               体验法律美学
             </router-link>
+            <router-link to="/service-dashboard" class="btn btn-tertiary">
+              <span class="btn-icon">⚙️</span>
+              服务管理
+            </router-link>
           </div>
         </div>
         <div class="hero-visual">
@@ -39,12 +43,35 @@
       <div class="container">
         <h2 class="section-title">探索法律世界的多重维度</h2>
         <div class="features-grid">
-          <div class="feature-card" v-for="feature in features" :key="feature.id">
+          <div class="feature-card" v-for="feature in mainFeatures" :key="feature.id">
             <div class="feature-icon">{{ feature.icon }}</div>
             <h3 class="feature-title">{{ feature.title }}</h3>
             <p class="feature-description">{{ feature.description }}</p>
             <router-link :to="feature.link" class="feature-link">
               探索更多 →
+            </router-link>
+          </div>
+        </div>
+        
+        <!-- 快速访问区域 -->
+        <div class="quick-access-section">
+          <h3 class="quick-access-title">快速访问</h3>
+          <div class="quick-access-grid">
+            <router-link to="/profile" class="quick-access-item">
+              <span class="quick-icon">👤</span>
+              <span class="quick-text">个人中心</span>
+            </router-link>
+            <router-link to="/about" class="quick-access-item">
+              <span class="quick-icon">ℹ️</span>
+              <span class="quick-text">关于我们</span>
+            </router-link>
+            <router-link to="/user-management" class="quick-access-item">
+              <span class="quick-icon">👥</span>
+              <span class="quick-text">用户管理</span>
+            </router-link>
+            <router-link to="/gateway-management" class="quick-access-item">
+              <span class="quick-icon">🌐</span>
+              <span class="quick-text">网关管理</span>
             </router-link>
           </div>
         </div>
@@ -86,8 +113,8 @@
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
 
-// 特色功能数据
-const features = ref([
+// 主要特色功能数据（完整版）
+const mainFeatures = ref([
   {
     id: 1,
     icon: '🏙️',
@@ -118,17 +145,31 @@ const features = ref([
   },
   {
     id: 5,
-    icon: '🤝',
-    title: '学习社区',
-    description: '与其他学习者交流心得，分享法律学习经验，共同成长进步。',
-    link: '/community'
+    icon: '📖',
+    title: '学习中心',
+    description: '系统化的民法典知识学习，个性化学习路径，助您深入掌握法律精髓。',
+    link: '/learning'
   },
   {
     id: 6,
+    icon: '👥',
+    title: '法律社区',
+    description: '与法律爱好者交流心得，分享学习经验，共同探讨法律问题。',
+    link: '/community'
+  },
+  {
+    id: 7,
     icon: '📊',
-    title: '学习分析',
-    description: '详细的学习数据分析，帮助您了解学习进度，优化学习策略。',
-    link: '/profile'
+    title: '裁判文书分析',
+    description: '运用AI技术深度解析裁判文书，提取法律智慧，洞察司法趋势。',
+    link: '/judgment-analysis'
+  },
+  {
+    id: 8,
+    icon: '⚖️',
+    title: '诉讼流程模拟',
+    description: '完整体验从起诉到执行的诉讼全流程，学习程序正义的精髓。',
+    link: '/litigation-simulation'
   }
 ])
 
@@ -365,8 +406,13 @@ onMounted(() => {
 
 .features-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   gap: 2rem;
+  margin-bottom: 4rem;
+  
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }
 }
 
 .feature-card {

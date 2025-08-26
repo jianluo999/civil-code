@@ -1,0 +1,425 @@
+.virtual-city-3d {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #000;
+}
+
+.three-container {
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+}
+
+.ui-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1000;
+}
+
+// 顶部信息栏
+.top-bar {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 30px;
+  background: rgba(0, 0, 0, 0.7);
+  padding: 15px 30px;
+  border-radius: 25px;
+  color: white;
+  font-size: 14px;
+  pointer-events: auto;
+  backdrop-filter: blur(10px);
+  
+  > div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+}
+
+// 左侧任务面板
+.left-panel {
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 320px;
+  background: rgba(0, 0, 0, 0.8);
+  border-radius: 15px;
+  transition: all 0.3s ease;
+  pointer-events: auto;
+  backdrop-filter: blur(10px);
+  
+  &.collapsed {
+    transform: translateY(-50%) translateX(-280px);
+  }
+  
+  .panel-toggle {
+    position: absolute;
+    right: -40px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 40px;
+    height: 60px;
+    background: rgba(0, 0, 0, 0.8);
+    border-radius: 0 15px 15px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: white;
+    transition: all 0.3s ease;
+    
+    &:hover {
+      background: rgba(139, 92, 246, 0.8);
+    }
+  }
+  
+  .panel-content {
+    padding: 20px;
+    color: white;
+    
+    h3 {
+      margin: 0 0 20px 0;
+      font-size: 18px;
+      color: #8b5cf6;
+      text-align: center;
+    }
+  }
+  
+  .task-card {
+    display: flex;
+    gap: 15px;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    margin-bottom: 15px;
+    transition: all 0.3s ease;
+    
+    &:hover {
+      background: rgba(255, 255, 255, 0.15);
+      transform: translateX(5px);
+    }
+    
+    .task-icon {
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+    
+    .task-info {
+      flex: 1;
+      
+      h4 {
+        margin: 0 0 8px 0;
+        font-size: 16px;
+        color: #e5e7eb;
+      }
+      
+      p {
+        margin: 0 0 10px 0;
+        font-size: 12px;
+        color: #9ca3af;
+        line-height: 1.4;
+      }
+      
+      .task-progress {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        
+        .el-progress {
+          flex: 1;
+        }
+        
+        span {
+          font-size: 12px;
+          color: #8b5cf6;
+          font-weight: 600;
+        }
+      }
+    }
+  }
+}
+
+// 右侧法律知识面板
+.right-panel {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 320px;
+  background: rgba(0, 0, 0, 0.8);
+  border-radius: 15px;
+  transition: all 0.3s ease;
+  pointer-events: auto;
+  backdrop-filter: blur(10px);
+  
+  &.collapsed {
+    transform: translateY(-50%) translateX(280px);
+  }
+  
+  .panel-toggle {
+    position: absolute;
+    left: -40px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 40px;
+    height: 60px;
+    background: rgba(0, 0, 0, 0.8);
+    border-radius: 15px 0 0 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: white;
+    transition: all 0.3s ease;
+    
+    &:hover {
+      background: rgba(139, 92, 246, 0.8);
+    }
+  }
+  
+  .panel-content {
+    padding: 20px;
+    color: white;
+    
+    h3 {
+      margin: 0 0 20px 0;
+      font-size: 18px;
+      color: #8b5cf6;
+      text-align: center;
+    }
+  }
+  
+  .knowledge-card {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    padding: 20px;
+    
+    .knowledge-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: #e5e7eb;
+      margin-bottom: 15px;
+    }
+    
+    .knowledge-content {
+      font-size: 14px;
+      color: #d1d5db;
+      line-height: 1.6;
+      margin-bottom: 15px;
+    }
+    
+    .knowledge-article {
+      font-size: 12px;
+      color: #8b5cf6;
+      padding: 10px;
+      background: rgba(139, 92, 246, 0.2);
+      border-radius: 8px;
+      border-left: 3px solid #8b5cf6;
+    }
+  }
+}
+
+// 底部控制栏
+.bottom-bar {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  background: rgba(0, 0, 0, 0.8);
+  padding: 15px 30px;
+  border-radius: 25px;
+  pointer-events: auto;
+  backdrop-filter: blur(10px);
+  
+  .movement-hint {
+    display: flex;
+    gap: 20px;
+    
+    .hint-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: white;
+      font-size: 12px;
+      
+      kbd {
+        background: #374151;
+        color: white;
+        padding: 4px 8px;
+        border-radius: 4px;
+        font-size: 10px;
+        font-family: monospace;
+        border: 1px solid #6b7280;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+      }
+    }
+  }
+  
+  .action-buttons {
+    display: flex;
+    gap: 10px;
+  }
+}
+
+// 交互提示
+.interaction-hint {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(139, 92, 246, 0.9);
+  color: white;
+  padding: 15px 25px;
+  border-radius: 15px;
+  font-size: 16px;
+  font-weight: 600;
+  pointer-events: auto;
+  backdrop-filter: blur(10px);
+  animation: pulse 2s infinite;
+  
+  .hint-content {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    
+    .el-icon {
+      font-size: 20px;
+    }
+  }
+}
+
+// 对话框
+.dialogue-box {
+  position: absolute;
+  bottom: 120px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 600px;
+  max-width: 90vw;
+  background: rgba(0, 0, 0, 0.9);
+  border-radius: 20px;
+  padding: 25px;
+  color: white;
+  pointer-events: auto;
+  backdrop-filter: blur(15px);
+  border: 2px solid rgba(139, 92, 246, 0.5);
+  
+  .dialogue-character {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    
+    .character-avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #8b5cf6, #a855f7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+    }
+    
+    .character-name {
+      font-size: 18px;
+      font-weight: 600;
+      color: #8b5cf6;
+    }
+  }
+  
+  .dialogue-content {
+    margin-bottom: 25px;
+    
+    p {
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.6;
+      color: #e5e7eb;
+    }
+  }
+  
+  .dialogue-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+  }
+}
+
+// 地图样式
+.city-map {
+  .map-container {
+    width: 100%;
+    height: 400px;
+    border: 2px solid #e5e7eb;
+    border-radius: 10px;
+    overflow: hidden;
+    
+    .map-svg {
+      width: 100%;
+      height: 100%;
+      background: #f3f4f6;
+    }
+  }
+}
+
+// 设置样式
+.settings-content {
+  .el-form-item {
+    margin-bottom: 25px;
+  }
+}
+
+// 动画
+@keyframes pulse {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.05);
+    opacity: 0.9;
+  }
+}
+
+// 响应式设计
+@media (max-width: 768px) {
+  .left-panel,
+  .right-panel {
+    width: 280px;
+  }
+  
+  .dialogue-box {
+    width: 90vw;
+    padding: 20px;
+  }
+  
+  .bottom-bar {
+    flex-direction: column;
+    gap: 15px;
+    
+    .movement-hint {
+      gap: 15px;
+    }
+  }
+  
+  .top-bar {
+    flex-direction: column;
+    gap: 10px;
+    padding: 15px 20px;
+  }
+}

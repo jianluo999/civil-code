@@ -13,6 +13,15 @@ const routes: RouteRecordRaw[] = [
     }
   },
   {
+    path: '/service-dashboard',
+    name: 'ServiceDashboard',
+    component: () => import('@/views/ServiceDashboard.vue'),
+    meta: {
+      title: '微服务管理中心',
+      description: '六大核心微服务，构建完整的法律学习生态系统'
+    }
+  },
+  {
     path: '/legal-aesthetics',
     name: 'LegalAesthetics',
     component: () => import('@/views/LegalAestheticsDemo.vue'),
@@ -100,6 +109,81 @@ const routes: RouteRecordRaw[] = [
     meta: {
       title: '诉讼流程模拟',
       description: '完整体验从起诉到执行的诉讼全流程，学习程序正义'
+    }
+  },
+  // 新增的微服务页面路由
+  {
+    path: '/user-management',
+    name: 'UserManagement',
+    component: () => import('@/views/UserManagement.vue'),
+    meta: {
+      title: '用户服务管理',
+      description: '管理用户账户和诉讼模拟体验'
+    }
+  },
+  {
+    path: '/scenario-experience',
+    name: 'ScenarioExperience',
+    component: () => import('@/views/ScenarioExperience.vue'),
+    meta: {
+      title: '场景服务体验',
+      description: '通过虚拟生活场景学习民法典知识'
+    }
+  },
+  {
+    path: '/case-library',
+    name: 'CaseLibrary',
+    component: () => import('@/views/CaseLibrary.vue'),
+    meta: {
+      title: '案例服务库',
+      description: '浏览真实法律案例，深入学习民法典应用'
+    }
+  },
+  {
+    path: '/learning-tracker',
+    name: 'LearningTracker',
+    component: () => import('@/views/LearningTracker.vue'),
+    meta: {
+      title: '学习服务跟踪',
+      description: '跟踪您的民法典学习进度和成果'
+    }
+  },
+  {
+    path: '/legal-service',
+    name: 'LegalService',
+    component: () => import('@/views/LegalService.vue'),
+    meta: {
+      title: '法律服务模拟',
+      description: '体验完整的诉讼流程，学习法律程序知识'
+    }
+  },
+  // 新增的微服务管理页面
+  {
+    path: '/gateway-management',
+    name: 'GatewayManagement',
+    component: () => import('@/views/GatewayManagement.vue'),
+    meta: {
+      title: '网关服务管理',
+      description: 'API网关状态监控与路由管理'
+    }
+  },
+  {
+    path: '/community-service',
+    name: 'CommunityService',
+    component: () => import('@/views/CommunityService.vue'),
+    meta: {
+      title: '社区服务管理',
+      description: '法律学习社区的互助交流平台'
+    }
+  },
+  // 虚拟城市服务
+  {
+    path: '/virtual-city-management',
+    name: 'VirtualCityManagement',
+    component: () => import('@/views/VirtualCity.vue'),
+    meta: {
+      title: '虚拟城市服务',
+      description: '法律虚拟城市的创建与管理'
     }
   },
   // 404页面 - 如法律空白般需要填补

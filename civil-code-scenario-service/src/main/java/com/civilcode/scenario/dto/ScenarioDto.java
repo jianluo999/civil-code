@@ -177,4 +177,14 @@ public class ScenarioDto {
      * 用户参与次数
      */
     private Integer userParticipationCount;
+    
+    /**
+     * 总步骤数
+     */
+    private Integer totalSteps;
+    
+    /**
+     * 场景状态
+     */
+    private String status;
 }

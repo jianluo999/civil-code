@@ -151,6 +151,15 @@ export const request = {
   }
 }
 
+// 导出各服务的API类
+export { UserApi } from './user'
+export { ScenarioApi } from './scenario'
+export { CaseApi } from './case'
+export { LearningApi } from './learning'
+export { LegalApi } from './legal'
+export { GatewayApi } from './gateway'
+export { CommunityApi } from './community'
+
 // API 响应基础类型
 export interface ApiResponse<T = any> {
   code: number

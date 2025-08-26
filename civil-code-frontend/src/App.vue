@@ -30,6 +30,23 @@
             <router-link to="/learning" class="nav-link">学习中心</router-link>
             <router-link to="/community" class="nav-link">社区</router-link>
             <router-link to="/legal-aesthetics" class="nav-link special">美学展示</router-link>
+            
+            <!-- 管理功能下拉菜单 -->
+            <div class="nav-dropdown" @mouseenter="showDropdown = true" @mouseleave="showDropdown = false">
+              <span class="nav-link dropdown-trigger">
+                管理中心 <span class="dropdown-arrow">▼</span>
+              </span>
+              <div class="dropdown-menu" :class="{ 'dropdown-show': showDropdown }">
+                <router-link to="/user-management" class="dropdown-item">用户管理</router-link>
+                <router-link to="/scenario-experience" class="dropdown-item">场景体验</router-link>
+                <router-link to="/case-library" class="dropdown-item">案例浏览</router-link>
+                <router-link to="/learning-tracker" class="dropdown-item">学习跟踪</router-link>
+                <router-link to="/legal-service" class="dropdown-item">法律服务</router-link>
+                <router-link to="/litigation-simulation" class="dropdown-item">诉讼模拟</router-link>
+                <router-link to="/gateway-management" class="dropdown-item">网关管理</router-link>
+                <router-link to="/community-service" class="dropdown-item">社区管理</router-link>
+              </div>
+            </div>
           </div>
           
           <button 
@@ -65,21 +82,26 @@
             </div>
             
             <div class="footer-section">
-              <h4 class="footer-subtitle">快速导航</h4>
+              <h4 class="footer-subtitle">核心功能</h4>
               <div class="footer-links">
                 <router-link to="/virtual-city">虚拟城市</router-link>
                 <router-link to="/scenarios">法律场景</router-link>
                 <router-link to="/cases">案例库</router-link>
                 <router-link to="/learning">学习中心</router-link>
+                <router-link to="/legal-aesthetics">法律美学</router-link>
+                <router-link to="/community">法律社区</router-link>
               </div>
             </div>
             
             <div class="footer-section">
-              <h4 class="footer-subtitle">特色功能</h4>
+              <h4 class="footer-subtitle">管理功能</h4>
               <div class="footer-links">
-                <router-link to="/legal-aesthetics">法律美学</router-link>
-                <router-link to="/community">法律社区</router-link>
-                <router-link to="/about">关于我们</router-link>
+                <router-link to="/user-management">用户管理</router-link>
+                <router-link to="/scenario-experience">场景体验</router-link>
+                <router-link to="/case-library">案例浏览</router-link>
+                <router-link to="/learning-tracker">学习跟踪</router-link>
+                <router-link to="/legal-service">法律服务</router-link>
+                <router-link to="/litigation-simulation">诉讼模拟</router-link>
               </div>
             </div>
           </div>
@@ -112,6 +134,7 @@ const isLoading = ref(true)
 const loadingText = ref('正义之光正在照亮...')
 const isScrolled = ref(false)
 const isMobileMenuOpen = ref(false)
+const showDropdown = ref(false)
 
 // 加载文案轮播
 const loadingTexts = [
@@ -338,9 +361,8 @@ body {
   0% { transform: translate(0, 0); }
   100% { transform: translate(50px, 50px); }
 }
-</style>
-// 
-导航栏样式
+
+// 导航栏样式
 .main-nav {
   position: fixed;
   top: 0;
@@ -391,7 +413,7 @@ body {
 .nav-menu {
   display: flex;
   align-items: center;
-  gap: 2rem;
+  gap: 1rem;
   
   @media (max-width: 768px) {
     position: fixed;
@@ -420,10 +442,11 @@ body {
   text-decoration: none;
   color: #4b5563;
   font-weight: 500;
-  padding: 0.5rem 1rem;
-  border-radius: 8px;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
   transition: all 0.3s ease;
   position: relative;
+  font-size: 0.9rem;
   
   &:hover {
     color: #1e3a8a;
@@ -444,6 +467,67 @@ body {
       color: white;
       transform: translateY(-2px);
       box-shadow: 0 4px 12px rgba(139, 92, 246, 0.3);
+    }
+  }
+}
+
+.nav-dropdown {
+  position: relative;
+  
+  .dropdown-trigger {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    
+    .dropdown-arrow {
+      font-size: 0.8rem;
+      transition: transform 0.3s ease;
+    }
+  }
+  
+  &:hover .dropdown-arrow {
+    transform: rotate(180deg);
+  }
+  
+  .dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 200px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    border: 1px solid rgba(226, 232, 240, 0.8);
+    padding: 0.5rem 0;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+    z-index: 1000;
+    
+    &.dropdown-show {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+  }
+  
+  .dropdown-item {
+    display: block;
+    padding: 0.75rem 1.5rem;
+    color: #4b5563;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    
+    &:hover {
+      background: rgba(30, 58, 138, 0.05);
+      color: #1e3a8a;
+    }
+    
+    &.router-link-active {
+      background: rgba(30, 58, 138, 0.1);
+      color: #1e3a8a;
     }
   }
 }
@@ -609,3 +693,4 @@ body {
   outline: 2px solid #8b5cf6;
   outline-offset: 2px;
 }
+</style>
