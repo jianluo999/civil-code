@@ -200,6 +200,68 @@ public class LearningRecord {
     @Column(name = "updated_at", nullable = false)
     private LocalDateTime updatedAt;
     
+    // 以下为新增字段，用于支持DTO转换
+    /**
+     * 学习进度（0-100）
+     */
+    @Transient
+    private Integer progress;
+    
+    /**
+     * 学习时长（分钟）
+     */
+    @Transient
+    private Integer studyDuration;
+    
+    /**
+     * 正确率
+     */
+    @Transient
+    private Double accuracy;
+    
+    /**
+     * 开始时间
+     */
+    @Transient
+    private LocalDateTime startTime;
+    
+    /**
+     * 完成时间
+     */
+    @Transient
+    private LocalDateTime completedTime;
+    
+    /**
+     * 内容类型
+     */
+    @Transient
+    private String contentType;
+    
+    /**
+     * 内容ID
+     */
+    @Transient
+    private Long contentId;
+    
+    /**
+     * 内容标题
+     */
+    @Transient
+    private String contentTitle;
+    
+    /**
+     * 学习数据（JSON格式）
+     */
+    @Transient
+    @JdbcTypeCode(SqlTypes.JSON)
+    private Map<String, Object> learningData;
+    
+    /**
+     * 学习标签
+     */
+    @Transient
+    private String[] tags;
+    
     /**
      * 学习类型枚举
      */
