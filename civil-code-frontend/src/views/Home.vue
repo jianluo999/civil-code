@@ -325,6 +325,17 @@ onMounted(() => {
       transform: translateY(-2px);
     }
   }
+  
+  &.btn-tertiary {
+    background: linear-gradient(135deg, #059669, #10b981);
+    color: white;
+    
+    &:hover {
+      background: linear-gradient(135deg, #047857, #059669);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(5, 150, 105, 0.4);
+    }
+  }
 }
 
 // 正义天平动画
@@ -454,6 +465,57 @@ onMounted(() => {
   
   &:hover {
     color: #7c3aed;
+  }
+}
+
+// 快速访问区域样式
+.quick-access-section {
+  margin-top: 3rem;
+  text-align: center;
+}
+
+.quick-access-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #1e3a8a;
+  margin-bottom: 2rem;
+}
+
+.quick-access-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1.5rem;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.quick-access-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1.5rem 1rem;
+  background: white;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  text-decoration: none;
+  color: #4b5563;
+  transition: all 0.3s ease;
+  
+  &:hover {
+    border-color: #8b5cf6;
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(139, 92, 246, 0.15);
+    color: #1e3a8a;
+  }
+  
+  .quick-icon {
+    font-size: 2rem;
+  }
+  
+  .quick-text {
+    font-weight: 500;
+    font-size: 0.9rem;
   }
 }
 
