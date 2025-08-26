@@ -50,7 +50,7 @@ public class JudgmentAnalysisServiceImpl implements JudgmentAnalysisService {
         
         // 验证文件格式
         if (!validateDocumentFormat(file)) {
-            throw new BusinessException("文件格式不支持，请上传PDF、DOC或TXT格式的文书");
+            throw new BusinessException.ValidationException("文件格式不支持，请上传PDF、DOC或TXT格式的文书");
         }
         
         try {
@@ -77,7 +77,7 @@ public class JudgmentAnalysisServiceImpl implements JudgmentAnalysisService {
             
         } catch (IOException e) {
             log.error("文书上传失败", e);
-            throw new BusinessException("文书上传失败: " + e.getMessage());
+            throw new BusinessException.SystemException("文书上传失败", e);
         }
     }
     
@@ -87,7 +87,7 @@ public class JudgmentAnalysisServiceImpl implements JudgmentAnalysisService {
         
         String fullText = document.getFullText();
         if (fullText == null || fullText.trim().isEmpty()) {
-            throw new BusinessException("文书内容为空，无法进行分析");
+            throw new BusinessException.ValidationException("文书内容为空，无法进行分析");
         }
         
         // 构建分析结果
@@ -111,17 +111,11 @@ public class JudgmentAnalysisServiceImpl implements JudgmentAnalysisService {
             // 识别法条引用
             builder.legalReferences(identifyLegalReferences(fullText));
             
-            // 分析判决逻辑
-            builder.judgmentLogic(analyzeJudgmentLogic(fullText));
-            
-            // 提取关键词
-            builder.extractedKeywords(extractKeywords(fullText));
-            
-            // 情感分析
-            builder.emotionalAnalysis(analyzeEmotion(fullText));
-            
             // 推荐相似案例
             builder.similarCases(recommendSimilarCases(document, 5));
+            
+            // 分析判决逻辑
+            builder.judgmentLogic(analyzeJudgmentLogic(fullText));
             
             JudgmentAnalysisDto result = builder.build();
             
@@ -140,7 +134,7 @@ public class JudgmentAnalysisServiceImpl implements JudgmentAnalysisService {
             log.error("文书分析失败，ID: {}", document.getId(), e);
             document.setStatus(JudgmentDocument.DocumentStatus.RAW);
             documentRepository.save(document);
-            throw new BusinessException("文书分析失败: " + e.getMessage());
+            throw new BusinessException.SystemException("文书分析失败", e);
         }
     }
     
@@ -366,11 +360,9 @@ public class JudgmentAnalysisServiceImpl implements JudgmentAnalysisService {
             
             recommendations.add(JudgmentAnalysisDto.SimilarCaseRecommendation.builder()
                 .caseId(similarDoc.getCaseId())
-                .caseTitle(similarDoc.getTitle())
+                .title(similarDoc.getTitle())
                 .similarity(similarity)
-                .similarityReason(generateSimilarityReason(document, similarDoc))
-                .commonPoints(findCommonPoints(document, similarDoc))
-                .differences(findDifferences(document, similarDoc))
+                .reason(generateSimilarityReason(document, similarDoc))
                 .build());
         }
         
@@ -389,12 +381,16 @@ public class JudgmentAnalysisServiceImpl implements JudgmentAnalysisService {
         List<String> issues = identifyIssues(analysisResult);
         List<String> suggestions = generateSuggestions(issues);
         
+        // 创建一个包含所有评估维度分数的Map
+        Map<String, Double> dimensionScores = new HashMap<>();
+        dimensionScores.put("completeness", completeness);
+        dimensionScores.put("accuracy", accuracy);
+        dimensionScores.put("consistency", consistency);
+        dimensionScores.put("readability", readability);
+        
         return JudgmentAnalysisDto.QualityAssessment.builder()
             .overallScore(overallScore)
-            .completeness(completeness)
-            .accuracy(accuracy)
-            .consistency(consistency)
-            .readability(readability)
+            .dimensionScores(dimensionScores)
             .issues(issues)
             .suggestions(suggestions)
             .build();

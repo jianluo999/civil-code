@@ -40,10 +40,9 @@ public class CaseAnalysisUtil {
      * @param legalCase 法律案例
      * @return 关键要素分析结果
      */
-    public Map<String, Object> extractKeyFactors(LegalCase legalCase) {
+    public Map<String, Object> extractKeyFactors(LegalCase legalCase, JudgmentDocument document) {
         Map<String, Object> keyFactors = new HashMap<>();
-        JudgmentDocument document = legalCase.getJudgmentDocument();
-        String content = document.getContent();
+        String content = document.getFullText();
 
         // 1. 提取案件基本信息
         keyFactors.put("caseType", extractCaseType(content));

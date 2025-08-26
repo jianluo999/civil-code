@@ -1,6 +1,7 @@
 package com.civilcode.cases.util;
 
 import com.civilcode.cases.entity.LegalCase;
+import com.civilcode.cases.entity.JudgmentDocument;
 import org.springframework.stereotype.Component;
 import lombok.RequiredArgsConstructor;
 
@@ -37,9 +38,9 @@ public class JudgmentReasoningUtil {
     /**
      * 分析裁判理由
      */
-    public Map<String, Object> analyzeJudgmentReasoning(LegalCase legalCase, Map<String, Object> legalAnalysis) {
+    public Map<String, Object> analyzeJudgmentReasoning(LegalCase legalCase, JudgmentDocument document, Map<String, Object> legalAnalysis) {
         Map<String, Object> analysis = new HashMap<>();
-        String content = legalCase.getJudgmentDocument().getContent();
+        String content = document.getFullText();
         
         // 1. 提取裁判理由部分
         String reasoningContent = extractReasoningContent(content);

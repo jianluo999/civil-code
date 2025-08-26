@@ -104,7 +104,7 @@ public class CaseController {
         
         List<RelatedCaseDto> relatedCases = caseService.getRelatedCases(caseId, limit);
         
-        return Result.success(relatedCases, "相关案例推荐成功，法理如网络般相互关联");
+        return Result.success("相关案例推荐成功，法理如网络般相互关联", relatedCases);
     }
 
     /**
@@ -119,7 +119,7 @@ public class CaseController {
         
         CaseAnalysisDto analysis = caseService.getCaseAnalysis(caseId);
         
-        return Result.success(analysis, "案例分析生成成功，让数据诉说法理的故事");
+        return Result.success("案例分析生成成功，让数据诉说法理的故事", analysis);
     }
 
     /**
@@ -135,7 +135,7 @@ public class CaseController {
         
         Page<CaseSearchResultDto> searchResults = caseService.searchCases(searchDto, pageable);
         
-        return Result.success(searchResults, "案例搜索完成，在法理的海洋中为您找到了珍珠");
+        return Result.success("案例搜索完成，在法理的海洋中为您找到了珍珠", searchResults);
     }
 
     /**
@@ -150,7 +150,7 @@ public class CaseController {
         
         CaseTimelineDto timeline = caseService.getCaseTimeline(caseId);
         
-        return Result.success(timeline, "案例时间线获取成功，见证正义实现的每一个时刻");
+        return Result.success("案例时间线获取成功，见证正义实现的每一个时刻", timeline);
     }
 
     /**
@@ -166,7 +166,7 @@ public class CaseController {
         
         CaseStatisticsDto statistics = caseService.getCaseStatistics(type, timeRange);
         
-        return Result.success(statistics, "案例统计数据获取成功，数字背后是法理的智慧");
+        return Result.success("案例统计数据获取成功，数字背后是法理的智慧", statistics);
     }
 
     /**
@@ -185,7 +185,7 @@ public class CaseController {
         
         CaseMediaDto media = caseService.uploadCaseMedia(caseId, file, mediaType, description);
         
-        return Result.success(media, "多媒体上传成功，为案例增添了生动的色彩");
+        return Result.success("多媒体上传成功，为案例增添了生动的色彩", media);
     }
 
     /**
@@ -201,7 +201,7 @@ public class CaseController {
         
         CaseLearningDto learningAdvice = caseService.getCaseLearningAdvice(caseId, userId);
         
-        return Result.success(learningAdvice, "学习建议生成成功，愿这些指导助您深入理解法理");
+        return Result.success("学习建议生成成功，愿这些指导助您深入理解法理", learningAdvice);
     }
 
     /**
@@ -212,10 +212,10 @@ public class CaseController {
     public Result<CaseComparisonDto> compareCases(
             @Valid @RequestBody CaseCompareRequestDto compareRequest) {
         
-        log.info("比较案例 - 案例数量: {}", compareRequest.getCaseIds().size());
+        log.info("比较案例 - 案例1 ID: {}, 案例2 ID: {}", compareRequest.getCaseId1(), compareRequest.getCaseId2());
         
         CaseComparisonDto comparison = caseService.compareCases(compareRequest);
         
-        return Result.success(comparison, "案例比较完成，在对比中发现法理的精妙");
+        return Result.success("案例比较完成，在对比中发现法理的精妙", comparison);
     }
 }

@@ -67,18 +67,18 @@ public class CaseServiceImpl implements CaseService {
         log.info("获取案例详情: ID={}", caseId);
         
         LegalCase legalCase = caseRepository.findById(caseId)
-            .orElseThrow(() -> new BusinessException("案例不存在"));
+            .orElseThrow(() -> new BusinessException.CaseException("案例不存在"));
         
         return convertToCaseDetailDto(legalCase);
     }
     
     @Override
     @Transactional
-    public CaseDetailDto createCase(CaseDetailDto caseDto) {
-        log.info("创建案例: {}", caseDto.getTitle());
+    public CaseDetailDto createCase(CaseCreateDto createDto) {
+        log.info("创建案例: {}", createDto.getTitle());
         
         try {
-            LegalCase legalCase = convertToEntity(caseDto);
+            LegalCase legalCase = convertToEntity(createDto);
             legalCase.setCreatedAt(LocalDateTime.now());
             legalCase.setUpdatedAt(LocalDateTime.now());
             
@@ -95,14 +95,14 @@ public class CaseServiceImpl implements CaseService {
     
     @Override
     @Transactional
-    public CaseDetailDto updateCase(Long caseId, CaseDetailDto caseDto) {
+    public CaseDetailDto updateCase(Long caseId, CaseUpdateDto updateDto) {
         log.info("更新案例: ID={}", caseId);
         
         LegalCase existingCase = caseRepository.findById(caseId)
-            .orElseThrow(() -> new BusinessException("案例不存在"));
+            .orElseThrow(() -> new BusinessException.CaseException("案例不存在"));
         
         // 更新案例信息
-        updateCaseFields(existingCase, caseDto);
+        updateCaseFields(existingCase, updateDto);
         existingCase.setUpdatedAt(LocalDateTime.now());
         
         LegalCase savedCase = caseRepository.save(existingCase);
@@ -117,15 +117,14 @@ public class CaseServiceImpl implements CaseService {
         log.info("删除案例: ID={}", caseId);
         
         if (!caseRepository.existsById(caseId)) {
-            throw new BusinessException("案例不存在");
+            throw new BusinessException.CaseException("案例不存在");
         }
         
         caseRepository.deleteById(caseId);
         log.info("案例删除成功: ID={}", caseId);
     }
     
-    @Override
-    public List<CaseListDto> searchCases(String keyword) {
+    List<CaseListDto> searchCases(String keyword) {
         log.info("搜索案例: 关键词={}", keyword);
         
         // 使用现有的搜索方法
@@ -136,8 +135,7 @@ public class CaseServiceImpl implements CaseService {
             .collect(Collectors.toList());
     }
     
-    @Override
-    public List<CaseListDto> getCasesByCategory(String category) {
+    List<CaseListDto> getCasesByCategory(String category) {
         log.info("按分类获取案例: 分类={}", category);
         
         // 使用基本的查询方法
@@ -150,8 +148,7 @@ public class CaseServiceImpl implements CaseService {
             .collect(Collectors.toList());
     }
     
-    @Override
-    public List<CaseListDto> getRecommendedCases(Long userId, int limit) {
+    List<CaseListDto> getRecommendedCases(Long userId, int limit) {
         log.info("获取推荐案例: 用户ID={}, 限制数量={}", userId, limit);
         
         // 使用现有的推荐案例方法
@@ -163,12 +160,11 @@ public class CaseServiceImpl implements CaseService {
             .collect(Collectors.toList());
     }
     
-    @Override
-    public CaseAnalysisDto analyzeCaseComplexity(Long caseId) {
+    CaseAnalysisDto analyzeCaseComplexity(Long caseId) {
         log.info("分析案例复杂度: ID={}", caseId);
         
         LegalCase legalCase = caseRepository.findById(caseId)
-            .orElseThrow(() -> new BusinessException.DataNotFoundException("案例不存在"));
+            .orElseThrow(() -> new BusinessException.CaseException("案例不存在"));
         
         return performCaseAnalysis(legalCase);
     }
@@ -190,13 +186,11 @@ public class CaseServiceImpl implements CaseService {
             .collect(Collectors.toList());
     }
     
-    @Override
-    @Transactional
-    public String uploadCaseDocument(Long caseId, MultipartFile file) {
+    String uploadCaseDocument(Long caseId, MultipartFile file) {
         log.info("上传案例文档: 案例ID={}, 文件名={}", caseId, file.getOriginalFilename());
         
         if (!caseRepository.existsById(caseId)) {
-            throw new BusinessException("案例不存在");
+            throw new BusinessException.CaseException("案例不存在");
         }
         
         try {
@@ -276,6 +270,23 @@ public class CaseServiceImpl implements CaseService {
     }
     
     /**
+     * 转换CaseCreateDto为实体
+     */
+    private LegalCase convertToEntity(CaseCreateDto dto) {
+        LegalCase entity = new LegalCase();
+        entity.setCaseNumber(dto.getCaseNumber());
+        entity.setTitle(dto.getTitle());
+        entity.setCaseType(dto.getCaseType());
+        entity.setSummary(dto.getSummary());
+        entity.setTags(dto.getTags());
+        entity.setDifficultyLevel(dto.getDifficultyLevel());
+        if (dto.getJudgmentDate() != null) {
+            entity.setJudgmentDate(dto.getJudgmentDate().toLocalDate());
+        }
+        return entity;
+    }
+    
+    /**
      * 更新案例字段
      */
     private void updateCaseFields(LegalCase entity, CaseDetailDto dto) {
@@ -288,27 +299,40 @@ public class CaseServiceImpl implements CaseService {
     }
     
     /**
+     * 更新案例字段 - CaseUpdateDto版本
+     */
+    private void updateCaseFields(LegalCase entity, CaseUpdateDto dto) {
+        if (dto.getTitle() != null) entity.setTitle(dto.getTitle());
+        if (dto.getCaseType() != null) entity.setCaseType(dto.getCaseType());
+        if (dto.getSummary() != null) entity.setSummary(dto.getSummary());
+        if (dto.getTags() != null) entity.setTags(dto.getTags());
+        if (dto.getDifficultyLevel() != null) entity.setDifficultyLevel(dto.getDifficultyLevel());
+        if (dto.getJudgmentDate() != null) entity.setJudgmentDate(dto.getJudgmentDate().toLocalDate());
+    }
+    
+    /**
      * 执行案例分析
      */
     private CaseAnalysisDto performCaseAnalysis(LegalCase legalCase) {
-        CaseAnalysisDto analysis = new CaseAnalysisDto();
-        analysis.setCaseId(legalCase.getId());
-        
         // 分析案例复杂度
         int complexityScore = calculateComplexityScore(legalCase);
-        analysis.setComplexityScore(complexityScore);
         
         // 分析涉及的法律领域
         List<String> legalAreas = analyzeLegalAreas(legalCase);
-        analysis.setLegalAreas(legalAreas);
         
         // 分析关键法条
         List<String> keyArticles = extractKeyArticles(legalCase);
-        analysis.setKeyArticles(keyArticles);
         
         // 分析学习难度
         String difficultyLevel = assessDifficultyLevel(legalCase);
-        analysis.setDifficultyLevel(difficultyLevel);
+        
+        CaseAnalysisDto analysis = CaseAnalysisDto.builder()
+                .caseId(legalCase.getId())
+                .complexityScore((double) complexityScore)
+                .legalAreas(legalAreas)
+                .keyArticles(keyArticles)
+                .difficultyLevel(difficultyLevel)
+                .build();
         
         return analysis;
     }
@@ -410,29 +434,19 @@ public class CaseServiceImpl implements CaseService {
 
     @Override
     public List<CaseCategoryStatsDto> getCaseCategories() {
+        log.info("获取案例分类统计");
         
-        return Arrays.asList(
-                CaseCategoryStatsDto.builder()
-                        .category("物权纠纷")
-                        .count(1250)
-                        .percentage(25.5)
-                        .build(),
-                CaseCategoryStatsDto.builder()
-                        .category("合同纠纷")
-                        .count(2100)
-                        .percentage(42.8)
-                        .build(),
-                CaseCategoryStatsDto.builder()
-                        .category("侵权责任")
-                        .count(890)
-                        .percentage(18.1)
-                        .build(),
-                CaseCategoryStatsDto.builder()
-                        .category("婚姻家庭")
-                        .count(680)
-                        .percentage(13.6)
-                        .build()
-        );
+        // 使用现有的统计方法
+        List<Object[]> stats = caseRepository.countCasesByCaseCategory();
+        
+        return stats.stream()
+            .map(arr -> {
+                CaseCategoryStatsDto dto = new CaseCategoryStatsDto();
+                dto.setCategory((String) arr[0]);
+                dto.setCount(((Long) arr[1]).intValue());
+                return dto;
+            })
+            .collect(Collectors.toList());
     }
 
     @Override
@@ -497,20 +511,6 @@ public class CaseServiceImpl implements CaseService {
     @Override
     public CaseComparisonDto compareCases(CaseCompareRequestDto compareRequest) {
         return createMockComparison(compareRequest);
-    }
-
-    @Override
-    @Transactional
-    public CaseDetailDto createCase(CaseCreateDto createDto) {
-        // 实际实现中会创建新案例
-        throw new BusinessException("案例创建功能正在开发中");
-    }
-
-    @Override
-    @Transactional
-    public CaseDetailDto updateCase(Long caseId, CaseUpdateDto updateDto) {
-        // 实际实现中会更新案例
-        throw new BusinessException("案例更新功能正在开发中");
     }
 
     @Override

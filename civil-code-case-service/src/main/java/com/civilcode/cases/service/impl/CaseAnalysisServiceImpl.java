@@ -1,9 +1,11 @@
 package com.civilcode.cases.service.impl;
 
 import com.civilcode.cases.entity.CaseAnalysis;
+import com.civilcode.cases.entity.JudgmentDocument;
 import com.civilcode.cases.entity.LegalCase;
 import com.civilcode.cases.service.CaseAnalysisService;
 import com.civilcode.cases.repository.CaseAnalysisRepository;
+import com.civilcode.cases.repository.JudgmentDocumentRepository;
 import com.civilcode.cases.util.CaseAnalysisUtil;
 import com.civilcode.cases.util.LegalAnalysisUtil;
 import com.civilcode.cases.util.JudgmentReasoningUtil;
@@ -28,6 +30,7 @@ import java.util.stream.Collectors;
 public class CaseAnalysisServiceImpl implements CaseAnalysisService {
 
     private final CaseAnalysisRepository caseAnalysisRepository;
+    private final JudgmentDocumentRepository judgmentDocumentRepository;
     private final CaseAnalysisUtil caseAnalysisUtil;
     private final LegalAnalysisUtil legalAnalysisUtil;
     private final JudgmentReasoningUtil judgmentReasoningUtil;
@@ -134,7 +137,11 @@ public class CaseAnalysisServiceImpl implements CaseAnalysisService {
         log.debug("提取案例关键要素: {}", legalCase.getCaseNumber());
         
         try {
-            Map<String, Object> keyFactors = caseAnalysisUtil.extractKeyFactors(legalCase);
+            // 获取关联的裁判文书
+            JudgmentDocument document = judgmentDocumentRepository.findByCaseId(legalCase.getId())
+                .orElseThrow(() -> new RuntimeException("未找到案例ID为 " + legalCase.getId() + " 的裁判文书"));
+            
+            Map<String, Object> keyFactors = caseAnalysisUtil.extractKeyFactors(legalCase, document);
             return objectMapper.writeValueAsString(keyFactors);
         } catch (Exception e) {
             log.error("提取案例关键要素失败: {}", legalCase.getCaseNumber(), e);
@@ -159,8 +166,12 @@ public class CaseAnalysisServiceImpl implements CaseAnalysisService {
         log.debug("分析法律适用: {}", legalCase.getCaseNumber());
         
         try {
+            // 获取关联的裁判文书
+            JudgmentDocument document = judgmentDocumentRepository.findByCaseId(legalCase.getId())
+                .orElseThrow(() -> new RuntimeException("未找到案例ID为 " + legalCase.getId() + " 的裁判文书"));
+            
             // 先获取案例关键要素作为分析依据
-            Map<String, Object> keyFactors = caseAnalysisUtil.extractKeyFactors(legalCase);
+            Map<String, Object> keyFactors = caseAnalysisUtil.extractKeyFactors(legalCase, document);
             
             // 进行法律适用分析
             Map<String, Object> legalAnalysis = legalAnalysisUtil.analyzeLegalApplication(legalCase, keyFactors);
@@ -188,15 +199,21 @@ public class CaseAnalysisServiceImpl implements CaseAnalysisService {
         log.debug("分析裁判理由: {}", legalCase.getCaseNumber());
         
         try {
+            // 获取关联的裁判文书
+            JudgmentDocument document = judgmentDocumentRepository.findByCaseId(legalCase.getId())
+                .orElseThrow(() -> new RuntimeException("未找到案例ID为 " + legalCase.getId() + " 的裁判文书"));
+            
             // 先进行法律适用分析
+            Map<String, Object> keyFactors = caseAnalysisUtil.extractKeyFactors(legalCase, document);
             Map<String, Object> legalAnalysis = legalAnalysisUtil.analyzeLegalApplication(
                 legalCase,
-                caseAnalysisUtil.extractKeyFactors(legalCase)
+                keyFactors
             );
             
             // 分析裁判理由
             Map<String, Object> reasoningAnalysis = judgmentReasoningUtil.analyzeJudgmentReasoning(
                 legalCase,
+                document,
                 legalAnalysis
             );
             
@@ -242,6 +259,8 @@ public class CaseAnalysisServiceImpl implements CaseAnalysisService {
                 break;
             default:
                 provisions.addAll(Arrays.asList("民法典第7条", "民法典第8条"));
+                break;
+            }
         }
         
         // 根据案件性质补充法条
@@ -503,7 +522,7 @@ public class CaseAnalysisServiceImpl implements CaseAnalysisService {
     }
     
     private String analyzeLegalRelationship(LegalCase legalCase) {
-        if (legalCase.getParties() == null || legalCase.getParties().size() < 2) {
+        if ((legalCase.getPlaintiff() == null || legalCase.getPlaintiff().isEmpty()) && (legalCase.getDefendant() == null || legalCase.getDefendant().isEmpty())) {
             return "法律关系不明确";
         }
         
@@ -524,11 +543,11 @@ public class CaseAnalysisServiceImpl implements CaseAnalysisService {
     }
     
     private String identifyDisputeFocus(LegalCase legalCase) {
-        if (legalCase.getCaseSummary() == null) {
+        if (legalCase.getSummary() == null) {
             return "争议焦点待明确";
         }
         
-        String summary = legalCase.getCaseSummary();
+        String summary = legalCase.getSummary();
         if (summary.contains("违约")) {
             return "合同履行争议";
         } else if (summary.contains("赔偿")) {

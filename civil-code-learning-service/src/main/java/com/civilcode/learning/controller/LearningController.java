@@ -53,7 +53,7 @@ public class LearningController {
         
         LearningRecordDto record = learningService.startLearning(userId, contentType, contentId, contentTitle);
         
-        return Result.success(record, "学习开始成功，祝您学习愉快！");
+        return Result.success("学习开始成功，祝您学习愉快！", record);
     }
     
     /**
@@ -72,7 +72,7 @@ public class LearningController {
         
         LearningRecordDto record = learningService.updateProgress(recordId, progress, studyDuration, learningData);
         
-        return Result.success(record, "学习进度更新成功");
+        return Result.success("学习进度更新成功", record);
     }
     
     /**
@@ -91,7 +91,7 @@ public class LearningController {
         
         LearningRecordDto record = learningService.completeLearning(recordId, score, accuracy, notes);
         
-        return Result.success(record, "恭喜您完成学习！");
+        return Result.success("恭喜您完成学习！", record);
     }
     
     /**
@@ -106,7 +106,7 @@ public class LearningController {
         
         LearningRecordDto record = learningService.pauseLearning(recordId);
         
-        return Result.success(record, "学习已暂停");
+        return Result.success("学习已暂停", record);
     }
     
     /**
@@ -121,7 +121,7 @@ public class LearningController {
         
         LearningRecordDto record = learningService.resumeLearning(recordId);
         
-        return Result.success(record, "学习已恢复");
+        return Result.success("学习已恢复", record);
     }
     
     /**
@@ -136,7 +136,7 @@ public class LearningController {
         
         learningService.abandonLearning(recordId);
         
-        return Result.success(null, "学习已放弃");
+        return Result.success("学习已放弃", null);
     }
     
     /**

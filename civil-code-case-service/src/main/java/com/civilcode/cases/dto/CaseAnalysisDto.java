@@ -28,6 +28,18 @@ public class CaseAnalysisDto {
 
     @Schema(description = "案例ID", example = "1")
     private Long caseId;
+    
+    @Schema(description = "复杂度评分")
+    private Double complexityScore;
+    
+    @Schema(description = "法律领域")
+    private List<String> legalAreas;
+    
+    @Schema(description = "关键法条")
+    private List<String> keyArticles;
+    
+    @Schema(description = "难度等级")
+    private String difficultyLevel;
 
     @Schema(description = "法条关联分析")
     private LegalArticleAnalysisDto legalArticleAnalysis;

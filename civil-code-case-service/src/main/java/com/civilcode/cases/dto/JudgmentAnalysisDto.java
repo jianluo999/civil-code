@@ -65,10 +65,30 @@ public class JudgmentAnalysisDto {
     private List<SimilarCaseRecommendation> similarCases;
     
     /**
+     * 判决逻辑分析
+     */
+    private JudgmentLogic judgmentLogic;
+    
+    /**
+     * 质量评估
+     */
+    private QualityAssessment qualityAssessment;
+    
+    /**
      * 分析时间
      */
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private LocalDateTime analysisTime;
+    
+    // qualityAssessment字段的setter方法
+    public void setQualityAssessment(QualityAssessment qualityAssessment) {
+        this.qualityAssessment = qualityAssessment;
+    }
+    
+    // qualityAssessment字段的getter方法
+    public QualityAssessment getQualityAssessment() {
+        return this.qualityAssessment;
+    }
     
     /**
      * 案件基本信息
