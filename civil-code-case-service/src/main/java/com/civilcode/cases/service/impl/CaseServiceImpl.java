@@ -170,7 +170,7 @@ public class CaseServiceImpl implements CaseService {
     }
     
     @Override
-    public List<CaseCategoryStatsDto> getCategoryStatistics() {
+    public List<CaseCategoryStatsDto> getCaseCategories() {
         log.info("获取案例分类统计");
         
         // 使用现有的统计方法
@@ -274,15 +274,9 @@ public class CaseServiceImpl implements CaseService {
      */
     private LegalCase convertToEntity(CaseCreateDto dto) {
         LegalCase entity = new LegalCase();
-        entity.setCaseNumber(dto.getCaseNumber());
         entity.setTitle(dto.getTitle());
         entity.setCaseType(dto.getCaseType());
         entity.setSummary(dto.getSummary());
-        entity.setTags(dto.getTags());
-        entity.setDifficultyLevel(dto.getDifficultyLevel());
-        if (dto.getJudgmentDate() != null) {
-            entity.setJudgmentDate(dto.getJudgmentDate().toLocalDate());
-        }
         return entity;
     }
     
@@ -305,9 +299,6 @@ public class CaseServiceImpl implements CaseService {
         if (dto.getTitle() != null) entity.setTitle(dto.getTitle());
         if (dto.getCaseType() != null) entity.setCaseType(dto.getCaseType());
         if (dto.getSummary() != null) entity.setSummary(dto.getSummary());
-        if (dto.getTags() != null) entity.setTags(dto.getTags());
-        if (dto.getDifficultyLevel() != null) entity.setDifficultyLevel(dto.getDifficultyLevel());
-        if (dto.getJudgmentDate() != null) entity.setJudgmentDate(dto.getJudgmentDate().toLocalDate());
     }
     
     /**
@@ -430,23 +421,6 @@ public class CaseServiceImpl implements CaseService {
         // TODO: 实现实际的文件保存逻辑
         // 这里应该保存到文件系统或对象存储服务
         return "/uploads/cases/" + System.currentTimeMillis() + "_" + file.getOriginalFilename();
-    }
-
-    @Override
-    public List<CaseCategoryStatsDto> getCaseCategories() {
-        log.info("获取案例分类统计");
-        
-        // 使用现有的统计方法
-        List<Object[]> stats = caseRepository.countCasesByCaseCategory();
-        
-        return stats.stream()
-            .map(arr -> {
-                CaseCategoryStatsDto dto = new CaseCategoryStatsDto();
-                dto.setCategory((String) arr[0]);
-                dto.setCount(((Long) arr[1]).intValue());
-                return dto;
-            })
-            .collect(Collectors.toList());
     }
 
     @Override

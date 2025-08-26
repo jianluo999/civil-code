@@ -391,8 +391,8 @@ public class JudgmentAnalysisServiceImpl implements JudgmentAnalysisService {
         return JudgmentAnalysisDto.QualityAssessment.builder()
             .overallScore(overallScore)
             .dimensionScores(dimensionScores)
-            .issues(issues)
-            .suggestions(suggestions)
+            .strengths(issues)  // 使用strengths字段替代issues
+            .weaknesses(suggestions)  // 使用weaknesses字段替代suggestions
             .build();
     }
     
