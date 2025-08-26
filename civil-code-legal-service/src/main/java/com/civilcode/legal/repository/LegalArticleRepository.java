@@ -132,18 +132,18 @@ public interface LegalArticleRepository extends JpaRepository<LegalArticle, Long
      * 根据关键词搜索法条
      * 如在法条内容中搜索特定关键词
      */
-    @Query("SELECT a FROM LegalArticle a WHERE a.status = 'EFFECTIVE' " +
+    @Query(value = "SELECT * FROM legal_articles a WHERE a.status = 'EFFECTIVE' " +
            "AND JSON_CONTAINS(a.keywords, :keyword) " +
-           "ORDER BY a.importanceLevel DESC")
+           "ORDER BY a.importance_level DESC", nativeQuery = true)
     List<LegalArticle> findArticlesByKeyword(@Param("keyword") String keyword);
     
     /**
      * 查找相关法条
      * 如查找与指定条文相关的其他条文
      */
-    @Query("SELECT a FROM LegalArticle a WHERE a.status = 'EFFECTIVE' " +
-           "AND JSON_CONTAINS(a.relatedArticles, :articleNumber) " +
-           "ORDER BY a.importanceLevel DESC")
+    @Query(value = "SELECT * FROM legal_articles a WHERE a.status = 'EFFECTIVE' " +
+           "AND JSON_CONTAINS(a.related_articles, :articleNumber) " +
+           "ORDER BY a.importance_level DESC", nativeQuery = true)
     List<LegalArticle> findRelatedArticles(@Param("articleNumber") String articleNumber);
     
     /**
