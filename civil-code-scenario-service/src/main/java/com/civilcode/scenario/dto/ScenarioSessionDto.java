@@ -26,7 +26,7 @@ public class ScenarioSessionDto {
     /**
      * 用户ID
      */
-    private Long userId;
+    private String userId;
     
     /**
      * 场景ID

@@ -38,7 +38,7 @@ public class ScenarioTriggerServiceImpl implements ScenarioTriggerService {
         
         try {
             // 获取用户当前位置信息
-            Optional<UserLocation> userLocationOpt = userLocationRepository.findFirstByUserIdOrderByUpdatedAtDesc(Long.valueOf(userId));
+            Optional<UserLocation> userLocationOpt = userLocationRepository.findFirstByUserIdOrderByUpdatedAtDesc(userId);
             UserLocation userLocation = userLocationOpt.orElse(null);
             
             if (userLocation == null) {

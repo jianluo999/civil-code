@@ -50,11 +50,11 @@ public class ScenarioController {
     @Operation(summary = "开始场景体验", description = "为用户启动指定的法律场景体验")
     @PreAuthorize("hasAuthority('LEARNING:ACCESS')")
     public Result<ScenarioSessionDto> startScenario(
-            @Parameter(hidden = true) @RequestAttribute("userId") Long userId,
+            @Parameter(hidden = true) @RequestAttribute("userId") String userId,
             @PathVariable @NotNull String scenarioId) {
         log.info("开始场景体验: 用户ID={}, 场景ID={}", userId, scenarioId);
         
-        ScenarioSessionDto session = scenarioInteractionService.startScenarioSession(String.valueOf(userId), scenarioId);
+        ScenarioSessionDto session = scenarioInteractionService.startScenarioSession(userId, scenarioId);
         
         return Result.success("场景体验开始，欢迎进入法律世界！", session);
     }
@@ -151,11 +151,11 @@ public class ScenarioController {
     @Operation(summary = "获取用户场景会话", description = "获取指定用户的场景体验记录")
     @PreAuthorize("hasAuthority('LEARNING:ACCESS') or #userId == authentication.principal.id")
     public Result<Page<ScenarioSessionDto>> getUserScenarioSessions(
-            @PathVariable @NotNull Long userId,
+            @PathVariable @NotNull String userId,
             @PageableDefault(size = 20) Pageable pageable) {
         log.info("获取用户场景会话: 用户ID={}", userId);
         
-        Page<ScenarioSessionDto> sessions = scenarioInteractionService.getUserScenarioSessions(String.valueOf(userId), pageable);
+        Page<ScenarioSessionDto> sessions = scenarioInteractionService.getUserScenarioSessions(userId, pageable);
         
         return Result.success(sessions);
     }
@@ -167,10 +167,10 @@ public class ScenarioController {
     @GetMapping("/user/{userId}/active-sessions")
     @Operation(summary = "获取用户活跃会话", description = "获取用户当前正在进行的场景会话")
     @PreAuthorize("hasAuthority('LEARNING:ACCESS') or #userId == authentication.principal.id")
-    public Result<List<ScenarioSessionDto>> getUserActiveSessions(@PathVariable @NotNull Long userId) {
+    public Result<List<ScenarioSessionDto>> getUserActiveSessions(@PathVariable @NotNull String userId) {
         log.info("获取用户活跃会话: 用户ID={}", userId);
         
-        List<ScenarioSessionDto> sessions = scenarioInteractionService.getUserActiveSessions(String.valueOf(userId));
+        List<ScenarioSessionDto> sessions = scenarioInteractionService.getUserActiveSessions(userId);
         
         return Result.success(sessions);
     }
@@ -183,11 +183,11 @@ public class ScenarioController {
     @Operation(summary = "获取推荐场景", description = "为用户推荐合适的法律场景")
     @PreAuthorize("hasAuthority('LEARNING:ACCESS') or #userId == authentication.principal.id")
     public Result<List<ScenarioDto>> getRecommendedScenarios(
-            @PathVariable @NotNull Long userId,
+            @PathVariable @NotNull String userId,
             @RequestParam(defaultValue = "10") int limit) {
         log.info("获取推荐场景: 用户ID={}, 限制数量={}", userId, limit);
         
-        List<Scenario> scenarios = scenarioTriggerService.getRecommendedScenarios(String.valueOf(userId), limit);
+        List<Scenario> scenarios = scenarioTriggerService.getRecommendedScenarios(userId, limit);
         
         // 转换为DTO列表
         List<ScenarioDto> scenarioDtos = scenarios.stream()
@@ -205,12 +205,12 @@ public class ScenarioController {
     @Operation(summary = "触发位置场景", description = "基于用户位置触发相关的法律场景")
     @PreAuthorize("hasAuthority('LEARNING:ACCESS')")
     public Result<List<ScenarioDto>> triggerLocationBasedScenarios(
-            @Parameter(hidden = true) @RequestAttribute("userId") Long userId,
+            @Parameter(hidden = true) @RequestAttribute("userId") String userId,
             @RequestParam @NotNull String districtId,
             @RequestParam(required = false) String buildingId) {
         log.info("触发位置场景: 用户ID={}, 区域ID={}, 建筑ID={}", userId, districtId, buildingId);
         
-        List<ScenarioDto> scenarios = scenarioTriggerService.triggerLocationBasedScenarios(String.valueOf(userId), districtId, buildingId);
+        List<ScenarioDto> scenarios = scenarioTriggerService.triggerLocationBasedScenarios(userId, districtId, buildingId);
         
         return Result.success("已为您推荐相关场景", scenarios);
     }
@@ -223,12 +223,12 @@ public class ScenarioController {
     @Operation(summary = "触发行为场景", description = "基于用户行为触发相关的法律场景")
     @PreAuthorize("hasAuthority('LEARNING:ACCESS')")
     public Result<List<ScenarioDto>> triggerBehaviorBasedScenarios(
-            @Parameter(hidden = true) @RequestAttribute("userId") Long userId,
+            @Parameter(hidden = true) @RequestAttribute("userId") String userId,
             @RequestParam @NotNull String behaviorType,
             @RequestBody(required = false) Map<String, Object> behaviorData) {
         log.info("触发行为场景: 用户ID={}, 行为类型={}", userId, behaviorType);
         
-        List<ScenarioDto> scenarios = scenarioTriggerService.triggerBehaviorBasedScenarios(String.valueOf(userId), behaviorType, behaviorData);
+        List<ScenarioDto> scenarios = scenarioTriggerService.triggerBehaviorBasedScenarios(userId, behaviorType, behaviorData);
         
         return Result.success("已为您推荐相关场景", scenarios);
     }
@@ -321,10 +321,10 @@ public class ScenarioController {
     @GetMapping("/user/{userId}/statistics")
     @Operation(summary = "获取用户场景统计", description = "获取用户的场景体验统计数据")
     @PreAuthorize("hasAuthority('LEARNING:ACCESS') or #userId == authentication.principal.id")
-    public Result<Map<String, Object>> getUserScenarioStatistics(@PathVariable @NotNull Long userId) {
+    public Result<Map<String, Object>> getUserScenarioStatistics(@PathVariable @NotNull String userId) {
         log.info("获取用户场景统计: 用户ID={}", userId);
         
-        Map<String, Object> statistics = scenarioInteractionService.getUserScenarioStatistics(String.valueOf(userId));
+        Map<String, Object> statistics = scenarioInteractionService.getUserScenarioStatistics(userId);
         
         return Result.success(statistics);
     }

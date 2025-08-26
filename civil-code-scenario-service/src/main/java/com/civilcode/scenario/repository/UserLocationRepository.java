@@ -19,12 +19,12 @@ public interface UserLocationRepository extends MongoRepository<UserLocation, St
     /**
      * 根据用户ID查找当前位置
      */
-    Optional<UserLocation> findFirstByUserIdOrderByUpdatedAtDesc(Long userId);
+    Optional<UserLocation> findFirstByUserIdOrderByUpdatedAtDesc(String userId);
     
     /**
      * 根据用户ID查找位置历史
      */
-    List<UserLocation> findByUserIdOrderByUpdatedAtDesc(Long userId);
+    List<UserLocation> findByUserIdOrderByUpdatedAtDesc(String userId);
     
     /**
      * 根据城市ID查找所有用户

@@ -44,7 +44,7 @@ public class ScenarioSession {
     @Field("user_id")
     @Indexed
     @NotNull
-    private Long userId;
+    private String userId;
     
     /**
      * 场景ID

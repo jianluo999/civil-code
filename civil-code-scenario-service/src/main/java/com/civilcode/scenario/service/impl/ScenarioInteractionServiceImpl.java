@@ -51,7 +51,7 @@ public class ScenarioInteractionServiceImpl implements ScenarioInteractionServic
             
             // 创建新的场景会话
             ScenarioSession session = new ScenarioSession();
-            session.setUserId(Long.valueOf(userId));
+            session.setUserId(userId);
             session.setScenario(scenario);
             session.setSessionStatus(ScenarioSession.SessionStatus.ACTIVE);
             session.setCurrentStep(0);
