@@ -96,6 +96,8 @@ mvn install -DskipTests
 ```
 
 4. **启动服务**
+
+### 手动启动（推荐开发调试）
 ```bash
 # 启动网关服务
 cd civil-code-gateway
@@ -107,6 +109,33 @@ mvn spring-boot:run
 
 # 其他服务类似...
 ```
+
+### 脚本启动（推荐快速启动）
+
+#### Windows PowerShell用户
+```powershell
+# 使用PowerShell脚本启动所有服务
+cd scripts
+./start-all-services.ps1
+```
+
+#### Windows命令行用户
+```cmd
+# 使用批处理脚本启动所有服务
+cd scripts
+start-all-services.bat
+```
+
+### 服务端口说明
+| 服务名称 | 端口 | 访问路径 |
+|---------|------|---------|
+| API网关服务 | 8080 | http://localhost:8080 |
+| 用户服务 | 8081 | http://localhost:8081 |
+| 场景服务 | 8082 | http://localhost:8082 |
+| 案例服务 | 8087 | http://localhost:8087 |
+| 学习服务 | 8086 | http://localhost:8086 |
+| 法律服务 | 8085 | http://localhost:8085 |
+| 前端开发服务器 | 3000 | http://localhost:3000 |
 
 5. **访问应用**
 - **前端界面**: http://localhost:8080

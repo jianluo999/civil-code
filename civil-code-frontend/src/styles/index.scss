@@ -1,361 +1,61 @@
-// 民法典生活游戏 - 全局样式
-// 用CSS诠释法律美学，用代码传承法理精神
+// 全局样式入口文件
+@import './mixins.scss';
 
-// CSS变量定义 - 如法律条文般明确清晰
-:root {
-  // 正义色彩系列 - 体现法律的庄严与权威
-  --justice-blue: #1e3a8a;
-  --justice-light: #3b82f6;
-  --justice-glow: #60a5fa;
-  
-  // 智慧色彩系列 - 象征法律的智慧与光明
-  --wisdom-gold: #f59e0b;
-  --wisdom-light: #fbbf24;
-  --wisdom-glow: #fcd34d;
-  
-  // 和谐色彩系列 - 代表法律的平衡与和谐
-  --harmony-green: #059669;
-  --harmony-light: #10b981;
-  --harmony-glow: #34d399;
-  
-  // 庄严色彩系列 - 展现法律的严肃与尊严
-  --solemnity-gray: #374151;
-  --solemnity-light: #4b5563;
-  --solemnity-glow: #6b7280;
-  
-  // 温情色彩系列 - 体现法律的人文关怀
-  --warmth-orange: #ea580c;
-  --warmth-light: #fb923c;
-  --warmth-glow: #fdba74;
-  
-  // 中性色彩系列 - 提供视觉平衡
-  --neutral-50: #f8fafc;
-  --neutral-100: #f1f5f9;
-  --neutral-200: #e2e8f0;
-  --neutral-300: #cbd5e1;
-  --neutral-400: #94a3b8;
-  --neutral-500: #64748b;
-  --neutral-600: #475569;
-  --neutral-700: #334155;
-  --neutral-800: #1e293b;
-  --neutral-900: #0f172a;
-  
-  // 字体系列 - 如法律条文般层次分明
-  --font-size-xs: 0.75rem;    // 12px
-  --font-size-sm: 0.875rem;   // 14px
-  --font-size-base: 1rem;     // 16px
-  --font-size-lg: 1.125rem;   // 18px
-  --font-size-xl: 1.25rem;    // 20px
-  --font-size-2xl: 1.5rem;    // 24px
-  --font-size-3xl: 1.875rem;  // 30px
-  --font-size-4xl: 2.25rem;   // 36px
-  --font-size-5xl: 3rem;      // 48px
-  
-  // 间距系列 - 如法律条文的段落间距
-  --spacing-1: 0.25rem;   // 4px
-  --spacing-2: 0.5rem;    // 8px
-  --spacing-3: 0.75rem;   // 12px
-  --spacing-4: 1rem;      // 16px
-  --spacing-5: 1.25rem;   // 20px
-  --spacing-6: 1.5rem;    // 24px
-  --spacing-8: 2rem;      // 32px
-  --spacing-10: 2.5rem;   // 40px
-  --spacing-12: 3rem;     // 48px
-  --spacing-16: 4rem;     // 64px
-  --spacing-20: 5rem;     // 80px
-  
-  // 阴影系列 - 如法律条文的层次感
-  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-  --shadow-base: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
-  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
-  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-  --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
-  
-  // 圆角系列 - 如法律条文的规整美感
-  --radius-sm: 0.125rem;   // 2px
-  --radius-base: 0.25rem;  // 4px
-  --radius-md: 0.375rem;   // 6px
-  --radius-lg: 0.5rem;     // 8px
-  --radius-xl: 0.75rem;    // 12px
-  --radius-2xl: 1rem;      // 16px
-  --radius-3xl: 1.5rem;    // 24px
-  --radius-full: 9999px;
-  
-  // 动画时长 - 如法律程序的节奏感
-  --duration-75: 75ms;
-  --duration-100: 100ms;
-  --duration-150: 150ms;
-  --duration-200: 200ms;
-  --duration-300: 300ms;
-  --duration-500: 500ms;
-  --duration-700: 700ms;
-  --duration-1000: 1000ms;
-  
-  // 动画缓动 - 如法律条文的韵律美
-  --ease-linear: linear;
-  --ease-in: cubic-bezier(0.4, 0, 1, 1);
-  --ease-out: cubic-bezier(0, 0, 0.2, 1);
-  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
-  --ease-legal: cubic-bezier(0.25, 0.46, 0.45, 0.94); // 法律美学专用缓动
-}
-
-// 全局基础样式重置
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
+// 重置样式
+* {
   margin: 0;
   padding: 0;
+  box-sizing: border-box;
 }
 
-html {
-  font-size: 16px;
-  scroll-behavior: smooth;
-  -webkit-text-size-adjust: 100%;
-  -ms-text-size-adjust: 100%;
-}
-
+// 基础样式
 body {
-  font-family: 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 
-               'WenQuanYi Micro Hei', sans-serif;
-  font-size: var(--font-size-base);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   line-height: 1.6;
-  color: var(--neutral-800);
-  background-color: var(--neutral-50);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
+  color: #1f2937;
+  background-color: #ffffff;
 }
 
-// 标题样式 - 如法律条文的层级结构
-h1, h2, h3, h4, h5, h6 {
-  font-weight: 600;
-  line-height: 1.25;
-  color: var(--justice-blue);
-  margin-bottom: var(--spacing-4);
-}
-
-h1 {
-  font-size: var(--font-size-4xl);
-  font-weight: 700;
-}
-
-h2 {
-  font-size: var(--font-size-3xl);
-}
-
-h3 {
-  font-size: var(--font-size-2xl);
-}
-
-h4 {
-  font-size: var(--font-size-xl);
-}
-
-h5 {
-  font-size: var(--font-size-lg);
-}
-
-h6 {
-  font-size: var(--font-size-base);
-}
-
-// 段落样式 - 如法律条文的可读性
-p {
-  margin-bottom: var(--spacing-4);
-  line-height: 1.7;
-}
-
-// 链接样式 - 如法律条文的引用关系
+// 链接样式
 a {
-  color: var(--justice-blue);
   text-decoration: none;
-  transition: all var(--duration-200) var(--ease-out);
-  
-  &:hover {
-    color: var(--justice-light);
-    text-decoration: underline;
-  }
-  
-  &:focus {
-    outline: 2px solid var(--justice-glow);
-    outline-offset: 2px;
-    border-radius: var(--radius-sm);
-  }
+  color: inherit;
 }
 
-// 按钮基础样式 - 如法律程序的操作按钮
+// 按钮重置
 button {
-  font-family: inherit;
-  font-size: inherit;
-  cursor: pointer;
   border: none;
   background: none;
-  transition: all var(--duration-200) var(--ease-out);
-  
-  &:focus {
-    outline: 2px solid var(--justice-glow);
-    outline-offset: 2px;
-  }
-  
-  &:disabled {
-    cursor: not-allowed;
-    opacity: 0.5;
-  }
+  cursor: pointer;
+  font-family: inherit;
 }
 
-// 输入框基础样式 - 如法律文书的填写区域
+// 输入框重置
 input, textarea, select {
   font-family: inherit;
   font-size: inherit;
-  border: 1px solid var(--neutral-300);
-  border-radius: var(--radius-md);
-  padding: var(--spacing-3) var(--spacing-4);
-  transition: all var(--duration-200) var(--ease-out);
-  
-  &:focus {
-    outline: none;
-    border-color: var(--justice-blue);
-    box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.1);
-  }
-  
-  &::placeholder {
-    color: var(--neutral-400);
-  }
 }
 
-// 列表样式 - 如法律条文的列举形式
-ul, ol {
-  margin-bottom: var(--spacing-4);
-  padding-left: var(--spacing-6);
+// 滚动条样式
+html {
+  @include custom-scrollbar();
 }
 
-li {
-  margin-bottom: var(--spacing-2);
+// 工具类
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
 }
 
-// 图片样式 - 如法律文书的插图
-img {
-  max-width: 100%;
-  height: auto;
-  border-radius: var(--radius-md);
+.text-center {
+  text-align: center;
 }
 
-// 代码样式 - 如法律条文的精确表达
-code {
-  font-family: 'Fira Code', 'Monaco', 'Consolas', monospace;
-  font-size: 0.875em;
-  background-color: var(--neutral-100);
-  padding: var(--spacing-1) var(--spacing-2);
-  border-radius: var(--radius-sm);
-  color: var(--neutral-700);
+.flex-center {
+  @include flex-center;
 }
 
-pre {
-  background-color: var(--neutral-100);
-  padding: var(--spacing-4);
-  border-radius: var(--radius-lg);
-  overflow-x: auto;
-  margin-bottom: var(--spacing-4);
-  
-  code {
-    background: none;
-    padding: 0;
-  }
-}
-
-// 引用样式 - 如法律条文的引用格式
-blockquote {
-  border-left: 4px solid var(--justice-blue);
-  padding-left: var(--spacing-4);
-  margin: var(--spacing-6) 0;
-  font-style: italic;
-  color: var(--neutral-600);
-  background-color: var(--neutral-50);
-  padding: var(--spacing-4);
-  border-radius: var(--radius-md);
-}
-
-// 分割线样式 - 如法律条文的分节线
-hr {
-  border: none;
-  height: 1px;
-  background: linear-gradient(
-    to right,
-    transparent,
-    var(--neutral-300),
-    transparent
-  );
-  margin: var(--spacing-8) 0;
-}
-
-// 表格样式 - 如法律条文的表格形式
-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin-bottom: var(--spacing-6);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  box-shadow: var(--shadow-sm);
-}
-
-th, td {
-  padding: var(--spacing-3) var(--spacing-4);
-  text-align: left;
-  border-bottom: 1px solid var(--neutral-200);
-}
-
-th {
-  background-color: var(--neutral-100);
-  font-weight: 600;
-  color: var(--justice-blue);
-}
-
-tr:hover {
-  background-color: var(--neutral-50);
-}
-
-// 滚动条美化 - 如法律条文的阅读体验
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: var(--neutral-100);
-  border-radius: var(--radius-full);
-}
-
-::-webkit-scrollbar-thumb {
-  background: linear-gradient(
-    135deg,
-    var(--justice-blue),
-    var(--justice-light)
-  );
-  border-radius: var(--radius-full);
-  
-  &:hover {
-    background: linear-gradient(
-      135deg,
-      var(--justice-light),
-      var(--justice-glow)
-    );
-  }
-}
-
-// 选择文本样式 - 如法律条文的高亮显示
-::selection {
-  background-color: rgba(30, 58, 138, 0.2);
-  color: var(--justice-blue);
-}
-
-::-moz-selection {
-  background-color: rgba(30, 58, 138, 0.2);
-  color: var(--justice-blue);
-}
-
-// 工具类 - 如法律条文的格式化工具
 .sr-only {
   position: absolute;
   width: 1px;
@@ -366,169 +66,4 @@ tr:hover {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
-}
-
-.container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 var(--spacing-4);
-  
-  @media (min-width: 640px) {
-    padding: 0 var(--spacing-6);
-  }
-  
-  @media (min-width: 1024px) {
-    padding: 0 var(--spacing-8);
-  }
-}
-
-// 响应式断点 - 如法律条文的适用范围
-@media (max-width: 640px) {
-  html {
-    font-size: 14px;
-  }
-  
-  h1 {
-    font-size: var(--font-size-3xl);
-  }
-  
-  h2 {
-    font-size: var(--font-size-2xl);
-  }
-  
-  h3 {
-    font-size: var(--font-size-xl);
-  }
-}
-
-// 动画类 - 如法律程序的流程美感
-.fade-enter-active,
-.fade-leave-active {
-  transition: opacity var(--duration-300) var(--ease-out);
-}
-
-.fade-enter-from,
-.fade-leave-to {
-  opacity: 0;
-}
-
-.slide-enter-active,
-.slide-leave-active {
-  transition: transform var(--duration-300) var(--ease-legal);
-}
-
-.slide-enter-from {
-  transform: translateX(-100%);
-}
-
-.slide-leave-to {
-  transform: translateX(100%);
-}
-
-// 法律美学专用动画
-@keyframes justice-glow {
-  0%, 100% {
-    box-shadow: 0 0 5px rgba(30, 58, 138, 0.3);
-  }
-  50% {
-    box-shadow: 0 0 20px rgba(30, 58, 138, 0.6);
-  }
-}
-
-@keyframes wisdom-pulse {
-  0%, 100% {
-    transform: scale(1);
-    opacity: 1;
-  }
-  50% {
-    transform: scale(1.05);
-    opacity: 0.8;
-  }
-}
-
-@keyframes harmony-wave {
-  0% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-10px);
-  }
-  100% {
-    transform: translateY(0);
-  }
-}
-
-// 法律美学工具类
-.justice-glow {
-  animation: justice-glow 2s ease-in-out infinite;
-}
-
-.wisdom-pulse {
-  animation: wisdom-pulse 3s ease-in-out infinite;
-}
-
-.harmony-wave {
-  animation: harmony-wave 4s ease-in-out infinite;
-}
-
-// 打印样式 - 如法律文书的打印格式
-@media print {
-  * {
-    background: white !important;
-    color: black !important;
-    box-shadow: none !important;
-  }
-  
-  body {
-    font-size: 12pt;
-    line-height: 1.5;
-  }
-  
-  h1, h2, h3, h4, h5, h6 {
-    page-break-after: avoid;
-  }
-  
-  p, blockquote {
-    page-break-inside: avoid;
-  }
-  
-  a {
-    text-decoration: underline;
-  }
-  
-  .no-print {
-    display: none !important;
-  }
-}
-
-// 深色模式支持 - 如法律条文的夜间阅读
-@media (prefers-color-scheme: dark) {
-  :root {
-    --neutral-50: #0f172a;
-    --neutral-100: #1e293b;
-    --neutral-200: #334155;
-    --neutral-300: #475569;
-    --neutral-400: #64748b;
-    --neutral-500: #94a3b8;
-    --neutral-600: #cbd5e1;
-    --neutral-700: #e2e8f0;
-    --neutral-800: #f1f5f9;
-    --neutral-900: #f8fafc;
-  }
-  
-  body {
-    background-color: var(--neutral-50);
-    color: var(--neutral-800);
-  }
-}
-
-// 减少动画偏好 - 如法律条文的无障碍阅读
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
 }
