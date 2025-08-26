@@ -279,6 +279,29 @@ public class ScenarioInteractionServiceImpl implements ScenarioInteractionServic
     }
     
     @Override
+    public Page<ScenarioDto> getAllScenarios(String category, Pageable pageable) {
+        log.info("获取所有场景: category={}, pageable={}", category, pageable);
+        
+        try {
+            Page<Scenario> scenarios;
+            if (category != null && !category.trim().isEmpty()) {
+                // 根据分类过滤
+                Scenario.ScenarioCategory scenarioCategory = Scenario.ScenarioCategory.valueOf(category.toUpperCase());
+                scenarios = scenarioRepository.findByCategoryAndStatus(scenarioCategory, Scenario.ScenarioStatus.PUBLISHED, pageable);
+            } else {
+                // 获取所有已发布的场景
+                scenarios = scenarioRepository.findByStatus(Scenario.ScenarioStatus.PUBLISHED, pageable);
+            }
+            
+            return scenarios.map(this::convertToScenarioDto);
+            
+        } catch (Exception e) {
+            log.error("获取场景列表失败: category={}", category, e);
+            throw new RuntimeException("获取场景列表失败", e);
+        }
+    }
+    
+    @Override
     public Page<ScenarioDto> searchScenarios(String keyword, String category, String difficulty, Pageable pageable) {
         // TODO: 实现场景搜索
         throw new RuntimeException("方法未实现");
@@ -300,5 +323,24 @@ public class ScenarioInteractionServiceImpl implements ScenarioInteractionServic
     public Map<String, Object> getUserScenarioStatistics(String userId) {
         // TODO: 实现用户场景统计
         throw new RuntimeException("方法未实现");
+    }
+    
+    /**
+     * 转换为场景DTO
+     */
+    private ScenarioDto convertToScenarioDto(Scenario scenario) {
+        ScenarioDto dto = new ScenarioDto();
+        dto.setId(scenario.getId());
+        dto.setCode(scenario.getCode());
+        dto.setTitle(scenario.getTitle());
+        dto.setDescription(scenario.getDescription());
+        dto.setCategory(scenario.getCategory().name());
+        dto.setDifficultyLevel(scenario.getDifficultyLevel().name());
+        dto.setEstimatedDuration(scenario.getEstimatedDuration());
+        dto.setTotalSteps(scenario.getTotalSteps());
+        dto.setStatus(scenario.getStatus().name());
+        dto.setCreatedAt(scenario.getCreatedAt());
+        dto.setUpdatedAt(scenario.getUpdatedAt());
+        return dto;
     }
 }

@@ -68,6 +68,12 @@ public interface ScenarioInteractionService {
     List<ScenarioChoiceDto> getScenarioChoices(String scenarioId);
     
     /**
+     * 获取所有场景
+     * 如查看案例库中的所有场景
+     */
+    Page<ScenarioDto> getAllScenarios(String category, Pageable pageable);
+    
+    /**
      * 搜索场景
      * 如在案例库中搜索相关场景
      */

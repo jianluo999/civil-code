@@ -31,6 +31,18 @@ public interface ScenarioRepository extends MongoRepository<Scenario, String> {
     List<Scenario> findByStatus(Scenario.ScenarioStatus status);
     
     /**
+     * 根据场景状态分页查找场景列表
+     * 如分页查找所有正在上演的剧目
+     */
+    Page<Scenario> findByStatus(Scenario.ScenarioStatus status, Pageable pageable);
+    
+    /**
+     * 根据分类和状态分页查找场景列表
+     * 如按法律领域和状态分类查找相关场景
+     */
+    Page<Scenario> findByCategoryAndStatus(Scenario.ScenarioCategory category, Scenario.ScenarioStatus status, Pageable pageable);
+    
+    /**
      * 根据场景类别查找场景列表
      * 如按法律领域分类查找相关场景
      */
