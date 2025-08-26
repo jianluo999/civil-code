@@ -129,3 +129,4 @@ public interface ScenarioChoiceRepository extends MongoRepository<ScenarioChoice
     @Query("{'scenarioId': ?0, 'orderIndex': {$gte: ?1, $lte: ?2}}")
     List<ScenarioChoice> findChoicesByScenarioAndOrderRange(String scenarioId, Integer startIndex, Integer endIndex);
     
+}
