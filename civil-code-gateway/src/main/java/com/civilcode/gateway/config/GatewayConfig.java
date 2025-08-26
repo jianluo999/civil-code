@@ -3,6 +3,7 @@ package com.civilcode.gateway.config;
 import org.springframework.cloud.gateway.filter.ratelimit.KeyResolver;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Primary;
 import reactor.core.publisher.Mono;
 
 /**
@@ -17,6 +18,7 @@ public class GatewayConfig {
      * 如身份识别般精确定位每个请求来源
      */
     @Bean
+    @Primary  // 标记为主要的KeyResolver，解决bean冲突问题
     public KeyResolver ipKeyResolver() {
         return exchange -> {
             String clientIp = getClientIp(exchange);

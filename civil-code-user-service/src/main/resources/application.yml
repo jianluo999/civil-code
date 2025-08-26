@@ -13,7 +13,7 @@ spring:
   # 数据源配置
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
-    url: jdbc:mysql://localhost:3306/civil_code_game?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai
+    url: jdbc:mysql://localhost:3307/civil_code_game?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
     username: civilcode
     password: civilcode123
     hikari:
@@ -59,6 +59,8 @@ spring:
         namespace: civil-code-dev
         group: DEFAULT_GROUP
         file-extension: yml
+        import-check:
+          enabled: false
 
 # 日志配置
 logging:

@@ -86,16 +86,18 @@ spring:
     nacos:
       discovery:
         server-addr: localhost:8848
-        namespace: civil-code
-        group: learning-service
+        namespace: civil-code-dev
+        group: DEFAULT_GROUP
         metadata:
           version: 1.0.0
           description: 民法典学习服务
       config:
         server-addr: localhost:8848
-        namespace: civil-code
-        group: learning-service
+        namespace: civil-code-dev
+        group: DEFAULT_GROUP
         file-extension: yml
+        import-check:
+          enabled: false
 
 # 日志配置
 logging:

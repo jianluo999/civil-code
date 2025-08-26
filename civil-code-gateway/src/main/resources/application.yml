@@ -8,10 +8,18 @@ spring:
   application:
     name: civil-code-gateway
   
+  main:
+    allow-bean-definition-overriding: true
+    web-application-type: reactive  # 强制使用 reactive 模式
+  
+  # WebFlux配置
+  webflux:
+    base-path: /
+  
   # Redis配置
   redis:
     host: localhost
-    port: 6379
+    port: 6380
     password: civilcode123
     database: 1
     timeout: 5000ms
@@ -34,6 +42,8 @@ spring:
         namespace: civil-code-dev
         group: DEFAULT_GROUP
         file-extension: yml
+        import-check:
+          enabled: false
     
     # Gateway配置
     gateway:
@@ -63,7 +73,7 @@ spring:
               args:
                 redis-rate-limiter.replenishRate: 10
                 redis-rate-limiter.burstCapacity: 20
-                key-resolver: "#{@ipKeyResolver}"
+                key-resolver: "#{@userKeyResolver}"  # 指定使用用户限流键解析器
         
         # 场景服务路由 - 如生活场景的法律通道
         - id: scenario-service
@@ -80,7 +90,7 @@ spring:
               args:
                 redis-rate-limiter.replenishRate: 20
                 redis-rate-limiter.burstCapacity: 40
-                key-resolver: "#{@ipKeyResolver}"
+                key-resolver: "#{@ipKeyResolver}"  # 指定使用IP限流键解析器
         
         # 案例服务路由 - 如判例的智慧通道
         - id: case-service
@@ -97,7 +107,7 @@ spring:
               args:
                 redis-rate-limiter.replenishRate: 15
                 redis-rate-limiter.burstCapacity: 30
-                key-resolver: "#{@ipKeyResolver}"
+                key-resolver: "#{@ipKeyResolver}"  # 指定使用IP限流键解析器
         
         # 学习服务路由 - 如知识传承的通道
         - id: learning-service
@@ -114,7 +124,7 @@ spring:
               args:
                 redis-rate-limiter.replenishRate: 25
                 redis-rate-limiter.burstCapacity: 50
-                key-resolver: "#{@ipKeyResolver}"
+                key-resolver: "#{@pathKeyResolver}"  # 指定使用路径限流键解析器
         
         # 社区服务路由 - 如社会交往的通道
         - id: community-service
@@ -131,7 +141,7 @@ spring:
               args:
                 redis-rate-limiter.replenishRate: 30
                 redis-rate-limiter.burstCapacity: 60
-                key-resolver: "#{@ipKeyResolver}"
+                key-resolver: "#{@ipKeyResolver}"  # 指定使用IP限流键解析器
         
         # 法律服务路由 - 如法理的权威通道
         - id: legal-service
@@ -148,7 +158,7 @@ spring:
               args:
                 redis-rate-limiter.replenishRate: 10
                 redis-rate-limiter.burstCapacity: 20
-                key-resolver: "#{@ipKeyResolver}"
+                key-resolver: "#{@ipKeyResolver}"  # 指定使用IP限流键解析器
         
         # AI服务路由 - 如智慧的未来通道
         - id: ai-service
@@ -165,12 +175,10 @@ spring:
               args:
                 redis-rate-limiter.replenishRate: 5
                 redis-rate-limiter.burstCapacity: 10
-                key-resolver: "#{@ipKeyResolver}"
+                key-resolver: "#{@ipKeyResolver}"  # 指定使用IP限流键解析器
       
-      # 默认过滤器
+      # 默认过滤器 (移除不存在的GlobalAuthFilter)
       default-filters:
-        - name: GlobalAuthFilter
-        - name: GlobalLogFilter
         - name: AddResponseHeader
           args:
             name: X-Response-Server

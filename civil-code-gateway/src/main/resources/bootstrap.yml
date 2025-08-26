@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: civil-code-gateway
+  cloud:
+    nacos:
+      discovery:
+        server-addr: localhost:8848
+        namespace: civil-code-dev
+        group: DEFAULT_GROUP
+      config:
+        server-addr: localhost:8848
+        namespace: civil-code-dev
+        group: DEFAULT_GROUP
+        file-extension: yml
+        import-check:
+          enabled: false
