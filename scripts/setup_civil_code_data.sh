@@ -1,0 +1,41 @@
+#!/bin/bash
+
+echo "========================================"
+echo "民法典数据处理和导入工具"
+echo "========================================"
+echo
+
+echo "1. 处理民法典.txt文件，生成SQL和JSON数据..."
+python3 scripts/process_civil_code.py
+if [ $? -ne 0 ]; then
+    echo "错误: 数据处理失败"
+    exit 1
+fi
+
+echo
+echo "2. 数据处理完成，生成的文件:"
+echo "   - scripts/output/civil_code_articles.sql"
+echo "   - scripts/output/civil_code_articles.json"
+echo "   - scripts/output/processing_report.txt"
+echo
+
+read -p "是否要导入数据到数据库? (y/N): " import_choice
+if [[ "$import_choice" =~ ^[Yy]$ ]]; then
+    echo
+    echo "3. 开始导入数据到数据库..."
+    python3 scripts/import_civil_code_data.py
+    if [ $? -ne 0 ]; then
+        echo "错误: 数据导入失败"
+        exit 1
+    fi
+else
+    echo
+    echo "跳过数据库导入步骤"
+    echo "你可以稍后运行以下命令导入数据:"
+    echo "python3 scripts/import_civil_code_data.py"
+fi
+
+echo
+echo "========================================"
+echo "处理完成!"
+echo "========================================"

@@ -15,51 +15,7 @@
     <!-- 应用主体 -->
     <div v-else class="app-main">
       <!-- 导航栏 -->
-      <nav class="main-nav" :class="{ 'nav-scrolled': isScrolled }">
-        <div class="nav-container">
-          <router-link to="/" class="nav-logo">
-            <span class="logo-icon">⚖️</span>
-            <span class="logo-text">民法典生活游戏</span>
-          </router-link>
-          
-          <div class="nav-menu" :class="{ 'menu-open': isMobileMenuOpen }">
-            <router-link to="/" class="nav-link">首页</router-link>
-            <router-link to="/virtual-city" class="nav-link">虚拟城市</router-link>
-            <router-link to="/scenarios" class="nav-link">法律场景</router-link>
-            <router-link to="/cases" class="nav-link">案例库</router-link>
-            <router-link to="/learning" class="nav-link">学习中心</router-link>
-            <router-link to="/community" class="nav-link">社区</router-link>
-            <router-link to="/legal-aesthetics" class="nav-link special">美学展示</router-link>
-            
-            <!-- 管理功能下拉菜单 -->
-            <div class="nav-dropdown" @mouseenter="showDropdown = true" @mouseleave="showDropdown = false">
-              <span class="nav-link dropdown-trigger">
-                管理中心 <span class="dropdown-arrow">▼</span>
-              </span>
-              <div class="dropdown-menu" :class="{ 'dropdown-show': showDropdown }">
-                <router-link to="/user-management" class="dropdown-item">用户管理</router-link>
-                <router-link to="/scenario-experience" class="dropdown-item">场景体验</router-link>
-                <router-link to="/case-library" class="dropdown-item">案例浏览</router-link>
-                <router-link to="/learning-tracker" class="dropdown-item">学习跟踪</router-link>
-                <router-link to="/legal-service" class="dropdown-item">法律服务</router-link>
-                <router-link to="/litigation-simulation" class="dropdown-item">诉讼模拟</router-link>
-                <router-link to="/gateway-management" class="dropdown-item">网关管理</router-link>
-                <router-link to="/community-service" class="dropdown-item">社区管理</router-link>
-              </div>
-            </div>
-          </div>
-          
-          <button 
-            @click="toggleMobileMenu" 
-            class="mobile-menu-btn"
-            :class="{ 'menu-btn-active': isMobileMenuOpen }"
-          >
-            <span></span>
-            <span></span>
-            <span></span>
-          </button>
-        </div>
-      </nav>
+      <AppHeader />
       
       <!-- 主要内容区域 -->
       <main class="main-content">
@@ -127,14 +83,12 @@
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from 'vue'
 import { useRouter } from 'vue-router'
+import AppHeader from '@/components/common/AppHeader.vue'
 import GlobalNotification from '@/components/common/GlobalNotification.vue'
 
 const router = useRouter()
 const isLoading = ref(true)
 const loadingText = ref('正义之光正在照亮...')
-const isScrolled = ref(false)
-const isMobileMenuOpen = ref(false)
-const showDropdown = ref(false)
 
 // 加载文案轮播
 const loadingTexts = [
@@ -153,15 +107,7 @@ const rotateLoadingText = () => {
   }, 2000)
 }
 
-// 滚动监听
-const handleScroll = () => {
-  isScrolled.value = window.scrollY > 50
-}
 
-// 移动端菜单切换
-const toggleMobileMenu = () => {
-  isMobileMenuOpen.value = !isMobileMenuOpen.value
-}
 
 onMounted(async () => {
   // 启动加载文案轮播
@@ -173,9 +119,6 @@ onMounted(async () => {
     
     // 初始化完成
     isLoading.value = false
-    
-    // 添加滚动监听
-    window.addEventListener('scroll', handleScroll)
     
     console.log(`
 ⚖️ 民法典生活游戏前端启动成功 ⚖️
@@ -196,7 +139,7 @@ onMounted(async () => {
 })
 
 onUnmounted(() => {
-  window.removeEventListener('scroll', handleScroll)
+  // 清理工作
 })
 </script>
 
@@ -362,216 +305,11 @@ body {
   100% { transform: translate(50px, 50px); }
 }
 
-// 导航栏样式
-.main-nav {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 1000;
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid rgba(226, 232, 240, 0.8);
-  transition: all 0.3s ease;
-  
-  &.nav-scrolled {
-    background: rgba(255, 255, 255, 0.98);
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-  }
-}
 
-.nav-container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 20px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: 70px;
-}
-
-.nav-logo {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  text-decoration: none;
-  color: #1e3a8a;
-  font-weight: 700;
-  font-size: 1.2rem;
-  transition: all 0.3s ease;
-  
-  &:hover {
-    color: #3b82f6;
-    transform: translateY(-1px);
-  }
-  
-  .logo-icon {
-    font-size: 1.5rem;
-  }
-}
-
-.nav-menu {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  
-  @media (max-width: 768px) {
-    position: fixed;
-    top: 70px;
-    left: 0;
-    right: 0;
-    background: rgba(255, 255, 255, 0.98);
-    backdrop-filter: blur(10px);
-    flex-direction: column;
-    padding: 2rem 0;
-    transform: translateY(-100%);
-    opacity: 0;
-    visibility: hidden;
-    transition: all 0.3s ease;
-    border-bottom: 1px solid rgba(226, 232, 240, 0.8);
-    
-    &.menu-open {
-      transform: translateY(0);
-      opacity: 1;
-      visibility: visible;
-    }
-  }
-}
-
-.nav-link {
-  text-decoration: none;
-  color: #4b5563;
-  font-weight: 500;
-  padding: 0.5rem 0.75rem;
-  border-radius: 6px;
-  transition: all 0.3s ease;
-  position: relative;
-  font-size: 0.9rem;
-  
-  &:hover {
-    color: #1e3a8a;
-    background: rgba(30, 58, 138, 0.05);
-  }
-  
-  &.router-link-active {
-    color: #1e3a8a;
-    background: rgba(30, 58, 138, 0.1);
-  }
-  
-  &.special {
-    background: linear-gradient(135deg, #8b5cf6, #a78bfa);
-    color: white;
-    
-    &:hover {
-      background: linear-gradient(135deg, #7c3aed, #8b5cf6);
-      color: white;
-      transform: translateY(-2px);
-      box-shadow: 0 4px 12px rgba(139, 92, 246, 0.3);
-    }
-  }
-}
-
-.nav-dropdown {
-  position: relative;
-  
-  .dropdown-trigger {
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    
-    .dropdown-arrow {
-      font-size: 0.8rem;
-      transition: transform 0.3s ease;
-    }
-  }
-  
-  &:hover .dropdown-arrow {
-    transform: rotate(180deg);
-  }
-  
-  .dropdown-menu {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    min-width: 200px;
-    background: white;
-    border-radius: 12px;
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
-    border: 1px solid rgba(226, 232, 240, 0.8);
-    padding: 0.5rem 0;
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(-10px);
-    transition: all 0.3s ease;
-    z-index: 1000;
-    
-    &.dropdown-show {
-      opacity: 1;
-      visibility: visible;
-      transform: translateY(0);
-    }
-  }
-  
-  .dropdown-item {
-    display: block;
-    padding: 0.75rem 1.5rem;
-    color: #4b5563;
-    text-decoration: none;
-    transition: all 0.3s ease;
-    
-    &:hover {
-      background: rgba(30, 58, 138, 0.05);
-      color: #1e3a8a;
-    }
-    
-    &.router-link-active {
-      background: rgba(30, 58, 138, 0.1);
-      color: #1e3a8a;
-    }
-  }
-}
-
-.mobile-menu-btn {
-  display: none;
-  flex-direction: column;
-  gap: 4px;
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: 8px;
-  
-  @media (max-width: 768px) {
-    display: flex;
-  }
-  
-  span {
-    width: 24px;
-    height: 2px;
-    background: #4b5563;
-    transition: all 0.3s ease;
-    transform-origin: center;
-  }
-  
-  &.menu-btn-active {
-    span:nth-child(1) {
-      transform: rotate(45deg) translate(6px, 6px);
-    }
-    
-    span:nth-child(2) {
-      opacity: 0;
-    }
-    
-    span:nth-child(3) {
-      transform: rotate(-45deg) translate(6px, -6px);
-    }
-  }
-}
 
 // 主要内容区域
 .main-content {
   flex: 1;
-  margin-top: 70px;
 }
 
 // 页面转换动画

@@ -40,10 +40,10 @@ export const useUserStore = defineStore('user', () => {
       const response = await UserApi.login(loginData)
       
       // 保存token
-      token.value = response.accessToken
-      refreshToken.value = response.refreshToken
-      localStorage.setItem('token', response.accessToken)
-      localStorage.setItem('refreshToken', response.refreshToken)
+      token.value = response.data.accessToken
+      refreshToken.value = response.data.refreshToken
+      localStorage.setItem('token', response.data.accessToken)
+      localStorage.setItem('refreshToken', response.data.refreshToken)
       
       // 获取用户信息
       await fetchUserInfo()
@@ -104,9 +104,9 @@ export const useUserStore = defineStore('user', () => {
         UserApi.getUserStats()
       ])
       
-      currentUser.value = userResponse
-      userProfile.value = profileResponse
-      userStats.value = statsResponse
+      currentUser.value = userResponse.data
+      userProfile.value = profileResponse.data
+      userStats.value = statsResponse.data
     } catch (err: any) {
       console.error('获取用户信息失败', err)
       // 如果token无效，自动退出登录

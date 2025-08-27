@@ -94,6 +94,33 @@ const routes: RouteRecordRaw[] = [
     }
   },
   {
+    path: '/login',
+    name: 'Login',
+    component: () => import('@/views/Login.vue'),
+    meta: {
+      title: '用户登录',
+      description: '登录民法典生活游戏'
+    }
+  },
+  {
+    path: '/register',
+    name: 'Register',
+    component: () => import('@/views/Register.vue'),
+    meta: {
+      title: '用户注册',
+      description: '注册民法典生活游戏账号'
+    }
+  },
+  {
+    path: '/api-test',
+    name: 'ApiTest',
+    component: () => import('@/views/ApiTest.vue'),
+    meta: {
+      title: 'API测试',
+      description: '前后端API集成测试'
+    }
+  },
+  {
     path: '/judgment-analysis',
     name: 'JudgmentAnalysis',
     component: () => import('@/views/JudgmentAnalysis.vue'),

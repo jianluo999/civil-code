@@ -69,7 +69,7 @@ export class UserApi {
    * 如进入法律学习世界的身份验证
    */
   static login(loginData: LoginRequest): Promise<ApiResponse<AuthResponse>> {
-    return request.post('/auth/login', loginData)
+    return request.post('/user/auth/login', loginData)
   }
   
   /**
@@ -77,7 +77,7 @@ export class UserApi {
    * 如在法律世界建立新的身份档案
    */
   static register(registerData: RegisterRequest): Promise<ApiResponse<UserDto>> {
-    return request.post('/auth/register', registerData)
+    return request.post('/user/auth/register', registerData)
   }
   
   /**
@@ -101,7 +101,23 @@ export class UserApi {
    * 如查看个人在法律世界的档案
    */
   static getCurrentUser(): Promise<ApiResponse<UserDto>> {
-    return request.get('/users/profile')
+    return request.get('/user/users/profile')
+  }
+  
+  /**
+   * 获取用户详细资料
+   * 如查看用户的详细档案信息
+   */
+  static getUserProfile(): Promise<ApiResponse<UserProfileDto>> {
+    return request.get('/user/users/profile/detail')
+  }
+  
+  /**
+   * 获取用户统计信息
+   * 如查看用户的学习统计数据
+   */
+  static getUserStats(): Promise<ApiResponse<any>> {
+    return request.get('/user/users/stats')
   }
   
   /**

@@ -18,6 +18,12 @@ const api = axios.create({
 // 请求拦截器 - 如法庭书记员，记录每一次法律交流
 api.interceptors.request.use(
   (config) => {
+    // 添加认证token
+    const token = localStorage.getItem('token')
+    if (token) {
+      config.headers.Authorization = `Bearer ${token}`
+    }
+    
     // 添加时间戳防止缓存
     if (config.method === 'get') {
       config.params = {

@@ -73,6 +73,18 @@
               <span class="quick-icon">🌐</span>
               <span class="quick-text">网关管理</span>
             </router-link>
+            <router-link to="/login" class="quick-access-item">
+              <span class="quick-icon">🔑</span>
+              <span class="quick-text">用户登录</span>
+            </router-link>
+            <router-link to="/register" class="quick-access-item">
+              <span class="quick-icon">📝</span>
+              <span class="quick-text">用户注册</span>
+            </router-link>
+            <router-link to="/api-test" class="quick-access-item">
+              <span class="quick-icon">🔧</span>
+              <span class="quick-text">API测试</span>
+            </router-link>
           </div>
         </div>
       </div>

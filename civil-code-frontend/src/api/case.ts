@@ -188,7 +188,7 @@ export class CaseApi {
     sortBy?: string
     sortDirection?: string
   }): Promise<ApiResponse<PageResponse<LegalCaseDto>>> {
-    return request.get('/cases', params)
+    return request.get('/case/cases', params)
   }
   
   /**
@@ -196,15 +196,15 @@ export class CaseApi {
    * 如深入研究某个具体案例
    */
   static getCaseDetail(caseId: number): Promise<ApiResponse<LegalCaseDto>> {
-    return request.get(`/cases/${caseId}`)
+    return request.get(`/case/cases/${caseId}`)
   }
   
   /**
    * 获取案例分类统计
    * 如查看案例库的分类分布
    */
-  static getCategories(): Promise<ApiResponse<CaseCategoryStatsDto[]>> {
-    return request.get('/cases/categories')
+  static getCategories(): Promise<ApiResponse<any[]>> {
+    return request.get('/case/cases/categories')
   }
   
   /**
@@ -336,7 +336,7 @@ export class JudgmentAnalysisApi {
     if (caseId) {
       formData.append('caseId', caseId.toString())
     }
-    return request.post('/judgment-analysis/upload', formData, {
+    return request.post('/case/judgment-analysis/upload', formData, {
       headers: { 'Content-Type': 'multipart/form-data' }
     })
   }

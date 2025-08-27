@@ -1,19 +1,8 @@
 <template>
   <div class="virtual-city-3d">
     <!-- 3D场景容器 -->
-    <div ref="threeContainer" class="three-container">
-      <div class="scene-placeholder">
-        <div class="loading-text">🏛️ 3D虚拟法律城市</div>
-        <div class="loading-subtitle">Three.js场景加载中...</div>
-        <div class="loading-spinner"></div>
-        <div class="control-hints">
-          <p>🎮 控制提示：</p>
-          <p>WASD - 移动角色</p>
-          <p>E - 交互</p>
-          <p>鼠标 - 查看周围</p>
-        </div>
-      </div>
-    </div>
+    <!-- 3D场景容器 -->
+    <div ref="threeContainer" class="three-container"></div>
     
     <!-- UI覆盖层 -->
     <div class="ui-overlay">
@@ -111,12 +100,16 @@
             <span>移动</span>
           </div>
           <div class="hint-item">
-            <kbd>E</kbd>
-            <span>交互</span>
+            <kbd>鼠标</kbd>
+            <span>视角</span>
           </div>
           <div class="hint-item">
-            <kbd>ESC</kbd>
-            <span>菜单</span>
+            <kbd>滚轮</kbd>
+            <span>缩放</span>
+          </div>
+          <div class="hint-item">
+            <kbd>E</kbd>
+            <span>交互</span>
           </div>
         </div>
         
@@ -191,11 +184,29 @@ import {
   ArrowRight, 
   InfoFilled 
 } from '@element-plus/icons-vue'
+import * as THREE from 'three'
+import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 
+// 响应式数据
 // 响应式数据
 const threeContainer = ref<HTMLElement>()
 const currentTime = ref(new Date().toLocaleTimeString())
 const currentLocation = ref('法律广场')
+
+// Three.js 相关变量
+let scene: THREE.Scene
+let camera: THREE.PerspectiveCamera
+let renderer: THREE.WebGLRenderer
+let controls: OrbitControls
+let animationId: number
+let buildings: THREE.Group[] = []
+let player: THREE.Object3D
+let clock: THREE.Clock
+
+// 性能优化变量
+const raycaster = new THREE.Raycaster()
+const mouse = new THREE.Vector2()
+let frameCount = 0
 
 // 面板状态
 const showLeftPanel = ref(false)
@@ -271,47 +282,428 @@ const closeDialogue = () => {
 }
 
 const initThreeJS = () => {
-  // Three.js 初始化逻辑
-  console.log('初始化 Three.js 场景')
-  // 这里将来会添加真正的 Three.js 代码
+  if (!threeContainer.value) return
+
+  // 初始化时钟
+  clock = new THREE.Clock()
+
+  // 创建场景
+  scene = new THREE.Scene()
+  scene.background = new THREE.Color(0x87CEEB) // 天空蓝色
+  scene.fog = new THREE.Fog(0x87CEEB, 50, 200) // 添加雾效提升性能
+
+  // 创建相机
+  camera = new THREE.PerspectiveCamera(
+    60, // 减小FOV提升性能
+    threeContainer.value.clientWidth / threeContainer.value.clientHeight,
+    0.1,
+    500 // 减小渲染距离
+  )
+  camera.position.set(0, 15, 25)
+
+  // 创建渲染器
+  renderer = new THREE.WebGLRenderer({ 
+    antialias: false, // 关闭抗锯齿提升性能
+    powerPreference: "high-performance"
+  })
+  renderer.setSize(threeContainer.value.clientWidth, threeContainer.value.clientHeight)
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2)) // 限制像素比
+  renderer.shadowMap.enabled = true
+  renderer.shadowMap.type = THREE.BasicShadowMap // 使用基础阴影提升性能
+  
+  // 清空容器并添加渲染器
+  threeContainer.value.innerHTML = ''
+  threeContainer.value.appendChild(renderer.domElement)
+
+  // 创建轨道控制器
+  controls = new OrbitControls(camera, renderer.domElement)
+  controls.enableDamping = true
+  controls.dampingFactor = 0.05
+  controls.screenSpacePanning = false
+  controls.minDistance = 5
+  controls.maxDistance = 100
+  controls.maxPolarAngle = Math.PI / 2.2 // 限制垂直角度
+
+  // 添加光源（简化光照）
+  const ambientLight = new THREE.AmbientLight(0x404040, 0.8)
+  scene.add(ambientLight)
+
+  const directionalLight = new THREE.DirectionalLight(0xffffff, 0.6)
+  directionalLight.position.set(30, 30, 30)
+  directionalLight.castShadow = true
+  directionalLight.shadow.mapSize.width = 1024 // 降低阴影分辨率
+  directionalLight.shadow.mapSize.height = 1024
+  directionalLight.shadow.camera.near = 0.1
+  directionalLight.shadow.camera.far = 100
+  directionalLight.shadow.camera.left = -50
+  directionalLight.shadow.camera.right = 50
+  directionalLight.shadow.camera.top = 50
+  directionalLight.shadow.camera.bottom = -50
+  scene.add(directionalLight)
+
+  // 创建地面
+  const groundGeometry = new THREE.PlaneGeometry(100, 100, 10, 10) // 减少分段数
+  const groundMaterial = new THREE.MeshLambertMaterial({ color: 0x90EE90 })
+  const ground = new THREE.Mesh(groundGeometry, groundMaterial)
+  ground.rotation.x = -Math.PI / 2
+  ground.receiveShadow = true
+  scene.add(ground)
+
+  // 创建道路
+  createRoads()
+
+  // 创建建筑物
+  createBuildings()
+
+  // 创建玩家角色
+  createPlayer()
+
+  // 开始渲染循环
+  animateWithMovement()
+
+  // 处理窗口大小变化
+  window.addEventListener('resize', onWindowResize)
+}
+
+const createRoads = () => {
+  const roadMaterial = new THREE.MeshLambertMaterial({ color: 0x333333 })
+  
+  // 主干道 - 东西向
+  const mainRoadGeometry = new THREE.PlaneGeometry(80, 4)
+  const mainRoad = new THREE.Mesh(mainRoadGeometry, roadMaterial)
+  mainRoad.rotation.x = -Math.PI / 2
+  mainRoad.position.y = 0.01
+  scene.add(mainRoad)
+
+  // 主干道 - 南北向
+  const crossRoadGeometry = new THREE.PlaneGeometry(4, 80)
+  const crossRoad = new THREE.Mesh(crossRoadGeometry, roadMaterial)
+  crossRoad.rotation.x = -Math.PI / 2
+  crossRoad.position.y = 0.01
+  scene.add(crossRoad)
+
+  // 添加道路标线
+  const lineMaterial = new THREE.MeshLambertMaterial({ color: 0xFFFFFF })
+  
+  // 东西向标线
+  for (let i = -35; i <= 35; i += 10) {
+    const lineGeometry = new THREE.PlaneGeometry(4, 0.2)
+    const line = new THREE.Mesh(lineGeometry, lineMaterial)
+    line.rotation.x = -Math.PI / 2
+    line.position.set(i, 0.02, 0)
+    scene.add(line)
+  }
+
+  // 南北向标线
+  for (let i = -35; i <= 35; i += 10) {
+    const lineGeometry = new THREE.PlaneGeometry(0.2, 4)
+    const line = new THREE.Mesh(lineGeometry, lineMaterial)
+    line.rotation.x = -Math.PI / 2
+    line.position.set(0, 0.02, i)
+    scene.add(line)
+  }
+}
+
+const createBuildings = () => {
+  const buildingPositions = [
+    // 法院大楼 - 中心位置
+    { x: 10, z: 10, width: 8, height: 12, depth: 6, color: 0x8B4513, name: '法院大楼' },
+    // 律师事务所
+    { x: -15, z: 10, width: 6, height: 8, depth: 4, color: 0x4169E1, name: '律师事务所' },
+    // 公证处
+    { x: 10, z: -15, width: 5, height: 6, depth: 4, color: 0x32CD32, name: '公证处' },
+    // 法律图书馆
+    { x: -15, z: -15, width: 10, height: 10, depth: 8, color: 0x800080, name: '法律图书馆' },
+    // 居民楼群（减少数量）
+    { x: 25, z: 15, width: 4, height: 15, depth: 4, color: 0xDC143C, name: '居民楼A' },
+    { x: 30, z: 15, width: 4, height: 12, depth: 4, color: 0xDC143C, name: '居民楼B' },
+    // 商业区
+    { x: -25, z: 20, width: 6, height: 8, depth: 6, color: 0xFF6347, name: '商场' },
+  ]
+
+  buildingPositions.forEach((pos, index) => {
+    const building = createBuilding(pos.width, pos.height, pos.depth, pos.color, pos.name)
+    building.position.set(pos.x, pos.height / 2, pos.z)
+    scene.add(building)
+    buildings.push(building)
+  })
+}
+
+const createBuilding = (width: number, height: number, depth: number, color: number, name: string) => {
+  const group = new THREE.Group()
+  
+  // 主建筑体
+  const geometry = new THREE.BoxGeometry(width, height, depth)
+  const material = new THREE.MeshLambertMaterial({ color })
+  const building = new THREE.Mesh(geometry, material)
+  building.castShadow = true
+  building.receiveShadow = true
+  group.add(building)
+
+  // 简化屋顶（减少几何复杂度）
+  const roofGeometry = new THREE.BoxGeometry(width + 1, 1, depth + 1)
+  const roofMaterial = new THREE.MeshLambertMaterial({ color: 0x8B4513 })
+  const roof = new THREE.Mesh(roofGeometry, roofMaterial)
+  roof.position.y = height / 2 + 0.5
+  roof.castShadow = true
+  group.add(roof)
+
+  // 简化窗户（减少数量）
+  const windowGeometry = new THREE.PlaneGeometry(1, 1.5)
+  const windowMaterial = new THREE.MeshLambertMaterial({ color: 0x87CEEB })
+  
+  // 只添加前面的几个窗户
+  const windowCount = Math.min(3, Math.floor(width / 2))
+  for (let i = 0; i < windowCount; i++) {
+    const window = new THREE.Mesh(windowGeometry, windowMaterial)
+    window.position.set(
+      (i - windowCount / 2 + 0.5) * 2,
+      height / 4,
+      depth / 2 + 0.01
+    )
+    group.add(window)
+  }
+
+  // 存储建筑信息
+  group.userData = { name, type: 'building' }
+  
+  return group
+}
+
+const createPlayer = () => {
+  // 创建简单的玩家角色（一个胶囊体）
+  const playerGroup = new THREE.Group()
+  
+  // 身体
+  const bodyGeometry = new THREE.CapsuleGeometry(0.5, 1.5, 4, 8)
+  const bodyMaterial = new THREE.MeshLambertMaterial({ color: 0x0066CC })
+  const body = new THREE.Mesh(bodyGeometry, bodyMaterial)
+  body.castShadow = true
+  playerGroup.add(body)
+
+  // 头部
+  const headGeometry = new THREE.SphereGeometry(0.3, 8, 6)
+  const headMaterial = new THREE.MeshLambertMaterial({ color: 0xFFDBB3 })
+  const head = new THREE.Mesh(headGeometry, headMaterial)
+  head.position.y = 1.2
+  head.castShadow = true
+  playerGroup.add(head)
+
+  playerGroup.position.set(0, 1, 0)
+  scene.add(playerGroup)
+  
+  player = playerGroup
+  
+  // 设置相机跟随玩家
+  updateCameraPosition()
+}
+
+const updateCameraPosition = () => {
+  if (player && controls) {
+    // 设置轨道控制器的目标为玩家位置
+    controls.target.copy(player.position)
+    controls.update()
+  }
+}
+
+const animate = () => {
+  animationId = requestAnimationFrame(animate)
+  
+  // 限制帧率到30fps提升性能
+  frameCount++
+  if (frameCount % 2 !== 0) {
+    return
+  }
+  
+  const delta = clock.getDelta()
+  
+  // 更新控制器
+  if (controls) {
+    controls.update()
+  }
+  
+  // 更新相机位置
+  updateCameraPosition()
+  
+  // 渲染场景
+  renderer.render(scene, camera)
+}
+
+const onWindowResize = () => {
+  if (!threeContainer.value) return
+  
+  camera.aspect = threeContainer.value.clientWidth / threeContainer.value.clientHeight
+  camera.updateProjectionMatrix()
+  renderer.setSize(threeContainer.value.clientWidth, threeContainer.value.clientHeight)
 }
 
 // 键盘控制
+const keys = {
+  w: false,
+  a: false,
+  s: false,
+  d: false
+}
+
 const handleKeyDown = (event: KeyboardEvent) => {
-  switch (event.key.toLowerCase()) {
-    case 'w':
-      // 向前移动
-      playerPosition.y = Math.max(0, playerPosition.y - 10)
-      currentLocation.value = '向北移动中...'
-      break
-    case 's':
-      // 向后移动
-      playerPosition.y = Math.min(600, playerPosition.y + 10)
-      currentLocation.value = '向南移动中...'
-      break
-    case 'a':
-      // 向左移动
-      playerPosition.x = Math.max(0, playerPosition.x - 10)
-      currentLocation.value = '向西移动中...'
-      break
-    case 'd':
-      // 向右移动
-      playerPosition.x = Math.min(800, playerPosition.x + 10)
-      currentLocation.value = '向东移动中...'
-      break
-    case 'e':
-      // 交互
-      if (showInteractionHint.value) {
-        showDialogue.value = true
-        showInteractionHint.value = false
-      }
-      break
+  const key = event.key.toLowerCase()
+  if (key in keys) {
+    keys[key as keyof typeof keys] = true
   }
   
-  // 重置位置描述
-  setTimeout(() => {
+  if (key === 'e') {
+    checkInteraction()
+  }
+}
+
+const handleKeyUp = (event: KeyboardEvent) => {
+  const key = event.key.toLowerCase()
+  if (key in keys) {
+    keys[key as keyof typeof keys] = false
+  }
+}
+
+const updatePlayerMovement = () => {
+  if (!player) return
+  
+  const moveSpeed = 0.3
+  let moved = false
+  
+  if (keys.w) {
+    player.position.z -= moveSpeed
+    moved = true
+  }
+  if (keys.s) {
+    player.position.z += moveSpeed
+    moved = true
+  }
+  if (keys.a) {
+    player.position.x -= moveSpeed
+    moved = true
+  }
+  if (keys.d) {
+    player.position.x += moveSpeed
+    moved = true
+  }
+  
+  if (moved) {
+    // 限制移动范围
+    player.position.x = Math.max(-40, Math.min(40, player.position.x))
+    player.position.z = Math.max(-40, Math.min(40, player.position.z))
+    
+    // 更新玩家位置信息
+    updatePlayerLocation()
+  }
+}
+
+// 在animate函数中调用移动更新
+const animateWithMovement = () => {
+  animationId = requestAnimationFrame(animateWithMovement)
+  
+  // 限制帧率到30fps提升性能
+  frameCount++
+  if (frameCount % 2 !== 0) {
+    return
+  }
+  
+  const delta = clock.getDelta()
+  
+  // 更新玩家移动
+  updatePlayerMovement()
+  
+  // 更新控制器
+  if (controls) {
+    controls.update()
+  }
+  
+  // 更新相机位置
+  updateCameraPosition()
+  
+  // 渲染场景
+  renderer.render(scene, camera)
+}
+
+const updatePlayerLocation = () => {
+  if (!player) return
+  
+  const pos = player.position
+  
+  // 根据玩家位置确定当前区域
+  if (Math.abs(pos.x) < 5 && Math.abs(pos.z) < 5) {
+    currentLocation.value = '法律广场中心'
+  } else if (pos.x > 5 && pos.z > 5) {
+    currentLocation.value = '法院大楼附近'
+  } else if (pos.x < -10 && pos.z > 5) {
+    currentLocation.value = '律师事务所附近'
+  } else if (pos.x > 5 && pos.z < -10) {
+    currentLocation.value = '公证处附近'
+  } else if (pos.x < -10 && pos.z < -10) {
+    currentLocation.value = '法律图书馆附近'
+  } else if (pos.x > 20) {
+    currentLocation.value = '居民区'
+  } else if (pos.x < -20) {
+    currentLocation.value = '商业区'
+  } else {
     currentLocation.value = '法律广场'
-  }, 1000)
+  }
+}
+
+const checkInteraction = () => {
+  if (!player) return
+  
+  const playerPos = player.position
+  let nearestBuilding: THREE.Group | null = null
+  let minDistance = Infinity
+  
+  // 检查附近的建筑物
+  buildings.forEach((building: THREE.Group) => {
+    const distance = playerPos.distanceTo(building.position)
+    if (distance < 8 && distance < minDistance) {
+      minDistance = distance
+      nearestBuilding = building
+    }
+  })
+  
+  if (nearestBuilding && (nearestBuilding as THREE.Group).userData) {
+    const buildingName = ((nearestBuilding as THREE.Group).userData as { name: string }).name
+    interactionTarget.value = buildingName
+    
+    // 根据建筑物类型设置不同的对话
+    switch (buildingName) {
+      case '法院大楼':
+        currentDialogue.value = {
+          speaker: '法官',
+          text: '欢迎来到法院大楼！这里是司法公正的象征，您可以了解到民事诉讼的相关知识。'
+        }
+        break
+      case '律师事务所':
+        currentDialogue.value = {
+          speaker: '律师',
+          text: '您好！我是执业律师，可以为您提供法律咨询服务。民法典是我们工作的重要依据。'
+        }
+        break
+      case '法律图书馆':
+        currentDialogue.value = {
+          speaker: '图书管理员',
+          text: '这里收藏了丰富的法律文献，包括民法典的详细解读和案例分析。'
+        }
+        break
+      default:
+        currentDialogue.value = {
+          speaker: '居民',
+          text: `欢迎来到${buildingName}！在这里您可以了解相关的法律知识。`
+        }
+    }
+    
+    showDialogue.value = true
+    showInteractionHint.value = false
+  } else {
+    // 没有附近的建筑物时显示交互提示
+    if (!showInteractionHint.value) {
+      showInteractionHint.value = true
+      interactionTarget.value = '周围环境'
+    }
+  }
 }
 
 // 生命周期
@@ -320,6 +712,7 @@ onMounted(() => {
   
   // 添加键盘事件监听
   window.addEventListener('keydown', handleKeyDown)
+  window.addEventListener('keyup', handleKeyUp)
   
   // 更新时间
   timeInterval = setInterval(() => {
@@ -341,8 +734,44 @@ onUnmounted(() => {
   if (timeInterval) {
     clearInterval(timeInterval)
   }
+  
   // 移除键盘事件监听
   window.removeEventListener('keydown', handleKeyDown)
+  window.removeEventListener('keyup', handleKeyUp)
+  window.removeEventListener('resize', onWindowResize)
+  
+  // 清理Three.js资源
+  if (animationId) {
+    cancelAnimationFrame(animationId)
+  }
+  
+  if (controls) {
+    controls.dispose()
+  }
+  
+  if (renderer) {
+    renderer.dispose()
+  }
+  
+  if (scene) {
+    // 清理场景中的所有对象
+    while (scene.children.length > 0) {
+      const child = scene.children[0]
+      scene.remove(child)
+      
+      // 清理几何体和材质
+      if (child instanceof THREE.Mesh) {
+        if (child.geometry) child.geometry.dispose()
+        if (child.material) {
+          if (Array.isArray(child.material)) {
+            child.material.forEach(material => material.dispose())
+          } else {
+            child.material.dispose()
+          }
+        }
+      }
+    }
+  }
 })
 </script>
 
@@ -359,56 +788,6 @@ onUnmounted(() => {
   width: 100%;
   height: 100%;
   position: relative;
-}
-
-.scene-placeholder {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  text-align: center;
-  color: white;
-  z-index: 1;
-  
-  .loading-text {
-    font-size: 2.5rem;
-    font-weight: bold;
-    margin-bottom: 1rem;
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
-  }
-  
-  .loading-subtitle {
-    font-size: 1.2rem;
-    margin-bottom: 2rem;
-    opacity: 0.8;
-  }
-  
-  .loading-spinner {
-    width: 50px;
-    height: 50px;
-    border: 4px solid rgba(255, 255, 255, 0.3);
-    border-top: 4px solid white;
-    border-radius: 50%;
-    animation: spin 1s linear infinite;
-    margin: 0 auto 2rem;
-  }
-  
-  .control-hints {
-    background: rgba(0, 0, 0, 0.7);
-    padding: 1.5rem;
-    border-radius: 10px;
-    backdrop-filter: blur(10px);
-    
-    p {
-      margin: 0.5rem 0;
-      font-size: 1rem;
-    }
-  }
-}
-
-@keyframes spin {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
 }
 
 .ui-overlay {
@@ -692,6 +1071,7 @@ onUnmounted(() => {
 }
 
 // 响应式设计
+/* 响应式设计 */
 @media (max-width: 768px) {
   .left-panel, .right-panel {
     width: 280px;

@@ -116,7 +116,7 @@ export class ScenarioApi {
    * 如踏入法律剧场，开启沉浸式学习之旅
    */
   static startScenario(userId: number, scenarioId: number): Promise<ApiResponse<ScenarioSessionDto>> {
-    return request.post(`/scenarios/${scenarioId}/start`, { userId })
+    return request.post(`/scenario/scenarios/${scenarioId}/start`, { userId })
   }
   
   /**
@@ -130,7 +130,7 @@ export class ScenarioApi {
     difficulty?: string
     keyword?: string
   }): Promise<ApiResponse<PageResponse<ScenarioDto>>> {
-    return request.get('/scenarios', params)
+    return request.get('/scenario/scenarios', params)
   }
   
   /**

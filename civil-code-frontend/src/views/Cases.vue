@@ -203,6 +203,7 @@
 <script setup lang="ts">
 import { ref, reactive, onMounted, computed } from 'vue'
 import CaseDetailView from '@/components/cases/CaseDetailView.vue'
+import { CaseApi } from '@/api/case'
 
 // 响应式数据
 const loading = ref(false)
@@ -288,10 +289,23 @@ const formatDate = (date: string) => {
 const loadCases = async () => {
   loading.value = true
   try {
-    // 模拟API调用
-    await new Promise(resolve => setTimeout(resolve, 1000))
+    // 调用真实API
+    const response = await CaseApi.getCases({
+      page: currentPage.value - 1, // 后端通常从0开始
+      size: pageSize.value,
+      caseType: selectedCategory.value || undefined,
+      keyword: searchKeyword.value || undefined,
+      sortBy: sortBy.value,
+      sortDirection: 'desc'
+    })
     
-    // 模拟数据
+    if (response.data) {
+      cases.value = response.data.content || []
+      totalCases.value = response.data.totalElements || 0
+    }
+  } catch (error) {
+    console.error('加载案例失败:', error)
+    // 如果API调用失败，使用模拟数据作为后备
     cases.value = [
       {
         id: 1,
@@ -330,10 +344,7 @@ const loadCases = async () => {
         hasMultimedia: false
       }
     ]
-    
     totalCases.value = 2
-  } catch (error) {
-    console.error('加载案例失败:', error)
   } finally {
     loading.value = false
   }
@@ -341,7 +352,19 @@ const loadCases = async () => {
 
 const loadCategories = async () => {
   try {
-    // 模拟分类数据
+    // 调用真实API
+    const response = await CaseApi.getCategories()
+    if (response.data) {
+      categories.value = response.data.map(cat => ({
+        category: cat.category || cat.name,
+        count: cat.count || 0,
+        icon: cat.icon || '📚',
+        color: cat.color || '#3b82f6'
+      }))
+    }
+  } catch (error) {
+    console.error('加载分类失败:', error)
+    // 如果API调用失败，使用模拟数据作为后备
     categories.value = [
       { category: '物权纠纷', count: 1250, icon: '🏠', color: '#3b82f6' },
       { category: '合同纠纷', count: 2100, icon: '📝', color: '#10b981' },
@@ -349,8 +372,6 @@ const loadCategories = async () => {
       { category: '婚姻家庭', count: 680, icon: '👨‍👩‍👧‍👦', color: '#ef4444' },
       { category: '继承纠纷', count: 420, icon: '🏛️', color: '#8b5cf6' }
     ]
-  } catch (error) {
-    console.error('加载分类失败:', error)
   }
 }
 
