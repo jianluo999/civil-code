@@ -325,6 +325,34 @@ public class ScenarioInteractionServiceImpl implements ScenarioInteractionServic
         throw new RuntimeException("方法未实现");
     }
     
+    @Override
+    public List<Map<String, Object>> getScenarioCategories() {
+        log.info("获取场景分类统计");
+        
+        try {
+            // 使用MongoDB聚合操作统计各分类场景数量
+            // 这里简化实现，实际应该使用MongoDB的聚合框架
+            List<Map<String, Object>> categories = new ArrayList<>();
+            
+            // 遍历所有枚举值进行统计
+            for (Scenario.ScenarioCategory category : Scenario.ScenarioCategory.values()) {
+                long count = scenarioRepository.countByCategory(category);
+                
+                Map<String, Object> categoryInfo = new HashMap<>();
+                categoryInfo.put("category", category.name());
+                categoryInfo.put("name", category.getDescription());
+                categoryInfo.put("count", count);
+                categories.add(categoryInfo);
+            }
+            
+            return categories;
+            
+        } catch (Exception e) {
+            log.error("获取场景分类统计失败", e);
+            throw new RuntimeException("获取场景分类统计失败", e);
+        }
+    }
+    
     /**
      * 转换为场景DTO
      */

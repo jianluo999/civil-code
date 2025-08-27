@@ -121,7 +121,8 @@
 import { ref, onMounted } from 'vue'
 import { Connection, Timer, DataAnalysis } from '@element-plus/icons-vue'
 import { ElMessage } from 'element-plus'
-import api from '@/api'
+// 修复导入路径
+import api from '../api'
 
 // 页面状态
 const activeTab = ref('status')

@@ -13,9 +13,9 @@
             感受法律与生活的紧密联系，领悟正义与美学的完美融合。
           </p>
           <div class="hero-actions">
-            <router-link to="/virtual-city" class="btn btn-primary">
+            <router-link to="/virtual-city-3d" class="btn btn-primary">
               <span class="btn-icon">🏙️</span>
-              进入虚拟城市
+              进入3D虚拟城市
             </router-link>
             <router-link to="/legal-aesthetics" class="btn btn-secondary">
               <span class="btn-icon">🎨</span>
@@ -120,7 +120,7 @@ const mainFeatures = ref([
     icon: '🏙️',
     title: '虚拟法律城市',
     description: '在3D虚拟城市中体验真实的法律场景，从日常生活到商业活动，全方位学习民法典。',
-    link: '/virtual-city'
+    link: '/virtual-city-3d'
   },
   {
     id: 2,
@@ -170,6 +170,13 @@ const mainFeatures = ref([
     title: '诉讼流程模拟',
     description: '完整体验从起诉到执行的诉讼全流程，学习程序正义的精髓。',
     link: '/litigation-simulation'
+  },
+  {
+    id: 9,
+    icon: '🏗️',
+    title: '虚拟城市管理',
+    description: '创建和管理虚拟法律城市，配置场景和规则，打造专属的法律学习环境。',
+    link: '/virtual-city-management'
   }
 ])
 

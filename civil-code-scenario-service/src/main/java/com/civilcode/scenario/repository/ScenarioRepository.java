@@ -181,4 +181,11 @@ public interface ScenarioRepository extends MongoRepository<Scenario, String> {
      */
     // MongoDB聚合操作需要在Service层实现
     // List<Object[]> countByCategory();
+    
+    /**
+     * 根据分类统计场景数量
+     * @param category 场景分类
+     * @return 场景数量
+     */
+    long countByCategory(Scenario.ScenarioCategory category);
 }

@@ -180,6 +180,21 @@ public class ScenarioController {
     }
     
     /**
+     * 获取场景分类统计
+     * 如查看剧目库的分类分布
+     */
+    @GetMapping("/categories")
+    @Operation(summary = "获取场景分类统计", description = "获取各类场景的数量统计")
+    public Result<List<Map<String, Object>>> getScenarioCategories() {
+        log.info("获取场景分类统计");
+        
+        // TODO: 实现分类统计逻辑
+        List<Map<String, Object>> categories = scenarioInteractionService.getScenarioCategories();
+        
+        return Result.success(categories);
+    }
+    
+    /**
      * 转换Scenario为ScenarioDto
      */
     private ScenarioDto convertToScenarioDto(Scenario scenario) {

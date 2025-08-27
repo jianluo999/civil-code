@@ -1,0 +1,27 @@
+// 示例：在Vue组件中使用现代Sass语法
+// 使用@use导入样式模块，并指定命名空间
+@use 'src/styles/_index' as styles;
+
+// 使用示例
+.example-component {
+  // 使用变量
+  color: var(--justice-primary);
+  
+  // 使用mixins
+  .button {
+    @include styles.button-style();
+  }
+  
+  .card {
+    @include styles.card-style();
+  }
+  
+  .text {
+    @include styles.text-ellipsis(2);
+  }
+  
+  // 响应式设计
+  @include styles.respond-to('tablet') {
+    padding: 20px;
+  }
+}

@@ -10,6 +10,15 @@ import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
  * 在这里，每一个请求都将接受正义的审判
  */
 @SpringBootApplication(scanBasePackages = {"com.civilcode.gateway", "com.civilcode.common"})
+@org.springframework.context.annotation.ComponentScan(
+    basePackages = {"com.civilcode.gateway", "com.civilcode.common"},
+    excludeFilters = {
+        @org.springframework.context.annotation.ComponentScan.Filter(
+            type = org.springframework.context.annotation.FilterType.ASSIGNABLE_TYPE,
+            classes = {com.civilcode.common.exception.GlobalExceptionHandler.class}
+        )
+    }
+)
 @EnableDiscoveryClient
 public class GatewayApplication {
     

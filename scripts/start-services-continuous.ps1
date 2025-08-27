@@ -34,6 +34,19 @@ foreach ($service in $services) {
     # 使用Maven启动服务并保持运行
     Start-Process -FilePath "mvn" -ArgumentList "spring-boot:run" -WorkingDirectory $service.Path -NoNewWindow -RedirectStandardOutput $service.Log -RedirectStandardError "$logDir\$($service.Name.Replace(' ', ''))-error.log"
     Start-Sleep -Seconds 5
+    
+    # 验证服务是否启动成功
+    $serviceUrl = "http://localhost:$($service.Port)/actuator/health"
+    try {
+        $response = Invoke-WebRequest -Uri $serviceUrl -Method GET -TimeoutSec 10
+        if ($response.StatusCode -eq 200) {
+            Write-Host "  -> $($service.Name) 启动成功" -ForegroundColor Green
+        } else {
+            Write-Host "  -> $($service.Name) 启动可能存在问题，请检查日志" -ForegroundColor Red
+        }
+    } catch {
+        Write-Host "  -> $($service.Name) 启动可能存在问题，请检查日志" -ForegroundColor Red
+    }
 }
 
 # 启动前端服务器

@@ -1,5 +1,5 @@
 // 全局样式入口文件
-@import './mixins.scss';
+@use './mixins.scss' as mixins;
 
 // 重置样式
 * {
@@ -38,7 +38,7 @@ input, textarea, select {
 
 // 滚动条样式
 html {
-  @include custom-scrollbar();
+  @include mixins.custom-scrollbar();
 }
 
 // 工具类
@@ -53,7 +53,7 @@ html {
 }
 
 .flex-center {
-  @include flex-center;
+  @include mixins.flex-center;
 }
 
 .sr-only {

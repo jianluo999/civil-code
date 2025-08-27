@@ -200,6 +200,14 @@ export class CaseApi {
   }
   
   /**
+   * 获取案例分类统计
+   * 如查看案例库的分类分布
+   */
+  static getCategories(): Promise<ApiResponse<CaseCategoryStatsDto[]>> {
+    return request.get('/cases/categories')
+  }
+  
+  /**
    * 创建新案例
    * 如录入新的法律案例
    */

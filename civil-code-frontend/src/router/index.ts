@@ -186,6 +186,16 @@ const routes: RouteRecordRaw[] = [
       description: '法律虚拟城市的创建与管理'
     }
   },
+  // 3D虚拟城市展示
+  {
+    path: '/virtual-city-3d',
+    name: 'VirtualCity3D',
+    component: () => import('@/views/VirtualCity3D.vue'),
+    meta: {
+      title: '3D虚拟法律城市',
+      description: '沉浸式3D虚拟城市法律体验'
+    }
+  },
   // 404页面 - 如法律空白般需要填补
   {
     path: '/:pathMatch(.*)*',

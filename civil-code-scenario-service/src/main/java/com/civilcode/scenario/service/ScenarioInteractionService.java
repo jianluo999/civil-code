@@ -96,4 +96,10 @@ public interface ScenarioInteractionService {
      * 如查看用户的场景学习统计数据
      */
     Map<String, Object> getUserScenarioStatistics(String userId);
+    
+    /**
+     * 获取场景分类统计
+     * 如查看各类场景的数量统计
+     */
+    List<Map<String, Object>> getScenarioCategories();
 }

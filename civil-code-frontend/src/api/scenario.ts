@@ -75,6 +75,18 @@ export interface ChoiceResponseDto {
   nextChoices?: ScenarioChoiceDto[]
 }
 
+// 场景分类DTO
+export interface ScenarioCategoryDto {
+  code: string
+  name: string
+  description?: string
+  icon?: string
+  color?: string
+  parentCode?: string
+  sortOrder: number
+  scenarioCount: number
+}
+
 export interface ScenarioStateDto {
   sessionId: string
   currentState: string
@@ -127,6 +139,14 @@ export class ScenarioApi {
    */
   static getScenarioDetail(scenarioId: number): Promise<ApiResponse<ScenarioDto>> {
     return request.get(`/scenarios/${scenarioId}`)
+  }
+  
+  /**
+   * 获取场景分类统计
+   * 如查看场景库的分类分布
+   */
+  static getCategories(): Promise<ApiResponse<ScenarioCategoryDto[]>> {
+    return request.get('/scenarios/categories')
   }
   
   /**

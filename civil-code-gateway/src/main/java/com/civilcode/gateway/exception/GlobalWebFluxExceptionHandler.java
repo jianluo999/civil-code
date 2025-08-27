@@ -50,7 +50,7 @@ public class GlobalWebFluxExceptionHandler implements ErrorWebExceptionHandler {
             message = "系统状态异常";
         } else if (ex instanceof RuntimeException) {
             status = HttpStatus.INTERNAL_SERVER_ERROR;
-            message = "系统运行异常";
+            message = "系统运行异常: " + ex.getMessage();
         }
         
         response.setStatusCode(status);
