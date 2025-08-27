@@ -39,8 +39,6 @@ public interface LegalCaseRepository extends JpaRepository<LegalCase, Long> {
     List<LegalCase> findByCategory(String category);
     
     /**
-    
-    /**
      * 根据难度等级查找案例列表
      * 如按学习难度筛选适合的案例
      */
@@ -53,7 +51,6 @@ public interface LegalCaseRepository extends JpaRepository<LegalCase, Long> {
     @Query("SELECT c FROM LegalCase c ORDER BY c.judgmentDate DESC")
     List<LegalCase> findAllPublishedCases();
     
-    /**
     /**
      * 查找推荐的案例（按浏览量排序）
      * 如查找精品典型案例

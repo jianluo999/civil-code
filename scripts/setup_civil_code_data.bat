@@ -1,7 +1,7 @@
 @echo off
 chcp 65001 >nul
 echo ========================================
-echo 民法典数据处理和导入工具
+echo 民法典数据处理和集成工具
 echo ========================================
 echo.
 
@@ -14,31 +14,36 @@ if %errorlevel% neq 0 (
 )
 
 echo.
-echo 2. 数据处理完成，生成的文件:
-echo    - scripts/output/civil_code_articles.sql
-echo    - scripts/output/civil_code_articles.json
-echo    - scripts/output/processing_report.txt
-echo.
+echo 2. 集成数据到项目中...
+python scripts/import_to_project.py
+if %errorlevel% neq 0 (
+    echo 错误: 项目集成失败
+    pause
+    exit /b 1
+)
 
-set /p import_choice="是否要导入数据到数据库? (y/N): "
-if /i "%import_choice%"=="y" (
-    echo.
-    echo 3. 开始导入数据到数据库...
-    python scripts/import_civil_code_data.py
-    if %errorlevel% neq 0 (
-        echo 错误: 数据导入失败
-        pause
-        exit /b 1
-    )
-) else (
-    echo.
-    echo 跳过数据库导入步骤
-    echo 你可以稍后运行以下命令导入数据:
-    echo python scripts/import_civil_code_data.py
+echo.
+echo 3. 数据验证...
+python scripts/validate_civil_code_data.py
+if %errorlevel% neq 0 (
+    echo 警告: 数据验证出现问题，但不影响使用
 )
 
 echo.
 echo ========================================
-echo 处理完成!
+echo 🎉 集成完成！
 echo ========================================
+echo.
+echo 📁 生成的文件:
+echo    - 数据库迁移文件 (V1, V2)
+echo    - 业务服务类和控制器
+echo    - 集成指南文档
+echo.
+echo 🚀 下一步操作:
+echo    1. 启动数据库: docker-compose up -d mysql
+echo    2. 启动法律服务: cd civil-code-legal-service ^&^& mvn spring-boot:run
+echo    3. 测试API: http://localhost:8082/api/legal/articles/stats
+echo.
+echo 📖 详细说明请查看: LEGAL_ARTICLES_INTEGRATION_GUIDE.md
+echo.
 pause

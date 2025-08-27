@@ -564,29 +564,50 @@ const handleKeyUp = (event: KeyboardEvent) => {
 }
 
 const updatePlayerMovement = () => {
-  if (!player) return
+  if (!player || !camera) return
   
   const moveSpeed = 0.3
   let moved = false
   
+  // 获取相机的方向向量
+  const direction = new THREE.Vector3()
+  camera.getWorldDirection(direction)
+  direction.y = 0 // 忽略Y轴，保持水平移动
+  direction.normalize()
+  
+  // 计算右方向向量
+  const right = new THREE.Vector3()
+  right.crossVectors(direction, new THREE.Vector3(0, 1, 0))
+  right.normalize()
+  
+  // 根据相机方向计算移动
+  const movement = new THREE.Vector3()
+  
   if (keys.w) {
-    player.position.z -= moveSpeed
+    // 向前移动（相机朝向）
+    movement.add(direction.clone().multiplyScalar(moveSpeed))
     moved = true
   }
   if (keys.s) {
-    player.position.z += moveSpeed
+    // 向后移动（相机反向）
+    movement.add(direction.clone().multiplyScalar(-moveSpeed))
     moved = true
   }
   if (keys.a) {
-    player.position.x -= moveSpeed
+    // 向左移动（相机左侧）
+    movement.add(right.clone().multiplyScalar(-moveSpeed))
     moved = true
   }
   if (keys.d) {
-    player.position.x += moveSpeed
+    // 向右移动（相机右侧）
+    movement.add(right.clone().multiplyScalar(moveSpeed))
     moved = true
   }
   
   if (moved) {
+    // 应用移动
+    player.position.add(movement)
+    
     // 限制移动范围
     player.position.x = Math.max(-40, Math.min(40, player.position.x))
     player.position.z = Math.max(-40, Math.min(40, player.position.z))

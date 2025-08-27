@@ -1,0 +1,31 @@
+民法典数据集成测试报告
+生成时间: 2025-08-27 08:54:55
+
+=== 文件检查结果 ===
+✅ 存在 V1__Create_legal_articles_table.sql
+✅ 存在 V2__Insert_civil_code_articles.sql
+✅ 存在 LegalArticleService.java
+✅ 存在 LegalArticleRepository.java
+✅ 存在 LegalArticleController.java
+✅ 存在 LEGAL_ARTICLES_INTEGRATION_GUIDE.md
+
+=== API测试结果 ===
+❌ 统计信息 - 未知错误
+❌ 分页查询 - 未知错误
+❌ 推荐法条 - 未知错误
+❌ 分类查询 - 未知错误
+❌ 搜索功能 - 未知错误
+
+=== 总体结果 ===
+❌ 集成测试失败，请检查上述问题。
+
+=== 下一步操作 ===
+1. 如果服务未启动，请运行:
+   docker-compose up -d mysql
+   cd civil-code-legal-service && mvn spring-boot:run
+
+2. 测试API接口:
+   curl http://localhost:8082/api/legal/articles/stats
+
+3. 查看集成指南:
+   LEGAL_ARTICLES_INTEGRATION_GUIDE.md
