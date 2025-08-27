@@ -73,8 +73,8 @@
 
 1. **克隆项目**
 ```bash
-git clone https://github.com/your-org/civil-code-game.git
-cd civil-code-game
+git clone https://github.com/jianluo999/civil-code.git
+cd civil-code
 ```
 
 2. **启动基础服务**
@@ -117,6 +117,9 @@ mvn spring-boot:run
 # 使用PowerShell脚本启动所有服务
 cd scripts
 ./start-all-services.ps1
+
+# 或使用简化版启动脚本
+./simple-start.ps1
 ```
 
 #### Windows命令行用户
@@ -124,21 +127,36 @@ cd scripts
 # 使用批处理脚本启动所有服务
 cd scripts
 start-all-services.bat
+
+# 或使用固定端口版本启动脚本
+start-services-fixed.ps1
 ```
+
+### 服务状态验证
+启动脚本会自动验证各服务状态，确保以下服务正常运行：
+- 网关服务 (端口8080)
+- 用户服务 (端口8082)
+- 场景服务 (端口8083)
+- 法律服务 (端口8085)
+- 前端开发服务器 (端口3001)
+
+启动成功后，您可以：
+1. 通过 http://localhost:3001/ 访问前端应用
+2. 使用工具面板上的预览按钮直接打开应用界面
 
 ### 服务端口说明
 | 服务名称 | 端口 | 访问路径 |
 |---------|------|---------|
 | API网关服务 | 8080 | http://localhost:8080 |
-| 用户服务 | 8081 | http://localhost:8081 |
-| 场景服务 | 8082 | http://localhost:8082 |
+| 用户服务 | 8082 | http://localhost:8082 |
+| 场景服务 | 8083 | http://localhost:8083 |
 | 案例服务 | 8087 | http://localhost:8087 |
 | 学习服务 | 8086 | http://localhost:8086 |
 | 法律服务 | 8085 | http://localhost:8085 |
-| 前端开发服务器 | 3000 | http://localhost:3000 |
+| 前端开发服务器 | 3001 | http://localhost:3001 |
 
 5. **访问应用**
-- **前端界面**: http://localhost:8080
+- **前端界面**: http://localhost:3001
 - **API文档**: http://localhost:8080/doc.html
 - **Nacos控制台**: http://localhost:8848/nacos
 - **监控面板**: http://localhost:3000
@@ -220,8 +238,8 @@ start-all-services.bat
 
 ## 📞 联系我们
 
-- **项目主页**: https://github.com/your-org/civil-code-game
-- **问题反馈**: https://github.com/your-org/civil-code-game/issues
+- **项目主页**: https://github.com/jianluo999/civil-code
+- **问题反馈**: https://github.com/jianluo999/civil-code/issues
 - **邮箱**: civilcode@example.com
 - **微信群**: 扫描二维码加入讨论
 
