@@ -25,51 +25,6 @@
               <span class="btn-icon">⚖️</span>
               诉讼模拟
             </router-link>
-          <div class="hero-actions">
-            <router-link to="/virtual-city-3d" class="btn btn-primary">
-              <span class="btn-icon">🏙️</span>
-              进入3D虚拟城市
-            </router-link>
-            <router-link to="/legal-aesthetics" class="btn btn-secondary">
-              <span class="btn-icon">🎨</span>
-              体验法律美学
-            </router-link>
-            <router-link to="/litigation-simulation" class="btn btn-tertiary">
-              <span class="btn-icon">⚖️</span>
-              诉讼模拟
-            </router-link>
-            <button @click="testBubble" class="btn btn-debug">
-              <span class="btn-icon">🫧</span>
-              测试气泡 ({{ articlesCache.length }})
-            </button>
-          </div>
-<template>
-  <div class="home-page">
-    <!-- 英雄区域 -->
-    <section class="hero-section">
-      <div class="hero-container">
-        <div class="hero-content">
-          <h1 class="hero-title">
-            <span class="title-line">民法典生活游戏</span>
-            <span class="title-subtitle">让法律如诗般美丽，如歌般动听</span>
-          </h1>
-          <p class="hero-description">
-            在虚拟城市中体验真实的法律生活，通过游戏化的方式学习民法典知识，
-            感受法律与生活的紧密联系，领悟正义与美学的完美融合。
-          </p>
-          <div class="hero-actions">
-            <router-link to="/virtual-city-3d" class="btn btn-primary">
-              <span class="btn-icon">🏙️</span>
-              进入3D虚拟城市
-            </router-link>
-            <router-link to="/legal-aesthetics" class="btn btn-secondary">
-              <span class="btn-icon">🎨</span>
-              体验法律美学
-            </router-link>
-            <router-link to="/litigation-simulation" class="btn btn-tertiary">
-              <span class="btn-icon">⚖️</span>
-              诉讼模拟
-            </router-link>
             <button @click="testBubble" class="btn btn-debug">
               <span class="btn-icon">🫧</span>
               测试气泡 ({{ articlesCache.length }})
