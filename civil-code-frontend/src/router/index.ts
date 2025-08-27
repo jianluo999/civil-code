@@ -13,6 +13,34 @@ const routes: RouteRecordRaw[] = [
     }
   },
   {
+    path: '/project-home',
+    name: 'ProjectHome',
+    beforeEnter() {
+      // 直接跳转到项目主页
+      window.open('/index.html', '_blank')
+      return false
+    },
+    component: () => import('@/views/Home.vue'),
+    meta: {
+      title: '项目主页',
+      description: '民法典学习项目总览'
+    }
+  },
+  {
+    path: '/standalone',
+    name: 'Standalone',
+    beforeEnter() {
+      // 直接跳转到单机学习系统
+      window.open('/civil-code-standalone/index.html', '_blank')
+      return false
+    },
+    component: () => import('@/views/Home.vue'),
+    meta: {
+      title: '民法典单机学习系统',
+      description: '完全封闭的民法典学习系统'
+    }
+  },
+  {
     path: '/service-dashboard',
     name: 'ServiceDashboard',
     component: () => import('@/views/ServiceDashboard.vue'),

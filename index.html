@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>民法典学习项目 - 主页</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .quick-access {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .quick-access h2 {
+            color: #4a5568;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .quick-access h2::before {
+            content: "⚡";
+            margin-right: 8px;
+            font-size: 1.2em;
+        }
+
+        .learning-system {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .learning-system h2 {
+            color: #4a5568;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .learning-system h2::before {
+            content: "⚖️";
+            margin-right: 8px;
+            font-size: 1.2em;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            margin: 8px 8px 8px 0;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #4CAF50, #45a049);
+            font-size: 1.1rem;
+            padding: 15px 30px;
+        }
+
+        .btn-secondary {
+            background: linear-gradient(45deg, #2196F3, #1976D2);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #667eea;
+            color: #667eea;
+        }
+
+        .btn-outline:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .project-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .project-card h3 {
+            color: #4a5568;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .project-card p {
+            color: #666;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .status.running {
+            background: #e8f5e8;
+            color: #2e7d32;
+        }
+
+        .status.development {
+            background: #fff3e0;
+            color: #f57c00;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .main-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .btn {
+                display: block;
+                margin: 8px 0;
+                text-align: center;
+            }
+
+            .project-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .quick-access, .learning-system {
+                padding: 20px;
+            }
+
+            .btn {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+            }
+
+            .btn-primary {
+                padding: 12px 24px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏛️ 民法典学习项目</h1>
+            <p>完整的民法典学习与案例分析系统</p>
+        </div>
+
+        <div class="main-grid">
+            <div class="quick-access">
+                <h2>快速访问</h2>
+                <a href="civil-code-standalone/index.html" class="btn btn-primary">
+                    📚 启动民法典学习系统
+                </a>
+                <a href="civil-code-frontend/index.html" class="btn btn-secondary">
+                    🌐 前端应用
+                </a>
+                <a href="civil-code-mobile/index.html" class="btn btn-secondary">
+                    📱 移动端应用
+                </a>
+                <a href="README.md" class="btn btn-outline">
+                    📖 项目文档
+                </a>
+            </div>
+
+            <div class="learning-system">
+                <h2>民法典单机学习系统</h2>
+                <p style="color: #666; margin-bottom: 20px; line-height: 1.6;">
+                    🎯 <strong>完全封闭的单机学习系统</strong><br>
+                    ✅ 无需服务器、数据库或网络连接<br>
+                    ✅ 1260个法条完整收录<br>
+                    ✅ 智能搜索、随机学习、测试练习<br>
+                    ✅ 学习进度跟踪、收藏笔记功能<br>
+                    ✅ 响应式设计，支持各种设备
+                </p>
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <a href="civil-code-standalone/index.html" class="btn btn-primary">
+                        🚀 立即开始学习
+                    </a>
+                    <a href="civil-code-standalone/README.md" class="btn btn-outline">
+                        📋 使用说明
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="project-grid">
+            <div class="project-card">
+                <h3>🏛️ 民法典单机学习系统</h3>
+                <p>完全封闭的单机学习系统，专注于民法典条文学习，包含搜索、测试、进度跟踪等功能。</p>
+                <span class="status running">已完成</span>
+            </div>
+
+            <div class="project-card">
+                <h3>🌐 Web前端应用</h3>
+                <p>基于Vue.js的现代化Web应用，提供完整的民法典学习和案例分析功能。</p>
+                <span class="status development">开发中</span>
+            </div>
+
+            <div class="project-card">
+                <h3>📱 移动端应用</h3>
+                <p>响应式移动端界面，优化触屏操作体验，随时随地学习民法典。</p>
+                <span class="status development">开发中</span>
+            </div>
+
+            <div class="project-card">
+                <h3>⚖️ 案例服务</h3>
+                <p>提供真实案例分析，结合法条学习，增强实践理解能力。</p>
+                <span class="status development">开发中</span>
+            </div>
+
+            <div class="project-card">
+                <h3>🎓 学习服务</h3>
+                <p>智能学习推荐系统，个性化学习路径，提升学习效率。</p>
+                <span class="status development">开发中</span>
+            </div>
+
+            <div class="project-card">
+                <h3>👤 用户服务</h3>
+                <p>用户管理、学习记录、成就系统等个性化功能支持。</p>
+                <span class="status development">开发中</span>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>© 2025 民法典学习项目 | 专注法律教育，助力法治建设</p>
+        </div>
+    </div>
+
+    <script>
+        // 添加一些交互效果
+        document.addEventListener('DOMContentLoaded', function() {
+            // 为按钮添加点击效果
+            const buttons = document.querySelectorAll('.btn');
+            buttons.forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    // 创建点击波纹效果
+                    const ripple = document.createElement('span');
+                    const rect = this.getBoundingClientRect();
+                    const size = Math.max(rect.width, rect.height);
+                    const x = e.clientX - rect.left - size / 2;
+                    const y = e.clientY - rect.top - size / 2;
+                    
+                    ripple.style.cssText = `
+                        position: absolute;
+                        width: ${size}px;
+                        height: ${size}px;
+                        left: ${x}px;
+                        top: ${y}px;
+                        background: rgba(255,255,255,0.3);
+                        border-radius: 50%;
+                        transform: scale(0);
+                        animation: ripple 0.6s ease-out;
+                        pointer-events: none;
+                    `;
+                    
+                    this.style.position = 'relative';
+                    this.style.overflow = 'hidden';
+                    this.appendChild(ripple);
+                    
+                    setTimeout(() => ripple.remove(), 600);
+                });
+            });
+
+            // 添加CSS动画
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes ripple {
+                    to {
+                        transform: scale(2);
+                        opacity: 0;
+                    }
+                }
+                
+                .project-card {
+                    animation: fadeInUp 0.6s ease-out;
+                }
+                
+                @keyframes fadeInUp {
+                    from {
+                        opacity: 0;
+                        transform: translateY(30px);
+                    }
+                    to {
+                        opacity: 1;
+                        transform: translateY(0);
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+        });
+    </script>
+</body>
+</html>

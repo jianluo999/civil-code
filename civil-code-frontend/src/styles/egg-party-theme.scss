@@ -1,0 +1,344 @@
+// 蛋仔派对风格主题变量
+:root {
+  // 主色调 - 蛋仔风格的鲜艳色彩
+  --egg-primary: #FF6B9D;
+  --egg-primary-light: #FFB3D1;
+  --egg-primary-dark: #E55A8A;
+  
+  --egg-secondary: #4ECDC4;
+  --egg-secondary-light: #7EDDD6;
+  --egg-secondary-dark: #3BB5AD;
+  
+  --egg-accent: #FFE66D;
+  --egg-accent-light: #FFF2A3;
+  --egg-accent-dark: #E6CF5C;
+  
+  // 蛋仔角色色彩
+  --egg-blue: #6C5CE7;
+  --egg-green: #00B894;
+  --egg-orange: #FD79A8;
+  --egg-purple: #A29BFE;
+  --egg-yellow: #FDCB6E;
+  --egg-red: #E84393;
+  
+  // 背景色
+  --egg-bg-primary: #F8F9FF;
+  --egg-bg-secondary: #E8F4FD;
+  --egg-bg-card: #FFFFFF;
+  --egg-bg-overlay: rgba(255, 255, 255, 0.95);
+  
+  // 文字色彩
+  --egg-text-primary: #2D3436;
+  --egg-text-secondary: #636E72;
+  --egg-text-light: #B2BEC3;
+  --egg-text-white: #FFFFFF;
+  
+  // 阴影 - 柔和的蛋仔风格阴影
+  --egg-shadow-sm: 0 2px 8px rgba(108, 92, 231, 0.1);
+  --egg-shadow-md: 0 4px 16px rgba(108, 92, 231, 0.15);
+  --egg-shadow-lg: 0 8px 32px rgba(108, 92, 231, 0.2);
+  --egg-shadow-xl: 0 16px 48px rgba(108, 92, 231, 0.25);
+  
+  // 圆角 - 蛋仔风格的圆润边角
+  --egg-radius-sm: 12px;
+  --egg-radius-md: 16px;
+  --egg-radius-lg: 24px;
+  --egg-radius-xl: 32px;
+  --egg-radius-full: 50px;
+  
+  // 间距
+  --egg-space-xs: 4px;
+  --egg-space-sm: 8px;
+  --egg-space-md: 16px;
+  --egg-space-lg: 24px;
+  --egg-space-xl: 32px;
+  --egg-space-2xl: 48px;
+  
+  // 字体大小
+  --egg-text-xs: 12px;
+  --egg-text-sm: 14px;
+  --egg-text-base: 16px;
+  --egg-text-lg: 18px;
+  --egg-text-xl: 20px;
+  --egg-text-2xl: 24px;
+  --egg-text-3xl: 32px;
+  --egg-text-4xl: 40px;
+  
+  // 动画时长
+  --egg-duration-fast: 0.15s;
+  --egg-duration-normal: 0.3s;
+  --egg-duration-slow: 0.5s;
+  
+  // 渐变背景
+  --egg-gradient-primary: linear-gradient(135deg, var(--egg-primary) 0%, var(--egg-secondary) 100%);
+  --egg-gradient-secondary: linear-gradient(135deg, var(--egg-accent) 0%, var(--egg-orange) 100%);
+  --egg-gradient-rainbow: linear-gradient(135deg, 
+    var(--egg-red) 0%, 
+    var(--egg-orange) 20%, 
+    var(--egg-yellow) 40%, 
+    var(--egg-green) 60%, 
+    var(--egg-blue) 80%, 
+    var(--egg-purple) 100%);
+}
+
+// 蛋仔风格基础样式
+.egg-style {
+  font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  
+  // 蛋仔按钮
+  .egg-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--egg-space-md) var(--egg-space-lg);
+    border: none;
+    border-radius: var(--egg-radius-full);
+    font-size: var(--egg-text-base);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--egg-duration-normal) cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: var(--egg-shadow-md);
+    position: relative;
+    overflow: hidden;
+    
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(45deg, rgba(255, 255, 255, 0.3) 0%, transparent 100%);
+      opacity: 0;
+      transition: opacity var(--egg-duration-fast);
+    }
+    
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--egg-shadow-lg);
+      
+      &::before {
+        opacity: 1;
+      }
+    }
+    
+    &:active {
+      transform: translateY(0);
+      box-shadow: var(--egg-shadow-sm);
+    }
+    
+    // 按钮变体
+    &.primary {
+      background: var(--egg-gradient-primary);
+      color: var(--egg-text-white);
+    }
+    
+    &.secondary {
+      background: var(--egg-gradient-secondary);
+      color: var(--egg-text-white);
+    }
+    
+    &.outline {
+      background: transparent;
+      border: 2px solid var(--egg-primary);
+      color: var(--egg-primary);
+      
+      &:hover {
+        background: var(--egg-primary);
+        color: var(--egg-text-white);
+      }
+    }
+  }
+  
+  // 蛋仔卡片
+  .egg-card {
+    background: var(--egg-bg-card);
+    border-radius: var(--egg-radius-lg);
+    box-shadow: var(--egg-shadow-md);
+    padding: var(--egg-space-xl);
+    transition: all var(--egg-duration-normal) ease;
+    position: relative;
+    overflow: hidden;
+    
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--egg-gradient-rainbow);
+    }
+    
+    &:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--egg-shadow-xl);
+    }
+  }
+  
+  // 蛋仔输入框
+  .egg-input {
+    width: 100%;
+    padding: var(--egg-space-md) var(--egg-space-lg);
+    border: 2px solid var(--egg-secondary-light);
+    border-radius: var(--egg-radius-full);
+    font-size: var(--egg-text-base);
+    background: var(--egg-bg-card);
+    transition: all var(--egg-duration-normal) ease;
+    
+    &:focus {
+      outline: none;
+      border-color: var(--egg-primary);
+      box-shadow: 0 0 0 4px rgba(255, 107, 157, 0.2);
+    }
+  }
+  
+  // 蛋仔头像
+  .egg-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--egg-gradient-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--egg-text-white);
+    font-weight: 600;
+    box-shadow: var(--egg-shadow-md);
+    position: relative;
+    
+    &::after {
+      content: '';
+      position: absolute;
+      top: -2px;
+      left: -2px;
+      right: -2px;
+      bottom: -2px;
+      border-radius: 50%;
+      background: var(--egg-gradient-rainbow);
+      z-index: -1;
+      opacity: 0;
+      transition: opacity var(--egg-duration-normal);
+    }
+    
+    &:hover::after {
+      opacity: 1;
+    }
+  }
+  
+  // 蛋仔标签
+  .egg-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: var(--egg-space-xs) var(--egg-space-md);
+    background: var(--egg-accent-light);
+    color: var(--egg-text-primary);
+    border-radius: var(--egg-radius-full);
+    font-size: var(--egg-text-sm);
+    font-weight: 500;
+    
+    &.primary { background: var(--egg-primary-light); color: var(--egg-text-white); }
+    &.secondary { background: var(--egg-secondary-light); color: var(--egg-text-white); }
+    &.success { background: var(--egg-green); color: var(--egg-text-white); }
+    &.warning { background: var(--egg-yellow); color: var(--egg-text-primary); }
+    &.danger { background: var(--egg-red); color: var(--egg-text-white); }
+  }
+  
+  // 蛋仔进度条
+  .egg-progress {
+    width: 100%;
+    height: 12px;
+    background: var(--egg-bg-secondary);
+    border-radius: var(--egg-radius-full);
+    overflow: hidden;
+    position: relative;
+    
+    .progress-bar {
+      height: 100%;
+      background: var(--egg-gradient-primary);
+      border-radius: var(--egg-radius-full);
+      transition: width var(--egg-duration-slow) ease;
+      position: relative;
+      
+      &::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(90deg, 
+          transparent 0%, 
+          rgba(255, 255, 255, 0.4) 50%, 
+          transparent 100%);
+        animation: shimmer 2s infinite;
+      }
+    }
+  }
+  
+  @keyframes shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+  }
+}
+
+// 蛋仔风格动画
+@keyframes eggBounce {
+  0%, 20%, 53%, 80%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  40%, 43% {
+    transform: translate3d(0, -8px, 0);
+  }
+  70% {
+    transform: translate3d(0, -4px, 0);
+  }
+  90% {
+    transform: translate3d(0, -2px, 0);
+  }
+}
+
+@keyframes eggWobble {
+  0% { transform: rotate(0deg); }
+  15% { transform: rotate(-5deg); }
+  30% { transform: rotate(3deg); }
+  45% { transform: rotate(-3deg); }
+  60% { transform: rotate(2deg); }
+  75% { transform: rotate(-1deg); }
+  100% { transform: rotate(0deg); }
+}
+
+@keyframes eggPulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+.egg-bounce { animation: eggBounce 1s ease infinite; }
+.egg-wobble { animation: eggWobble 1s ease-in-out; }
+.egg-pulse { animation: eggPulse 2s ease-in-out infinite; }
+
+// 蛋仔风格布局
+.egg-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--egg-space-lg);
+}
+
+.egg-grid {
+  display: grid;
+  gap: var(--egg-space-lg);
+  
+  &.cols-2 { grid-template-columns: repeat(2, 1fr); }
+  &.cols-3 { grid-template-columns: repeat(3, 1fr); }
+  &.cols-4 { grid-template-columns: repeat(4, 1fr); }
+}
+
+.egg-flex {
+  display: flex;
+  
+  &.center { align-items: center; justify-content: center; }
+  &.between { justify-content: space-between; }
+  &.around { justify-content: space-around; }
+  &.column { flex-direction: column; }
+}

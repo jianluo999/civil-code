@@ -76,10 +76,27 @@ spring:
                 key-resolver: "#{@userKeyResolver}"  # 指定使用用户限流键解析器
         
         # 场景服务路由 - 如生活场景的法律通道
-        - id: scenario-service
+        - id: scenario-service-1
           uri: lb://civil-code-scenario-service
           predicates:
             - Path=/api/scenarios/**
+          filters:
+            - StripPrefix=2
+            - name: CircuitBreaker
+              args:
+                name: scenario-service-cb
+                fallbackUri: forward:/fallback/scenario
+            - name: RequestRateLimiter
+              args:
+                redis-rate-limiter.replenishRate: 20
+                redis-rate-limiter.burstCapacity: 40
+                key-resolver: "#{@ipKeyResolver}"  # 指定使用IP限流键解析器
+        
+        # 场景服务路由2 - 兼容不同路径
+        - id: scenario-service-2
+          uri: lb://civil-code-scenario-service
+          predicates:
+            - Path=/api/scenario/**
           filters:
             - StripPrefix=2
             - name: CircuitBreaker

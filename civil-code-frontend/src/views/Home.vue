@@ -21,9 +21,9 @@
               <span class="btn-icon">🎨</span>
               体验法律美学
             </router-link>
-            <router-link to="/service-dashboard" class="btn btn-tertiary">
-              <span class="btn-icon">⚙️</span>
-              服务管理
+            <router-link to="/litigation-simulation" class="btn btn-tertiary">
+              <span class="btn-icon">⚖️</span>
+              诉讼模拟
             </router-link>
           </div>
         </div>
@@ -80,6 +80,10 @@
             <router-link to="/register" class="quick-access-item">
               <span class="quick-icon">📝</span>
               <span class="quick-text">用户注册</span>
+            </router-link>
+            <router-link to="/litigation-simulation" class="quick-access-item">
+              <span class="quick-icon">⚖️</span>
+              <span class="quick-text">诉讼模拟</span>
             </router-link>
             <router-link to="/api-test" class="quick-access-item">
               <span class="quick-icon">🔧</span>
@@ -180,7 +184,7 @@ const mainFeatures = ref([
     id: 8,
     icon: '⚖️',
     title: '诉讼流程模拟',
-    description: '完整体验从起诉到执行的诉讼全流程，学习程序正义的精髓。',
+    description: '完整体验从起诉到执行的诉讼全流程，学习程序正义的精髓。现已上线！',
     link: '/litigation-simulation'
   },
   {

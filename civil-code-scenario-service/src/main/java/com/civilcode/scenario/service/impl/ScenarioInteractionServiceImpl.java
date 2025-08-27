@@ -256,26 +256,63 @@ public class ScenarioInteractionServiceImpl implements ScenarioInteractionServic
     
     @Override
     public Page<ScenarioSessionDto> getUserScenarioSessions(String userId, Pageable pageable) {
-        // TODO: 实现用户场景会话查询
-        throw new RuntimeException("方法未实现");
+        log.info("获取用户场景会话: userId={}", userId);
+        
+        try {
+            Page<ScenarioSession> sessions = scenarioSessionRepository.findByUserIdOrderByCreatedAtDesc(userId, pageable);
+            return sessions.map(this::convertToSessionDto);
+        } catch (Exception e) {
+            log.error("获取用户场景会话失败: userId={}", userId, e);
+            throw new RuntimeException("获取用户场景会话失败", e);
+        }
     }
     
     @Override
     public List<ScenarioSessionDto> getUserActiveSessions(String userId) {
-        // TODO: 实现用户活跃会话查询
-        throw new RuntimeException("方法未实现");
+        log.info("获取用户活跃会话: userId={}", userId);
+        
+        try {
+            List<ScenarioSession> activeSessions = scenarioSessionRepository.findByUserIdAndSessionStatusIn(
+                userId, Arrays.asList(ScenarioSession.SessionStatus.ACTIVE, ScenarioSession.SessionStatus.PAUSED));
+            
+            return activeSessions.stream()
+                .map(this::convertToSessionDto)
+                .collect(Collectors.toList());
+        } catch (Exception e) {
+            log.error("获取用户活跃会话失败: userId={}", userId, e);
+            throw new RuntimeException("获取用户活跃会话失败", e);
+        }
     }
     
     @Override
     public ScenarioDto getScenarioDetails(String scenarioId) {
-        // TODO: 实现场景详情查询
-        throw new RuntimeException("方法未实现");
+        log.info("获取场景详情: scenarioId={}", scenarioId);
+        
+        try {
+            Scenario scenario = scenarioRepository.findById(scenarioId)
+                .orElseThrow(() -> new RuntimeException("场景不存在"));
+            
+            return convertToScenarioDto(scenario);
+        } catch (Exception e) {
+            log.error("获取场景详情失败: scenarioId={}", scenarioId, e);
+            throw new RuntimeException("获取场景详情失败", e);
+        }
     }
     
     @Override
     public List<ScenarioChoiceDto> getScenarioChoices(String scenarioId) {
-        // TODO: 实现场景选择查询
-        throw new RuntimeException("方法未实现");
+        log.info("获取场景选择: scenarioId={}", scenarioId);
+        
+        try {
+            List<ScenarioChoice> choices = scenarioChoiceRepository.findByScenarioIdOrderByChoiceOrder(scenarioId);
+            
+            return choices.stream()
+                .map(this::convertToChoiceDto)
+                .collect(Collectors.toList());
+        } catch (Exception e) {
+            log.error("获取场景选择失败: scenarioId={}", scenarioId, e);
+            throw new RuntimeException("获取场景选择失败", e);
+        }
     }
     
     @Override
@@ -303,26 +340,135 @@ public class ScenarioInteractionServiceImpl implements ScenarioInteractionServic
     
     @Override
     public Page<ScenarioDto> searchScenarios(String keyword, String category, String difficulty, Pageable pageable) {
-        // TODO: 实现场景搜索
-        throw new RuntimeException("方法未实现");
+        log.info("搜索场景: keyword={}, category={}, difficulty={}", keyword, category, difficulty);
+        
+        try {
+            Page<Scenario> scenarios;
+            
+            // 构建查询条件
+            if (keyword != null && !keyword.trim().isEmpty()) {
+                if (category != null && !category.trim().isEmpty()) {
+                    Scenario.ScenarioCategory scenarioCategory = Scenario.ScenarioCategory.valueOf(category.toUpperCase());
+                    scenarios = scenarioRepository.findByTitleContainingIgnoreCaseAndCategoryAndStatus(
+                        keyword, scenarioCategory, Scenario.ScenarioStatus.PUBLISHED, pageable);
+                } else {
+                    scenarios = scenarioRepository.findByTitleContainingIgnoreCaseAndStatus(
+                        keyword, Scenario.ScenarioStatus.PUBLISHED, pageable);
+                }
+            } else if (category != null && !category.trim().isEmpty()) {
+                Scenario.ScenarioCategory scenarioCategory = Scenario.ScenarioCategory.valueOf(category.toUpperCase());
+                scenarios = scenarioRepository.findByCategoryAndStatus(scenarioCategory, Scenario.ScenarioStatus.PUBLISHED, pageable);
+            } else {
+                scenarios = scenarioRepository.findByStatus(Scenario.ScenarioStatus.PUBLISHED, pageable);
+            }
+            
+            return scenarios.map(this::convertToScenarioDto);
+            
+        } catch (Exception e) {
+            log.error("搜索场景失败: keyword={}, category={}", keyword, category, e);
+            throw new RuntimeException("搜索场景失败", e);
+        }
     }
     
     @Override
     public List<ScenarioDto> getPopularScenarios(int limit, String period) {
-        // TODO: 实现热门场景查询
-        throw new RuntimeException("方法未实现");
+        log.info("获取热门场景: limit={}, period={}", limit, period);
+        
+        try {
+            // 简化实现：按创建时间倒序获取最新场景作为热门场景
+            Pageable pageable = PageRequest.of(0, limit);
+            Page<Scenario> scenarios = scenarioRepository.findByStatusOrderByCreatedAtDesc(
+                Scenario.ScenarioStatus.PUBLISHED, pageable);
+            
+            return scenarios.getContent().stream()
+                .map(this::convertToScenarioDto)
+                .collect(Collectors.toList());
+                
+        } catch (Exception e) {
+            log.error("获取热门场景失败: limit={}, period={}", limit, period, e);
+            throw new RuntimeException("获取热门场景失败", e);
+        }
     }
     
     @Override
     public Map<String, Object> getScenarioStatistics() {
-        // TODO: 实现场景统计
-        throw new RuntimeException("方法未实现");
+        log.info("获取场景统计信息");
+        
+        try {
+            Map<String, Object> statistics = new HashMap<>();
+            
+            // 总场景数
+            long totalScenarios = scenarioRepository.count();
+            statistics.put("totalScenarios", totalScenarios);
+            
+            // 已发布场景数
+            long publishedScenarios = scenarioRepository.countByStatus(Scenario.ScenarioStatus.PUBLISHED);
+            statistics.put("publishedScenarios", publishedScenarios);
+            
+            // 各分类场景数
+            Map<String, Long> categoryStats = new HashMap<>();
+            for (Scenario.ScenarioCategory category : Scenario.ScenarioCategory.values()) {
+                long count = scenarioRepository.countByCategory(category);
+                categoryStats.put(category.name(), count);
+            }
+            statistics.put("categoryStats", categoryStats);
+            
+            // 各难度场景数
+            Map<String, Long> difficultyStats = new HashMap<>();
+            for (Scenario.DifficultyLevel difficulty : Scenario.DifficultyLevel.values()) {
+                long count = scenarioRepository.countByDifficultyLevel(difficulty);
+                difficultyStats.put(difficulty.name(), count);
+            }
+            statistics.put("difficultyStats", difficultyStats);
+            
+            return statistics;
+            
+        } catch (Exception e) {
+            log.error("获取场景统计信息失败", e);
+            throw new RuntimeException("获取场景统计信息失败", e);
+        }
     }
     
     @Override
     public Map<String, Object> getUserScenarioStatistics(String userId) {
-        // TODO: 实现用户场景统计
-        throw new RuntimeException("方法未实现");
+        log.info("获取用户场景统计: userId={}", userId);
+        
+        try {
+            Map<String, Object> statistics = new HashMap<>();
+            
+            // 总参与场景数
+            long totalSessions = scenarioSessionRepository.countByUserId(userId);
+            statistics.put("totalSessions", totalSessions);
+            
+            // 已完成场景数
+            long completedSessions = scenarioSessionRepository.countByUserIdAndSessionStatus(
+                userId, ScenarioSession.SessionStatus.COMPLETED);
+            statistics.put("completedSessions", completedSessions);
+            
+            // 进行中场景数
+            long activeSessions = scenarioSessionRepository.countByUserIdAndSessionStatus(
+                userId, ScenarioSession.SessionStatus.ACTIVE);
+            statistics.put("activeSessions", activeSessions);
+            
+            // 暂停场景数
+            long pausedSessions = scenarioSessionRepository.countByUserIdAndSessionStatus(
+                userId, ScenarioSession.SessionStatus.PAUSED);
+            statistics.put("pausedSessions", pausedSessions);
+            
+            // 平均得分
+            Double averageScore = scenarioSessionRepository.getAverageScoreByUserId(userId);
+            statistics.put("averageScore", averageScore != null ? averageScore : 0.0);
+            
+            // 完成率
+            double completionRate = totalSessions > 0 ? (double) completedSessions / totalSessions * 100 : 0.0;
+            statistics.put("completionRate", completionRate);
+            
+            return statistics;
+            
+        } catch (Exception e) {
+            log.error("获取用户场景统计失败: userId={}", userId, e);
+            throw new RuntimeException("获取用户场景统计失败", e);
+        }
     }
     
     @Override
@@ -369,6 +515,24 @@ public class ScenarioInteractionServiceImpl implements ScenarioInteractionServic
         dto.setStatus(scenario.getStatus().name());
         dto.setCreatedAt(scenario.getCreatedAt());
         dto.setUpdatedAt(scenario.getUpdatedAt());
+        return dto;
+    }
+    
+    /**
+     * 转换为选择DTO
+     */
+    private ScenarioChoiceDto convertToChoiceDto(ScenarioChoice choice) {
+        ScenarioChoiceDto dto = new ScenarioChoiceDto();
+        dto.setId(choice.getId());
+        dto.setScenarioId(choice.getScenario().getId());
+        dto.setChoiceText(choice.getChoiceText());
+        dto.setChoiceOrder(choice.getChoiceOrder());
+        dto.setLegalBasis(choice.getLegalBasis());
+        dto.setConsequenceDescription(choice.getConsequenceDescription());
+        dto.setScoreImpact(choice.getWeight());
+        dto.setNextScenarioId(choice.getNextScenarioId());
+        dto.setCreatedAt(choice.getCreatedAt());
+        dto.setUpdatedAt(choice.getUpdatedAt());
         return dto;
     }
 }

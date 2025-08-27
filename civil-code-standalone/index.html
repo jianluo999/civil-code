@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>民法典单机学习系统</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- 顶部导航 -->
+        <header class="header">
+            <div class="header-content">
+                <h1><i class="fas fa-balance-scale"></i> 民法典学习系统</h1>
+                <div class="user-stats">
+                    <span class="stat">
+                        <i class="fas fa-book"></i>
+                        已学习: <span id="learned-count">0</span>/1260
+                    </span>
+                    <span class="stat">
+                        <i class="fas fa-trophy"></i>
+                        正确率: <span id="accuracy">0%</span>
+                    </span>
+                </div>
+            </div>
+        </header>
+
+        <!-- 主要内容区 -->
+        <main class="main-content">
+            <!-- 侧边栏 -->
+            <aside class="sidebar">
+                <div class="search-box">
+                    <input type="text" id="search-input" placeholder="搜索法条内容...">
+                    <button id="search-btn"><i class="fas fa-search"></i></button>
+                </div>
+                
+                <div class="chapter-list" id="chapter-list">
+                    <!-- 章节列表将通过JS动态生成 -->
+                </div>
+            </aside>
+
+            <!-- 内容区域 -->
+            <section class="content-area">
+                <!-- 学习模式选择 -->
+                <div class="mode-selector">
+                    <button class="mode-btn active" data-mode="browse">
+                        <i class="fas fa-book-open"></i> 浏览学习
+                    </button>
+                    <button class="mode-btn" data-mode="quiz">
+                        <i class="fas fa-question-circle"></i> 测试练习
+                    </button>
+                    <button class="mode-btn" data-mode="random">
+                        <i class="fas fa-random"></i> 随机学习
+                    </button>
+                </div>
+
+                <!-- 浏览模式 -->
+                <div id="browse-mode" class="mode-content active">
+                    <div class="article-display">
+                        <div class="article-header">
+                            <h2 id="article-title">选择章节开始学习</h2>
+                            <div class="article-actions">
+                                <button id="prev-article" class="nav-btn">
+                                    <i class="fas fa-chevron-left"></i> 上一条
+                                </button>
+                                <button id="next-article" class="nav-btn">
+                                    下一条 <i class="fas fa-chevron-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="article-content" id="article-content">
+                            <p class="welcome-text">
+                                欢迎使用民法典单机学习系统！<br>
+                                请从左侧选择章节开始学习，或使用搜索功能查找特定内容。
+                            </p>
+                        </div>
+                        <div class="article-footer">
+                            <button id="mark-learned" class="action-btn">
+                                <i class="fas fa-check"></i> 标记已学
+                            </button>
+                            <button id="add-note" class="action-btn">
+                                <i class="fas fa-sticky-note"></i> 添加笔记
+                            </button>
+                            <button id="bookmark" class="action-btn">
+                                <i class="fas fa-bookmark"></i> 收藏
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 测试模式 -->
+                <div id="quiz-mode" class="mode-content">
+                    <div class="quiz-container">
+                        <div class="quiz-header">
+                            <h3>法条测试</h3>
+                            <div class="quiz-progress">
+                                题目 <span id="current-question">1</span> / <span id="total-questions">10</span>
+                            </div>
+                        </div>
+                        <div class="quiz-content">
+                            <div class="question" id="question-text">
+                                <!-- 题目内容 -->
+                            </div>
+                            <div class="options" id="quiz-options">
+                                <!-- 选项 -->
+                            </div>
+                        </div>
+                        <div class="quiz-actions">
+                            <button id="submit-answer" class="action-btn">提交答案</button>
+                            <button id="next-question" class="action-btn" style="display:none;">下一题</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 随机学习模式 -->
+                <div id="random-mode" class="mode-content">
+                    <div class="random-container">
+                        <div class="random-header">
+                            <h3>随机学习</h3>
+                            <button id="random-article" class="action-btn">
+                                <i class="fas fa-dice"></i> 随机一条
+                            </button>
+                        </div>
+                        <div class="random-content" id="random-content">
+                            <!-- 随机法条内容 -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- 笔记弹窗 -->
+        <div id="note-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>添加学习笔记</h3>
+                    <button class="close-btn" id="close-note">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <textarea id="note-text" placeholder="在这里记录你的学习心得..."></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button id="save-note" class="action-btn">保存笔记</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -529,8 +529,8 @@ const getPostTypeText = (type: string) => {
 }
 
 // 获取帖子类型标签样式
-const getPostTypeTag = (type: string) => {
-  const tagMap: Record<string, string> = {
+const getPostTypeTag = (type: string): 'primary' | 'success' | 'warning' | 'info' | 'danger' => {
+  const tagMap: Record<string, 'primary' | 'success' | 'warning' | 'info' | 'danger'> = {
     'QUESTION': 'primary',
     'SHARING': 'success',
     'DISCUSSION': 'warning'

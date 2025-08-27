@@ -9,6 +9,9 @@ declare module 'vue' {
   export interface GlobalComponents {
     AppHeader: typeof import('./src/components/common/AppHeader.vue')['default']
     CaseDetailView: typeof import('./src/components/cases/CaseDetailView.vue')['default']
+    EggBuilding: typeof import('./src/components/EggParty/EggBuilding.vue')['default']
+    EggCharacter: typeof import('./src/components/EggParty/EggCharacter.vue')['default']
+    EggUI: typeof import('./src/components/EggParty/EggUI.vue')['default']
     ElAlert: typeof import('element-plus/es')['ElAlert']
     ElButton: typeof import('element-plus/es')['ElButton']
     ElCard: typeof import('element-plus/es')['ElCard']

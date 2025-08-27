@@ -1,30 +1,33 @@
-/**
- * 场景服务API - 虚拟法律世界的交互引擎
- * 如场景编剧，精心编排每一个法律学习的剧情
- */
+import { request } from './index'
 
-import { request, ApiResponse, PageResponse } from './index'
+export interface ScenarioQuery {
+  page?: number
+  size?: number
+  category?: string
+  keyword?: string
+  difficulty?: string
+  sort?: string
+  order?: string
+}
 
-// 场景相关类型定义
 export interface ScenarioDto {
-  id: number
+  id: string
+  code: string
   title: string
   description: string
   category: string
-  difficulty: string
-  estimatedTime: number
-  learningObjectives: string[]
-  tags: string[]
-  isAvailable: boolean
+  difficultyLevel: string
+  estimatedDuration: number
+  totalSteps: number
+  status: string
   createdAt: string
   updatedAt: string
 }
 
 export interface ScenarioSessionDto {
-  id: number
-  sessionUuid: string
-  userId: number
-  scenarioId: number
+  id: string
+  userId: string
+  scenarioId: string
   scenarioTitle: string
   sessionStatus: string
   currentStep: number
@@ -35,279 +38,196 @@ export interface ScenarioSessionDto {
   completedAt?: string
   pausedAt?: string
   resumedAt?: string
-  sessionData: Record<string, any>
+  sessionData: any
   createdAt: string
   updatedAt: string
 }
 
 export interface ScenarioChoiceDto {
-  id: number
-  scenarioId: number
-  choiceCode: string
+  id: string
+  scenarioId: string
   choiceText: string
-  description: string
-  choiceType: string
-  sortOrder: number
-  isCorrect: boolean
+  choiceOrder: number
   legalBasis: string
-  consequences: Record<string, any>
-  experienceReward: number
-  reputationImpact: number
+  consequenceDescription: string
+  scoreImpact: number
+  nextScenarioId?: string
   createdAt: string
+  updatedAt: string
 }
 
-export interface ChoiceRequestDto {
-  choiceId: number
-  sessionData?: Record<string, any>
-  timestamp: number
-}
-
-export interface ChoiceResponseDto {
-  choiceId: number
-  choiceText: string
-  isCorrect: boolean
-  legalBasis: string
-  consequences: Record<string, any>
-  experienceGained: number
-  reputationChange: number
-  result: string
-  message: string
-  nextChoices?: ScenarioChoiceDto[]
-}
-
-// 场景分类DTO
-export interface ScenarioCategoryDto {
-  code: string
-  name: string
-  description?: string
-  icon?: string
-  color?: string
-  parentCode?: string
-  sortOrder: number
-  scenarioCount: number
-}
-
-export interface ScenarioStateDto {
-  sessionId: string
-  currentState: string
-  currentStep: number
-  totalSteps: number
-  completionRate: number
-  stateData: Record<string, any>
-  availableChoices: any[]
-}
-
-export interface ScenarioStatistics {
-  totalScenarios: number
-  completedSessions: number
-  averageScore: number
-  popularCategories: string[]
-  recentActivity: any[]
-}
-
-/**
- * 场景API服务类
- * 如虚拟法庭的智能管家，管理所有的场景交互
- */
-export class ScenarioApi {
-  
-  /**
-   * 开始场景体验
-   * 如踏入法律剧场，开启沉浸式学习之旅
-   */
-  static startScenario(userId: number, scenarioId: number): Promise<ApiResponse<ScenarioSessionDto>> {
-    return request.post(`/scenario/scenarios/${scenarioId}/start`, { userId })
-  }
-  
+export const ScenarioApi = {
   /**
    * 获取场景列表
-   * 如法律图书馆的场景索引
    */
-  static getScenarios(params?: {
-    page?: number
-    size?: number
-    category?: string
-    difficulty?: string
-    keyword?: string
-  }): Promise<ApiResponse<PageResponse<ScenarioDto>>> {
-    return request.get('/scenario/scenarios', params)
-  }
-  
+  async getScenarios(params: ScenarioQuery = {}) {
+    const queryParams = new URLSearchParams()
+    
+    if (params.page !== undefined) queryParams.append('page', String(params.page + 1)) // 后端从1开始
+    if (params.size !== undefined) queryParams.append('size', String(params.size))
+    if (params.category) queryParams.append('category', params.category)
+    if (params.keyword) queryParams.append('keyword', params.keyword)
+    if (params.sort) queryParams.append('sort', params.sort)
+    if (params.order) queryParams.append('order', params.order)
+    
+    return request.get<{
+      content: ScenarioDto[]
+      totalElements: number
+      totalPages: number
+      size: number
+      number: number
+    }>(`/api/scenarios?${queryParams.toString()}`)
+  },
+
   /**
    * 获取场景详情
-   * 如深入了解某个法律案例的背景
    */
-  static getScenarioDetail(scenarioId: number): Promise<ApiResponse<ScenarioDto>> {
-    return request.get(`/scenarios/${scenarioId}`)
-  }
-  
-  /**
-   * 获取场景分类统计
-   * 如查看场景库的分类分布
-   */
-  static getCategories(): Promise<ApiResponse<ScenarioCategoryDto[]>> {
-    return request.get('/scenarios/categories')
-  }
-  
-  /**
-   * 获取场景选择项
-   * 如查看法律剧本中的分支选择
-   */
-  static getScenarioChoices(scenarioId: number): Promise<ApiResponse<ScenarioChoiceDto[]>> {
-    return request.get(`/scenarios/${scenarioId}/choices`)
-  }
-  
-  /**
-   * 处理用户选择
-   * 如在法庭上做出关键决定
-   */
-  static processChoice(sessionId: number, choiceRequest: ChoiceRequestDto): Promise<ApiResponse<ChoiceResponseDto>> {
-    return request.post(`/scenarios/sessions/${sessionId}/choice`, choiceRequest)
-  }
-  
-  /**
-   * 获取场景当前状态
-   * 如查看案件审理的当前进度
-   */
-  static getCurrentState(sessionId: string): Promise<ApiResponse<ScenarioStateDto>> {
-    return request.get(`/scenarios/sessions/${sessionId}/state`)
-  }
-  
-  /**
-   * 获取可用选择项
-   * 如查看当前阶段可以采取的法律行动
-   */
-  static getAvailableChoices(sessionId: string): Promise<ApiResponse<any[]>> {
-    return request.get(`/scenarios/sessions/${sessionId}/choices`)
-  }
-  
-  /**
-   * 暂停场景
-   * 如案件审理的中止
-   */
-  static pauseScenario(sessionId: number): Promise<ApiResponse<ScenarioSessionDto>> {
-    return request.post(`/scenarios/sessions/${sessionId}/pause`)
-  }
-  
-  /**
-   * 恢复场景
-   * 如案件审理的恢复
-   */
-  static resumeScenario(sessionId: number): Promise<ApiResponse<ScenarioSessionDto>> {
-    return request.post(`/scenarios/sessions/${sessionId}/resume`)
-  }
-  
-  /**
-   * 完成场景
-   * 如案件的结案，生成学习总结
-   */
-  static completeScenario(sessionId: number, finalScore: number, completionData?: Record<string, any>): Promise<ApiResponse<ScenarioSessionDto>> {
-    return request.post(`/scenarios/sessions/${sessionId}/complete`, {
-      finalScore,
-      completionData
-    })
-  }
-  
-  /**
-   * 获取用户场景会话列表
-   * 如查看用户的场景学习历史
-   */
-  static getUserSessions(userId: number, params?: {
-    page?: number
-    size?: number
-    status?: string
-  }): Promise<ApiResponse<PageResponse<ScenarioSessionDto>>> {
-    return request.get(`/scenarios/users/${userId}/sessions`, params)
-  }
-  
-  /**
-   * 获取用户活跃会话
-   * 如查看用户当前正在进行的所有场景学习
-   */
-  static getUserActiveSessions(userId: number): Promise<ApiResponse<ScenarioSessionDto[]>> {
-    return request.get(`/scenarios/users/${userId}/active-sessions`)
-  }
-  
+  async getScenarioDetails(scenarioId: string) {
+    return request.get<ScenarioDto>(`/api/scenarios/${scenarioId}`)
+  },
+
   /**
    * 搜索场景
-   * 如在案例库中搜索相关场景
    */
-  static searchScenarios(params: {
-    keyword?: string
+  async searchScenarios(params: {
+    keyword: string
     category?: string
     difficulty?: string
     page?: number
     size?: number
-  }): Promise<ApiResponse<PageResponse<ScenarioDto>>> {
-    return request.get('/scenarios/search', params)
-  }
-  
+  }) {
+    const queryParams = new URLSearchParams()
+    queryParams.append('keyword', params.keyword)
+    
+    if (params.category) queryParams.append('category', params.category)
+    if (params.difficulty) queryParams.append('difficulty', params.difficulty)
+    if (params.page !== undefined) queryParams.append('page', String(params.page))
+    if (params.size !== undefined) queryParams.append('size', String(params.size))
+    
+    return request.get<{
+      content: ScenarioDto[]
+      totalElements: number
+      totalPages: number
+    }>(`/api/scenarios/search?${queryParams.toString()}`)
+  },
+
   /**
    * 获取热门场景
-   * 如查看最受欢迎的法律学习场景
    */
-  static getPopularScenarios(limit: number = 10, period: string = 'week'): Promise<ApiResponse<ScenarioDto[]>> {
-    return request.get('/scenarios/popular', { limit, period })
-  }
-  
+  async getPopularScenarios(limit: number = 10, period: string = 'week') {
+    return request.get<ScenarioDto[]>(`/api/scenarios/popular?limit=${limit}&period=${period}`)
+  },
+
+  /**
+   * 获取场景分类统计
+   */
+  async getCategories() {
+    return request.get<Array<{
+      category: string
+      name: string
+      count: number
+    }>>('/api/scenarios/categories')
+  },
+
+  /**
+   * 开始场景体验
+   */
+  async startScenario(scenarioId: string) {
+    return request.post<ScenarioSessionDto>(`/api/scenarios/${scenarioId}/start`)
+  },
+
+  /**
+   * 处理用户选择
+   */
+  async makeChoice(sessionId: string, choiceId: string, additionalData?: any) {
+    const params = new URLSearchParams()
+    params.append('choiceId', choiceId)
+    
+    return request.post<ScenarioSessionDto>(
+      `/api/scenarios/sessions/${sessionId}/choice?${params.toString()}`,
+      additionalData || {}
+    )
+  },
+
+  /**
+   * 获取场景状态
+   */
+  async getScenarioState(sessionId: string) {
+    return request.get<{
+      currentStep: number
+      totalSteps: number
+      progress: number
+      availableChoices: ScenarioChoiceDto[]
+      currentContext: any
+    }>(`/api/scenarios/sessions/${sessionId}/state`)
+  },
+
+  /**
+   * 暂停场景会话
+   */
+  async pauseSession(sessionId: string) {
+    return request.post<ScenarioSessionDto>(`/api/scenarios/sessions/${sessionId}/pause`)
+  },
+
+  /**
+   * 恢复场景会话
+   */
+  async resumeSession(sessionId: string) {
+    return request.post<ScenarioSessionDto>(`/api/scenarios/sessions/${sessionId}/resume`)
+  },
+
+  /**
+   * 获取用户场景会话
+   */
+  async getUserSessions(params: { page?: number; size?: number } = {}) {
+    const queryParams = new URLSearchParams()
+    if (params.page !== undefined) queryParams.append('page', String(params.page))
+    if (params.size !== undefined) queryParams.append('size', String(params.size))
+    
+    return request.get<{
+      content: ScenarioSessionDto[]
+      totalElements: number
+      totalPages: number
+    }>(`/api/scenarios/sessions?${queryParams.toString()}`)
+  },
+
+  /**
+   * 获取用户活跃会话
+   */
+  async getUserActiveSessions() {
+    return request.get<ScenarioSessionDto[]>('/api/scenarios/sessions/active')
+  },
+
+  /**
+   * 获取场景选择
+   */
+  async getScenarioChoices(scenarioId: string) {
+    return request.get<ScenarioChoiceDto[]>(`/api/scenarios/${scenarioId}/choices`)
+  },
+
   /**
    * 获取场景统计
-   * 如查看场景的整体学习统计数据
    */
-  static getScenarioStatistics(): Promise<ApiResponse<ScenarioStatistics>> {
-    return request.get('/scenarios/statistics')
-  }
-  
+  async getScenarioStatistics() {
+    return request.get<{
+      totalScenarios: number
+      publishedScenarios: number
+      categoryStats: Record<string, number>
+      difficultyStats: Record<string, number>
+    }>('/api/scenarios/statistics')
+  },
+
   /**
    * 获取用户场景统计
-   * 如查看用户的场景学习统计数据
    */
-  static getUserScenarioStatistics(userId: number): Promise<ApiResponse<Record<string, any>>> {
-    return request.get(`/scenarios/users/${userId}/statistics`)
-  }
-  
-  /**
-   * 获取场景提示
-   * 如法律顾问的专业建议
-   */
-  static getScenarioHint(sessionId: string, hintType: string): Promise<ApiResponse<string>> {
-    return request.get(`/scenarios/sessions/${sessionId}/hint`, { hintType })
-  }
-  
-  /**
-   * 重新开始场景
-   * 如重新审理案件
-   */
-  static restartScenario(sessionId: string): Promise<ApiResponse<ScenarioSessionDto>> {
-    return request.post(`/scenarios/sessions/${sessionId}/restart`)
-  }
-  
-  /**
-   * 收藏场景
-   * 如将优秀案例加入个人收藏
-   */
-  static bookmarkScenario(sessionId: string): Promise<ApiResponse<void>> {
-    return request.post(`/scenarios/sessions/${sessionId}/bookmark`)
-  }
-  
-  /**
-   * 分享场景
-   * 如分享学习心得给朋友
-   */
-  static shareScenario(sessionId: string, shareOptions: Record<string, any>): Promise<ApiResponse<string>> {
-    return request.post(`/scenarios/sessions/${sessionId}/share`, shareOptions)
-  }
-  
-  /**
-   * 提交场景反馈
-   * 如对法律学习内容的评价建议
-   */
-  static submitFeedback(sessionId: string, feedback: string, rating: number): Promise<ApiResponse<void>> {
-    return request.post(`/scenarios/sessions/${sessionId}/feedback`, {
-      feedback,
-      rating
-    })
+  async getUserScenarioStatistics() {
+    return request.get<{
+      totalSessions: number
+      completedSessions: number
+      activeSessions: number
+      pausedSessions: number
+      averageScore: number
+      completionRate: number
+    }>('/api/scenarios/user/statistics')
   }
 }
-
-export default ScenarioApi
