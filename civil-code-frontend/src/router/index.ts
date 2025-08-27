@@ -166,6 +166,15 @@ const routes: RouteRecordRaw[] = [
       description: '完整体验从起诉到执行的诉讼全流程，学习程序正义'
     }
   },
+  {
+    path: '/civil-code-browser',
+    name: 'CivilCodeBrowser',
+    component: () => import('@/views/CivilCodeBrowser.vue'),
+    meta: {
+      title: '民法典法条浏览器',
+      description: '浏览和搜索完整的民法典法条，深入学习法律条文'
+    }
+  },
   // 新增的微服务页面路由
   {
     path: '/user-management',
